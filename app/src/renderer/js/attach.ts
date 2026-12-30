@@ -1,11 +1,13 @@
 // Chat attachments: images, documents, folders, and camera capture.
 // Documents are sent as per-turn context; images go to vision-capable models.
 import { el, node } from "./dom.js";
+import { uploadOf } from "./file-upload.js";
 
 let attachments = []; // { kind: "image" | "doc", name, base64?, text? }
 let stream = null;
 
-const TEXT_EXT = /\.(txt|md|markdown|json|csv|log|tsv|yml|yaml|js|ts|py|html|css)$/i;
+const DOC_EXT =
+  /\.(txt|md|markdown|json|csv|log|tsv|yml|yaml|js|ts|py|html|css|xlsx|xlsm|pdf|docx|pptx)$/i;
 
 function renderChips() {
   const wrap = el("attach-chips");
@@ -47,7 +49,9 @@ function addImageFile(file) {
 }
 
 async function addDocFile(file) {
-  attachments.push({ kind: "doc", name: file.name, text: await file.text() });
+  const { text, error } = await window.api.readFileText(await uploadOf(file));
+  if (error) alert(`${file.name} was not attached: ${error}.`);
+  else attachments.push({ kind: "doc", name: file.name, text });
 }
 
 // --- Camera ---
@@ -126,7 +130,7 @@ export function initAttach() {
     renderChips();
   };
   el("attach-folder-input").onchange = async (e) => {
-    for (const f of (e.target as UiElement).files) if (TEXT_EXT.test(f.name)) await addDocFile(f);
+    for (const f of (e.target as UiElement).files) if (DOC_EXT.test(f.name)) await addDocFile(f);
     (e.target as UiElement).value = "";
     renderChips();
   };

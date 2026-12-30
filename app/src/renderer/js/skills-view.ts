@@ -1,5 +1,6 @@
 // Skills manager: built-in connector skills (Google Calendar, Outlook) with
 // connect/disconnect, plus custom skills bundling instructions with tools.
+import { isSignedIn, requestSignIn } from "./session.js";
 import { el, node } from "./dom.js";
 import { createSwitch } from "./switch.js";
 
@@ -85,6 +86,11 @@ function skillRow(s) {
 }
 
 function connectButton(s, conn) {
+  if (!isSignedIn()) {
+    const b = node("button", "ghost small", "Sign in to connect");
+    b.onclick = requestSignIn;
+    return b;
+  }
   if (conn && !conn.configured) {
     const b = node("button", "ghost small", "Not configured");
     b.disabled = true;

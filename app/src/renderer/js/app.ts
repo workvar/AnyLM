@@ -15,7 +15,6 @@ import {
   openProjectSettings,
   initProjectSettingsTabs,
   saveKnowledgeFlow,
-  addContextFile,
   newFolder,
   initNewProjectModal,
   changeProjectLocation,
@@ -58,6 +57,7 @@ import { initAppMenu, syncMenuContext } from "./app-menu.js";
 import { initOllamaSetup, runOllamaLaunchFlow } from "./ollama-setup.js";
 import { initSetupWizard, runSetupWizard, shouldRunSetupWizard } from "./setup-wizard.js";
 import { initArtifacts, openArtifactsPane } from "./artifacts.js";
+import { initContextFiles } from "./context-files.js";
 import { initProjectPicker } from "./project-picker.js";
 
 // Paints a status dot as connected / degraded / disconnected.
@@ -213,11 +213,7 @@ function bindEvents() {
       saveProjectLocation();
     }
   };
-  el("add-context").onclick = () => el("file-input").click();
-  el("file-input").onchange = (e) => {
-    if ((e.target as UiElement).files[0]) addContextFile((e.target as UiElement).files[0]);
-    (e.target as UiElement).value = "";
-  };
+  initContextFiles(loadProjects);
 
   // Chat input
   el("chat-form").onsubmit = (e) => {

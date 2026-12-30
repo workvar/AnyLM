@@ -235,9 +235,21 @@ const api: AnyLmApi = {
     ipcRenderer.invoke("threads:delete", { projectId, threadId }),
 
   // Context references
-  addContext: (projectId, file) => ipcRenderer.invoke("context:add", { projectId, file }),
+  addContext: async (projectId, file, onProgress) => {
+    const importId = Math.random().toString(36).slice(2);
+    const fn = (_e, m) => {
+      if (m.importId === importId) onProgress(m);
+    };
+    ipcRenderer.on("context:progress", fn);
+    try {
+      return await ipcRenderer.invoke("context:add", { projectId, importId, file });
+    } finally {
+      ipcRenderer.removeListener("context:progress", fn);
+    }
+  },
   removeContext: (projectId, contextId) =>
     ipcRenderer.invoke("context:remove", { projectId, contextId }),
+  readFileText: (file) => ipcRenderer.invoke("files:read-text", file),
 
   // Streaming chat. onChunk(text) called per token; resolves on done.
   // onReplace(text), if given, fires when the main process rewrites the

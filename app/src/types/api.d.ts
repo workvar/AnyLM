@@ -69,6 +69,29 @@ interface ChatContextEvent {
   document: string;
 }
 
+/** A file picked or dropped by the user. */
+interface FileUpload {
+  name: string;
+  bytes: ArrayBuffer;
+}
+
+interface ContextProgress {
+  phase: "reading" | "indexing" | "summarizing";
+  done?: number;
+  total?: number;
+}
+
+interface ContextAddResult {
+  project: PublicProject | null;
+  /** Why the file could not be added, in words for the user. */
+  error: string | null;
+}
+
+interface FileTextResult {
+  text: string;
+  error: string | null;
+}
+
 interface GraphSummary {
   entities: number;
   relations: number;
@@ -278,9 +301,12 @@ interface AnyLmApi {
   // Context references
   addContext(
     projectId: string,
-    file: { name: string; content: string }
-  ): Promise<PublicProject | null>;
+    file: FileUpload,
+    onProgress: (progress: ContextProgress) => void
+  ): Promise<ContextAddResult>;
   removeContext(projectId: string, contextId: string): Promise<boolean>;
+  /** Read a document as plain text, to attach it to a chat. */
+  readFileText(file: FileUpload): Promise<FileTextResult>;
 
   /**
    * Streaming chat. onChunk(text) fires per token; resolves when done.

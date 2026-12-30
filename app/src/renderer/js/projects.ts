@@ -1,7 +1,8 @@
 // Projects: grid, a project's chats view, archive, settings modal, and context.
 import { el, qsa } from "./dom.js";
 import { state } from "./state.js";
-import { renderProjectCards, renderProjectChats, renderContextList, addPendingContext } from "./views.js";
+import { renderProjectCards, renderProjectChats } from "./views.js";
+import { paintContextFiles } from "./context-files.js";
 import { getSelectedModel } from "./dropdown.js";
 import { updateModelLock } from "./convo.js";
 import { showView } from "./nav.js";
@@ -364,7 +365,7 @@ export function openProjectSettings() {
   for (const r of qsa('#kflow input[name="kflow"]')) {
     r.checked = r.value === value;
   }
-  renderContextList(state.current.contexts, removeContext);
+  paintContextFiles();
   showProjectSettingsTab("general");
   el("project-modal").classList.remove("hidden");
 }
@@ -377,24 +378,4 @@ export async function saveKnowledgeFlow(value) {
   };
   state.current = { ...state.current, ...patch };
   await window.api.updateProject(state.current.id, patch);
-}
-
-export async function addContextFile(file) {
-  if (!state.current || !file) return;
-  addPendingContext(file.name);
-  try {
-    const content = await file.text();
-    await window.api.addContext(state.current.id, { name: file.name, content });
-    state.current = await window.api.getProject(state.current.id);
-  } finally {
-    renderContextList(state.current.contexts, removeContext);
-  }
-  await loadProjects();
-}
-
-export async function removeContext(contextId) {
-  await window.api.removeContext(state.current.id, contextId);
-  state.current = await window.api.getProject(state.current.id);
-  renderContextList(state.current.contexts, removeContext);
-  await loadProjects();
 }

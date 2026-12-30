@@ -229,6 +229,8 @@ interface ProjectContext {
   name: string;
   chars: number;
   summary: string;
+  /** File family it was read as; missing on files added before this existed. */
+  kind?: string;
   chunkCount?: number;
   embedded?: boolean;
   embedError?: string | null;
@@ -431,6 +433,8 @@ interface AuthUser {
 
 interface RetrievedChunk {
   name: string;
+  /** Page, slide, or sheet rows the text came from. */
+  section?: string;
   text: string;
   score: number;
   shared?: boolean;

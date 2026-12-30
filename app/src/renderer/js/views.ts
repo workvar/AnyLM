@@ -140,41 +140,6 @@ export function renderRecents(items, activeKey, handlers) {
   }
 }
 
-export function renderContextList(contexts, onRemove) {
-  const ul = el("context-list");
-  ul.innerHTML = "";
-  for (const c of contexts || []) {
-    const li = node("li", "ctx-item");
-    const head = node("div", "ctx-name");
-    head.appendChild(node("span", "", c.name));
-    const x = node("span", "x", "remove");
-    x.onclick = () => onRemove(c.id);
-    head.appendChild(x);
-    li.appendChild(head);
-    li.appendChild(node("div", "ctx-sum", c.summary || ""));
-    const tag = c.embedded
-      ? `indexed . ${c.chunkCount} chunks`
-      : c.embedError
-      ? `summary only (embed failed: ${c.embedError})`
-      : "summary only (no embeddings)";
-    li.appendChild(node("div", "ctx-meta", tag));
-    ul.appendChild(li);
-  }
-}
-
-// Optimistic "indexing" row shown while a context file is chunked + embedded.
-export function addPendingContext(name) {
-  const ul = el("context-list");
-  const li = node("li", "ctx-item pending");
-  const head = node("div", "ctx-name");
-  head.appendChild(node("span", "", name));
-  head.appendChild(node("span", "spinner"));
-  li.appendChild(head);
-  li.appendChild(node("div", "ctx-meta", "Indexing…"));
-  ul.appendChild(li);
-  return li;
-}
-
 export function addMessage(role, text) {
   const wrap = el("messages");
   const m = node("div", `msg ${role}`, text);
