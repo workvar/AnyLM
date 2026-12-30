@@ -6,6 +6,9 @@
 // it to the conversation the confirm came from.
 import * as toolsExec from "./tools/exec";
 import * as skillsExec from "./skills/exec";
+import * as contextRoot from "./context-root";
+import * as projectFiles from "./project-files";
+import * as store from "./store";
 
 export interface ResumeResult {
   ok: boolean;
@@ -15,7 +18,14 @@ export interface ResumeResult {
 
 const alwaysAllow = async () => true;
 
-export async function resumeConfirm(record: PendingConfirmRecord): Promise<ResumeResult> {
+/** Run the call in the folder of the project it was asked for in. */
+export function resumeConfirm(record: PendingConfirmRecord): Promise<ResumeResult> {
+  const project = record.projectId ? store.get(record.projectId) : null;
+  const folder = project ? projectFiles.ensureFolder(project) : null;
+  return contextRoot.run(folder, project?.name, () => runSaved(record));
+}
+
+async function runSaved(record: PendingConfirmRecord): Promise<ResumeResult> {
   const files: GeneratedFile[] = [];
   try {
     const output = skillsExec.owns(record.toolName)

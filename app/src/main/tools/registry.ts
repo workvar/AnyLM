@@ -143,8 +143,16 @@ const BUILTINS = [
     builtin: true,
     risky: true,
     description:
-      "Run a shell command on this computer and return its output. Use for automation the other tools can't do.",
-    params: [{ name: "command", description: "The shell command to execute", required: true }],
+      "Run a shell command in the project or working folder and return its output. Use for builds, " +
+      "tests, git, and automation the other tools can't do. Stops after 120 seconds by default.",
+    params: [
+      { name: "command", description: "The shell command to execute", required: true },
+      {
+        name: "timeout_seconds",
+        description: "Time limit in seconds for slow commands such as installs (up to 600)",
+        required: false,
+      },
+    ],
   },
   {
     id: "http_fetch",
@@ -303,12 +311,12 @@ function sanitizeName(name) {
 // Ollama /api/chat `tools` payload for all enabled tools.
 function ollamaTools() {
   return enabledTools().map((t) => ({
-    type: "function",
+    type: "function" as const,
     function: {
       name: t.name,
       description: t.description,
       parameters: {
-        type: "object",
+        type: "object" as const,
         properties: Object.fromEntries(
           (t.params || []).map((p) => [p.name, { type: "string", description: p.description }])
         ),

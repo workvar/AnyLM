@@ -46,13 +46,14 @@ function parseJson(raw: string): Extraction {
 async function extract(
   model: string,
   userText: string,
-  assistantText: string
+  assistantText: string,
+  signal?: AbortSignal
 ): Promise<Extraction> {
   if (!model) return EMPTY;
   const body = `User: ${userText || ""}\nAssistant: ${assistantText || ""}`.slice(0, MAX_INPUT);
   if (!body.trim()) return EMPTY;
   try {
-    return parseJson(await ollama.generate(model, PROMPT + body));
+    return parseJson(await ollama.generate(model, PROMPT + body, { signal, format: "json" }));
   } catch {
     return EMPTY;
   }

@@ -10,6 +10,7 @@ import * as settings from "./src/main/settings";
 import * as startupDeps from "./src/main/startup-deps";
 import * as appMenu from "./src/main/menu";
 import * as analytics from "./src/main/analytics";
+import { killAll as stopCommands } from "./src/main/tools/shell";
 import { PRODUCT_NAME, productDisplayName } from "./src/main/product";
 
 // Force the app name everywhere (menu bar, dock, About) — without this the dev
@@ -136,6 +137,7 @@ app.on("will-quit", (event) => {
     } catch {
       // best-effort
     }
+    stopCommands();
     chromaServer.stop();
     proxy.stop();
     app.exit(0);

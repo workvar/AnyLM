@@ -66,6 +66,8 @@ export interface WorkersDeps {
   ask: AskFn;
   act: (event: ActivityEvent) => void;
   isCancelled: () => boolean;
+  /** Aborts model requests and running commands when the user stops the turn. */
+  signal?: AbortSignal;
   /** Surfaces generated documents as file cards, same as the single-agent loop. */
   onFile?: (file: GeneratedFile) => void;
   /** Bumps the outer handler's toolsRun counter so the final summary stays accurate. */
@@ -182,7 +184,7 @@ async function runTool(
   for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
     if (deps.isCancelled()) break;
 
-    const result = await chat(opts.model, messages, () => {}, opts.toolDefs);
+    const result = await chat(opts.model, messages, () => {}, opts.toolDefs, deps.signal);
     promptTokens += result.promptTokens || 0;
     completionTokens += result.completionTokens || 0;
     lastText = result.text || lastText;
@@ -218,6 +220,7 @@ async function runTool(
             fetchedUrls,
             searchedQueries,
             wantedFormat: deps.wantedFormat ?? null,
+            signal: deps.signal,
           });
       deps.onToolCall?.();
 

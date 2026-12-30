@@ -192,12 +192,12 @@ function customToolNames(extraIds?: string[]) {
 
 function toOllama(t) {
   return {
-    type: "function",
+    type: "function" as const,
     function: {
       name: t.name,
       description: t.description,
       parameters: {
-        type: "object",
+        type: "object" as const,
         properties: Object.fromEntries(
           (t.params || []).map((p) => [p.name, { type: "string", description: p.description }])
         ),

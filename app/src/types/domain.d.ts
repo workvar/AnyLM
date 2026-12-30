@@ -69,6 +69,10 @@ interface AppSettings {
   /** Customize: personal context added to every chat. */
   userContext: UserContext;
   agents: AgentSettings;
+  /** Tokens of context to ask Ollama for; 0 = Auto (from this machine's memory). */
+  contextWindow: number;
+  /** Use the app without an account. Set by "Continue without signing in". */
+  skipSignIn: boolean;
   analyticsConsent: boolean | null;
   analytics: AnalyticsSettings;
 }
@@ -214,6 +218,8 @@ interface ChatStreamResult {
   promptTokens: number;
   completionTokens: number;
   toolCalls: OllamaToolCall[];
+  /** The request was stopped; `text` holds what had arrived. */
+  aborted?: boolean;
 }
 
 // --- Projects, threads, chats ----------------------------------------------

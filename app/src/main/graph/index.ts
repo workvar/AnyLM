@@ -10,23 +10,25 @@ import { extract } from "./extract";
 const MAX_LINES = 12;
 const MAX_KEY_ENTITIES = 6;
 
-// Learn from one completed exchange. Fire-and-forget from the chat loop.
+// Learn from one completed exchange. Runs from the queue in chat/learn.ts.
 async function remember({
   projectId,
   threadId,
   model,
   userText,
   assistantText,
+  signal,
 }: {
   projectId: string;
   threadId?: string | null;
   model: string;
   userText: string;
   assistantText: string;
+  signal?: AbortSignal;
 }): Promise<number> {
   if (!projectId) return 0;
-  const { entities, relations } = await extract(model, userText, assistantText);
-  if (!entities.length) return 0;
+  const { entities, relations } = await extract(model, userText, assistantText, signal);
+  if (signal?.aborted || !entities.length) return 0;
   graphStore.upsert(projectId, threadId || null, entities, relations);
   return entities.length;
 }

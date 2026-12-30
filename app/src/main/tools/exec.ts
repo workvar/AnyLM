@@ -2,11 +2,12 @@
 // Risky tools (shell, app launches, non-GET HTTP) go through `confirm`,
 // an async callback that asks the user before running.
 import { shell } from "electron";
-import { exec } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import * as registry from "./registry";
 import * as fsTools from "./fs-tools";
+import { launch, runShell } from "./shell";
+import * as contextRoot from "../context-root";
 import { createProject } from "./create-project";
 import * as grants from "../tool-grants";
 import * as webSearch from "./web-search";
@@ -21,7 +22,6 @@ import { generateDocumentToolMessage } from "../documents/messages";
 import { normalizeFormat } from "../documents/normalize";
 
 const MAX_OUTPUT = 20_000; // chars returned to the model
-const SHELL_TIMEOUT = 15_000;
 
 function clip(s) {
   const str = String(s == null ? "" : s);
@@ -32,16 +32,12 @@ function shellEscape(v) {
   return `'${String(v).replace(/'/g, `'\\''`)}'`;
 }
 
-function runShell(command) {
-  return new Promise((resolve) => {
-    exec(command, { timeout: SHELL_TIMEOUT, maxBuffer: 1024 * 1024 }, (err, stdout, stderr) => {
-      if (err && !stdout && !stderr) return resolve(`Error: ${err.message}`);
-      resolve(clip([stdout, stderr].filter(Boolean).join("\n")) || "(no output)");
-    });
-  });
-}
-
-async function httpFetch(url: string, method = "GET", body?: unknown): Promise<string> {
+async function httpFetch(
+  url: string,
+  method = "GET",
+  body?: unknown,
+  signal?: AbortSignal
+): Promise<string> {
   // Tools hand us either a ready-made string or a plain object; normalise so
   // an object body is not stringified as "[object Object]".
   const payload =
@@ -49,6 +45,7 @@ async function httpFetch(url: string, method = "GET", body?: unknown): Promise<s
   try {
     const res = await fetch(url, {
       method,
+      signal,
       headers: payload ? { "Content-Type": "application/json" } : undefined,
       body: payload,
     });
@@ -173,11 +170,14 @@ async function execBuiltin(tool, args, context) {
           : process.platform === "win32"
           ? `start "" ${shellEscape(target)}`
           : `${shellEscape(target.toLowerCase())} &`;
-      const out = await runShell(cmd);
-      return String(out).startsWith("Error") ? out : `Launched ${target}.`;
+      return (await launch(cmd)) || `Launched ${target}.`;
     }
     case "run_shell":
-      return runShell(String(args.command || ""));
+      return runShell(String(args.command || ""), {
+        cwd: contextRoot.get(),
+        timeoutSeconds: args.timeout_seconds,
+        signal: context?.signal,
+      });
     case "http_fetch": {
       const url = String(args.url || "");
       const method = String(args.method || "GET").toUpperCase();
@@ -192,7 +192,7 @@ async function execBuiltin(tool, args, context) {
           "what you already have."
         );
       }
-      const body = await httpFetch(url, method, args.body);
+      const body = await httpFetch(url, method, args.body, context?.signal);
       if (url && method === "GET") context?.fetchedUrls?.add(url);
       return body;
     }
@@ -201,20 +201,20 @@ async function execBuiltin(tool, args, context) {
   }
 }
 
-async function execCustom(tool, args) {
+async function execCustom(tool, args, context) {
   if (tool.kind === "http") {
     let url = tool.url;
     for (const p of tool.params || []) {
       url = url.replaceAll(`{${p.name}}`, encodeURIComponent(String(args[p.name] ?? "")));
     }
-    return httpFetch(url, tool.method || "GET");
+    return httpFetch(url, tool.method || "GET", undefined, context?.signal);
   }
   // Shell tool: substitute {param} placeholders with escaped values.
   let cmd = tool.command;
   for (const p of tool.params || []) {
     cmd = cmd.replaceAll(`{${p.name}}`, shellEscape(String(args[p.name] ?? "")));
   }
-  return runShell(cmd);
+  return runShell(cmd, { cwd: contextRoot.get(), signal: context?.signal });
 }
 
 // Execute a tool call from the model.
@@ -222,9 +222,9 @@ async function execCustom(tool, args) {
 // allow: optional Set of names permitted even when globally disabled
 // (tools referenced by an enabled skill).
 // context: { projectId, model?, onFile, onProjectCreated?, ask, fetchedUrls?,
-// searchedQueries?, wantedFormat? } — chat context
-// that write project files, need an answer from the user, or soft-dedupe
-// http_fetch URLs within a turn.
+// searchedQueries?, wantedFormat?, signal? }: chat context for tools that write
+// project files, need an answer from the user, soft-dedupe http_fetch URLs
+// within a turn, or must end when the user presses Stop.
 async function execute(name, args, confirm, allow, context) {
   const tool = registry.get(name);
   const allowed = tool && (tool.enabled !== false || (allow && allow.has(name)));
@@ -240,7 +240,7 @@ async function execute(name, args, confirm, allow, context) {
   try {
     return tool.builtin
       ? await execBuiltin(tool, parsedArgs, context)
-      : await execCustom(tool, parsedArgs);
+      : await execCustom(tool, parsedArgs, context);
   } catch (e) {
     return `Error: ${e.message}`;
   }
