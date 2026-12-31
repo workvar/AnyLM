@@ -1,0 +1,147 @@
+/* Dev tools: code viewer, changes, and the architecture drawing. */
+.dev-file-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dev-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.dev-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: var(--r-xs);
+  background: #8b7cf6;
+}
+.dev-legend .covered::before {
+  background: var(--ok);
+}
+.dev-legend .missed::before {
+  background: var(--danger);
+}
+.dev-code {
+  max-height: 65vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.dev-line {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  /* Only lines on screen are drawn, so long files stay quick. */
+  content-visibility: auto;
+  contain-intrinsic-height: 19px;
+}
+#dev-panel .dev-mark {
+  flex: none;
+  width: 6px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+#dev-panel .dev-mark.ai {
+  background: #8b7cf6;
+}
+.dev-number {
+  flex: none;
+  width: 48px;
+  padding-right: 10px;
+  border-right: 3px solid transparent;
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+.dev-text {
+  padding: 0 12px;
+  white-space: pre;
+}
+.dev-line.covered .dev-number {
+  border-right-color: var(--ok);
+}
+.dev-line.missed .dev-number {
+  border-right-color: var(--danger);
+}
+.dev-line.missed {
+  background: color-mix(in srgb, var(--danger) 9%, transparent);
+}
+.dev-line.target {
+  background: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+.dev-line.add {
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+}
+.dev-line.del {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+.dev-sign {
+  flex: none;
+  width: 14px;
+  text-align: center;
+}
+.dev-gap {
+  padding: 0 20px;
+  color: var(--muted);
+}
+
+.dev-drawing {
+  max-height: 60vh;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.dev-graph {
+  display: block;
+  margin: 0 auto;
+}
+.dev-graph .box {
+  cursor: pointer;
+}
+.dev-graph .box rect {
+  fill: var(--panel);
+  stroke: var(--divider-strong);
+}
+.dev-graph .box:hover rect,
+.dev-graph .box:focus-visible rect,
+.dev-graph .box.lit rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.dev-graph .box:focus {
+  outline: none;
+}
+.dev-graph text {
+  fill: var(--text);
+  font-size: 12px;
+  text-anchor: middle;
+}
+.dev-graph .count {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.dev-graph .edge {
+  fill: none;
+  stroke: var(--muted);
+  opacity: 0.45;
+}
+.dev-graph.chosen .edge {
+  opacity: 0.12;
+}
+.dev-graph .edge.lit {
+  stroke: var(--accent);
+  opacity: 1;
+}
+.dev-graph marker path {
+  fill: context-stroke;
+}
+.dev-graph-details .dev-link {
+  display: block;
+}

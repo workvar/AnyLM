@@ -200,15 +200,34 @@ export async function initNewProjectModal() {
       model: state.models[0] || "",
       folderPath,
     });
+    const template = el("np-template").value;
+    if (template) {
+      await window.api
+        .dev("templates.apply", p.id, { id: template })
+        .catch((e) => alert(`The project was created, but the template was not added: ${e.message}`));
+    }
     await loadProjects();
     await openProject(p.id);
     openProjectSettings(); // let the user configure it right away
   };
 }
 
+async function loadTemplates() {
+  const picker = el("np-template");
+  picker.value = "";
+  if (picker.options.length > 1) return;
+  for (const { id, name, description } of await window.api.dev("templates.list", "", {})) {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = `${name} (${description})`;
+    picker.appendChild(option);
+  }
+}
+
 export async function createProject() {
   npLocationManual = false;
   if (!npDefault) npDefault = await window.api.pfilesDefaultBase();
+  await loadTemplates();
   el("np-name").value = "";
   updateNpLocation();
   el("new-project-modal").classList.remove("hidden");

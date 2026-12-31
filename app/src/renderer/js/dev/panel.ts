@@ -1,0 +1,22 @@
+// What a Dev tools panel provides, and what it can ask of the workspace.
+interface Workspace {
+  /** Open another panel, optionally telling it what to show. */
+  show(panel: string, target?: unknown): void;
+}
+
+interface Panel {
+  id: string;
+  title: string;
+  /** One sentence under the title. */
+  help: string;
+  /** Fill `body`. May return a function that runs when the panel closes. */
+  render(body: UiElement, workspace: Workspace, target?: any): void | (() => void) | Promise<void>;
+}
+
+/** Tells the code viewer which file and line to open. */
+interface FileTarget {
+  path: string;
+  line?: number;
+}
+
+export type { Panel, Workspace, FileTarget };

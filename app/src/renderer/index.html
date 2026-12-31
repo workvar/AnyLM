@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="session.css" />
     <link rel="stylesheet" href="context-files.css" />
+    <link rel="stylesheet" href="dev.css" />
+    <link rel="stylesheet" href="dev-code.css" />
     <script type="module" src="js/awc-boot.js"></script>
     <script>
       // Tag the platform before paint so macOS glass styling applies with no flash.
@@ -203,6 +205,7 @@
               <div class="seg" id="detail-tabs">
                 <button data-tab="chats" class="active">Chats</button>
                 <button data-tab="files">Files</button>
+                <button data-tab="dev">Dev tools</button>
               </div>
               <button id="detail-manage" class="ghost small">Manage</button>
               <button id="detail-new-folder" class="ghost small">New folder</button>
@@ -211,6 +214,10 @@
           </header>
           <div id="project-chats" class="folders-wrap"></div>
           <div id="project-files" class="folders-wrap hidden"></div>
+          <div id="project-dev" class="hidden">
+            <nav id="dev-nav" aria-label="Dev tools"></nav>
+            <div id="dev-panel"></div>
+          </div>
         </section>
 
         <section id="convo-view" class="hidden">
@@ -936,6 +943,8 @@
           <input id="np-location" class="auth-input" aria-label="Storage location" />
           <button id="np-browse" class="ghost small">Change…</button>
         </div>
+        <label class="field-label" for="np-template">Start from</label>
+        <select id="np-template"><option value="">An empty folder</option></select>
         <div class="modal-foot">
           <button id="np-cancel" class="ghost">Cancel</button>
           <button id="np-create" class="primary">Create</button>

@@ -1,6 +1,7 @@
 // Switches the main-area views and keeps the sidebar selection in sync.
 import { el } from "./dom.js";
 import { state } from "./state.js";
+import { closeWorkspace } from "./dev/workspace.js";
 
 // Which sidebar button "owns" each view.
 function navFor(view) {
@@ -12,6 +13,7 @@ function navFor(view) {
 
 export function showView(view) {
   state.view = view;
+  if (view !== "project") closeWorkspace();
   el("projects-view").classList.toggle("hidden", view !== "projects");
   el("project-detail").classList.toggle("hidden", view !== "project");
   el("artifacts-view").classList.toggle("hidden", view !== "artifacts");
