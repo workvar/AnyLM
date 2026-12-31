@@ -13,7 +13,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const PRODUCT_NAME = "AnyLM";
-export const TAGLINE = "One router. Every model. Zero duplication.";
+export const TAGLINE = "The local AI development IDE.";
 /** Keep ≤ ~155 chars (search) and ideally ≤ ~125 (social OG previews). */
 export const DESCRIPTION =
-  "AnyLM: local Ollama workspace with projects, RAG, multi-agent chat, and one OpenAI-compatible endpoint for every local app.";
+  "A free code editor with AI that runs on your own Ollama models. Edit, test, query and release without sending code away.";

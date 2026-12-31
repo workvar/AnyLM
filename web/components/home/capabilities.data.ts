@@ -1,4 +1,4 @@
-export type CapabilityTab = "skills" | "tools" | "platform";
+export type CapabilityTab = "tools" | "skills";
 
 export interface CapabilityItem {
   name: string;
@@ -9,9 +9,8 @@ export interface CapabilityItem {
 }
 
 export const CAPABILITY_TABS: { id: CapabilityTab; label: string }[] = [
-  { id: "skills", label: "Skills" },
   { id: "tools", label: "Tools" },
-  { id: "platform", label: "Platform" },
+  { id: "skills", label: "Skills" },
 ];
 
 export const SKILLS: CapabilityItem[] = [
@@ -38,13 +37,13 @@ export const SKILLS: CapabilityItem[] = [
   {
     name: "Project-first coding",
     description:
-      "On coding turns, scaffold and write files in a working folder, research docs when online, and reply with a short summary — not a full source dump.",
+      "On coding turns, scaffold and write files in a working folder, research docs when online, and reply with a short summary instead of a full source dump.",
     group: "Built-in",
   },
   {
     name: "Research specialist",
     description:
-      "Phase 2 multi-agent research role that plans deeper web + doc passes on complex questions.",
+      "Research role that plans deeper web + doc passes on complex questions.",
     group: "Built-in",
   },
   {
@@ -79,21 +78,25 @@ export const TOOLS: CapabilityItem[] = [
     name: "write_file",
     description: "Create or overwrite a text file inside the working folder.",
     group: "Filesystem",
+    risky: true,
   },
   {
     name: "create_directory",
     description: "Create a folder and any missing parents.",
     group: "Filesystem",
+    risky: true,
   },
   {
     name: "move_path",
     description: "Move or rename a file or folder in the working folder.",
     group: "Filesystem",
+    risky: true,
   },
   {
     name: "copy_path",
     description: "Copy a file or folder inside the working folder.",
     group: "Filesystem",
+    risky: true,
   },
   {
     name: "delete_path",
@@ -105,6 +108,37 @@ export const TOOLS: CapabilityItem[] = [
     name: "find_files",
     description: "Search recursively by name substring or glob.",
     group: "Filesystem",
+  },
+  {
+    name: "create_project",
+    description: "Create an AnyLM project with its own folder.",
+    group: "Filesystem",
+    risky: true,
+  },
+  {
+    name: "browser_open",
+    description: "Open your running app from localhost in a test browser.",
+    group: "Browser",
+  },
+  {
+    name: "browser_click",
+    description: "Click a button or link on the open page.",
+    group: "Browser",
+  },
+  {
+    name: "browser_type",
+    description: "Type into a field on the open page.",
+    group: "Browser",
+  },
+  {
+    name: "browser_screenshot",
+    description: "Take a screenshot of the open page.",
+    group: "Browser",
+  },
+  {
+    name: "search_library_docs",
+    description: "Search stored docs for the exact package versions in the project.",
+    group: "Docs",
   },
   {
     name: "web_search",
@@ -140,8 +174,9 @@ export const TOOLS: CapabilityItem[] = [
   },
   {
     name: "generate_document",
-    description: "Write pdf, docx, pptx, or md from markdown content.",
+    description: "Write pdf, docx, pptx, xlsx or md files.",
     group: "Docs",
+    risky: true,
   },
   {
     name: "gcal_list_events",
@@ -175,67 +210,5 @@ export const TOOLS: CapabilityItem[] = [
     description: "Send mail from Outlook (confirm first).",
     group: "Connectors",
     risky: true,
-  },
-];
-
-export const PLATFORM: CapabilityItem[] = [
-  {
-    name: "Local OpenAI proxy",
-    description: "Fixed endpoint at http://127.0.0.1:3227/v1 for every app.",
-  },
-  {
-    name: "Model pooling",
-    description: "Discover installed models; keep one resident copy; queue requests.",
-  },
-  {
-    name: "Streaming chat",
-    description: "Token-by-token local replies with history stored on-device.",
-  },
-  {
-    name: "Projects + RAG",
-    description: "Chunk, embed, and retrieve attached reference documents.",
-  },
-  {
-    name: "Governance",
-    description: "Org-level model policy and per-member usage recording.",
-  },
-  {
-    name: "Auto-updates",
-    description: "Signed CI builds; the app updates itself in place.",
-  },
-  {
-    name: "Multi-agent orchestration",
-    description:
-      "On complex turns, plan and run specialized Phase 1 roles in parallel (within maxParallel), then synthesize one reply with an expandable agent trail.",
-  },
-  {
-    name: "Load protection",
-    description:
-      "Soft-stop the active turn and cap parallel agents when system RAM used stays over a configurable threshold (default 90%).",
-  },
-  {
-    name: "Ollama setup + boot splash",
-    description:
-      "Guided install/start when Ollama is missing or stopped, plus a splash so login never flashes before the real screen.",
-  },
-  {
-    name: "Artifacts explorer",
-    description:
-      "Browse and open generated documents across standalone and project folders; generate docs without requiring a project.",
-  },
-  {
-    name: "Tools toggle + model lock",
-    description:
-      "Labeled Tools control with project-wide persistence; locked model picker after the first message with a clear explanation.",
-  },
-  {
-    name: "Activity + reasoning strip",
-    description:
-      "Live thought / tool / reasoning status for the current turn; only the active phase stays live.",
-  },
-  {
-    name: "Document research quality",
-    description:
-      "Research-then-write guidance and thin-content rejection so generated PDFs/DOCX/MD stay substantive.",
   },
 ];

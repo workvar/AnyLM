@@ -12,7 +12,7 @@ function mark(cell: Cell) {
   if (cell === "partial") {
     return { label: "Partial", className: "text-[var(--color-bile)]" };
   }
-  return { label: "—", className: "text-white/35" };
+  return { label: "No", className: "text-white/55" };
 }
 
 function cellOf(row: ComparisonRow, key: (typeof COMPARISON_COLUMNS)[number]["key"]): Cell {
@@ -26,12 +26,11 @@ export default function Comparison() {
         <div className="max-w-2xl">
           <p className="text-sm text-[var(--color-slime)]">Compare</p>
           <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            How AnyLM sits next to the usual desktop stack
+            Next to other local model apps
           </h2>
           <p className="mt-4 text-[var(--color-mist)]">
-            Ollama and LM Studio remain excellent runtimes and chat GUIs. AnyLM&apos;s wedge is a
-            shared endpoint, pooled weights, projects, and governance — often alongside Ollama, not
-            instead of it.
+            Ollama and LM Studio are excellent at running models and chatting with them. AnyLM builds
+            on Ollama and adds the part where you write, check and ship code.
           </p>
         </div>
 

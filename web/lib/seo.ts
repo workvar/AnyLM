@@ -4,11 +4,13 @@ import { DESCRIPTION, PRODUCT_NAME, SITE_URL as CONFIG_SITE_URL, TAGLINE } from 
 /** Canonical site origin with no trailing slash. */
 export const SITE_URL = CONFIG_SITE_URL.replace(/\/$/, "");
 
-/** @deprecated Prefer DESCRIPTION from config — kept for tests/callers. */
+/** @deprecated Prefer DESCRIPTION from config, kept for tests/callers. */
 export const DEFAULT_DESCRIPTION = DESCRIPTION;
 
 export const DEFAULT_KEYWORDS = [
   "AnyLM",
+  "local AI IDE",
+  "AI code editor",
   "local LLM",
   "OpenAI compatible",
   "Ollama",

@@ -52,7 +52,7 @@ export default function PrivacyPage() {
       <section className="mt-10 space-y-4">
         <h2 className="font-display text-xl font-semibold">Website and downloads</h2>
         <p className="leading-relaxed text-[var(--color-mist)]">
-          The marketing site at anylm.app serves product pages and resolves download links from
+          The marketing site at anylm.workvar.com serves product pages and resolves download links from
           public GitHub Releases. Standard web server and CDN logs may include IP address, user
           agent, and requested URLs. We do not use the site to run third-party advertising pixels.
         </p>

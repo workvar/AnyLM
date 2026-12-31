@@ -33,7 +33,7 @@ export const SNIPPET_TOKENS: { text: string; kind: TokenKind }[] = [
   { text: "    ", kind: "plain" },
   { text: "api_key", kind: "plain" },
   { text: "=", kind: "punct" },
-  { text: '"anylm-local"', kind: "string" },
+  { text: '"anylm_your_key"', kind: "string" },
   { text: ",", kind: "punct" },
   { text: "\n", kind: "plain" },
   { text: ")", kind: "punct" },

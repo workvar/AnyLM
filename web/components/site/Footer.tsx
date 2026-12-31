@@ -4,9 +4,9 @@ import { PRODUCT_NAME, REPO_URL } from "@/lib/config";
 export default function Footer() {
   return (
     <footer className="border-t border-white/5 py-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-sm text-[var(--color-mist)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-[75rem] flex-col gap-6 px-6 text-sm text-[var(--color-mist)] sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {PRODUCT_NAME}. Local-first — inference on your machine.
+          © {new Date().getFullYear()} {PRODUCT_NAME}. Your code and models stay on your machine.
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <Link href="/download" className="transition hover:text-white">

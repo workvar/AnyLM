@@ -43,7 +43,7 @@ async function main() {
   render(logoSvg, path.join(pub, "apple-touch-icon.png"), 180);
   render(logoSvg, path.join(pub, "favicon-32.png"), 32);
   render(socialSvg, path.join(press, "social-1200x630.png"), 1200);
-  render(socialSvg, path.join(pub, "og.png"), 1200);
+  // web/public/og.png is a screenshot of the app, so it is not drawn here.
 
   // favicon.ico: write 32px PNG as favicon.png (modern browsers); keep ico-less fallback
   fs.copyFileSync(path.join(pub, "favicon-32.png"), path.join(pub, "favicon.png"));
