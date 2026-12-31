@@ -12,6 +12,8 @@ import * as appMenu from "./src/main/menu";
 import * as analytics from "./src/main/analytics";
 import { killAll as stopCommands } from "./src/main/tools/shell";
 import { close as closeDatabase } from "./src/main/db";
+import { closeAll as closeTestBrowsers } from "./src/main/dev/browser/sessions";
+import { appWindow } from "./src/main/window";
 import { PRODUCT_NAME, productDisplayName } from "./src/main/product";
 
 // Force the app name everywhere (menu bar, dock, About) — without this the dev
@@ -68,6 +70,8 @@ function createWindow(): void {
       if (/^https?:\/\//i.test(url)) shell.openExternal(url);
     }
   });
+  // Hidden test browsers would otherwise keep the app running.
+  win.on("closed", closeTestBrowsers);
   win.loadFile(RENDERER_HTML);
 
   // macOS 26+: apply the native Liquid Glass view (no-op elsewhere).
@@ -108,7 +112,7 @@ app.whenReady().then(async () => {
   analytics.init();
   analytics.trackAppOpened();
   app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    if (!appWindow()) createWindow();
   });
 });
 

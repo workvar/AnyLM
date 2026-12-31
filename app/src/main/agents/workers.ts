@@ -215,6 +215,8 @@ async function runTool(
         ? await execSkill(fname, fargs, confirm)
         : await execTool(fname, fargs, confirm, deps.skillToolAllow, {
             projectId: deps.project ? deps.project.id : null,
+            model: opts.model,
+            prompt: step.goal,
             onFile: deps.onFile || (() => {}),
             ask,
             fetchedUrls,

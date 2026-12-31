@@ -18,6 +18,11 @@ const LABELS: Record<string, string> = {
   run_shell: "Running a command on your computer",
   open_app_or_url: "Opening something on your computer",
   get_time: "Checking the time",
+  search_library_docs: "Reading library docs",
+  browser_open: "Opening your app in the test browser",
+  browser_click: "Clicking in the test browser",
+  browser_type: "Filling in a field in the test browser",
+  browser_screenshot: "Taking a screenshot of your app",
 };
 
 // A tool's family, used for icons and for grouping in the trail.
@@ -38,6 +43,11 @@ const KINDS: Record<string, string> = {
   open_app_or_url: "shell",
   ask_user: "ask",
   get_time: "clock",
+  search_library_docs: "search",
+  browser_open: "network",
+  browser_click: "network",
+  browser_type: "network",
+  browser_screenshot: "read",
 };
 
 function labelFor(name: string): string {

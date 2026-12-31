@@ -308,6 +308,14 @@ interface AnyLmApi {
   /** Read a document as plain text, to attach it to a chat. */
   readFileText(file: FileUpload): Promise<FileTextResult>;
 
+  // Dev tools of a project
+  dev<K extends DevMethod>(
+    method: K,
+    projectId: string,
+    args: DevMethods[K]["args"]
+  ): Promise<DevMethods[K]["result"]>;
+  onDevProgress(cb: (progress: DevProgress) => void): () => void;
+
   /**
    * Streaming chat. onChunk(text) fires per token; resolves when done.
    * onReplace(text), if provided, fires when the main process rewrites the

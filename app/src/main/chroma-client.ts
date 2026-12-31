@@ -15,9 +15,10 @@ try {
 const GENERAL = "anylm_general";
 const PROJECT_CONTEXT = "anylm_project_context";
 const PROJECT_MEMORY = "anylm_project_memory";
+const LIBRARY_DOCS = "anylm_library_docs";
 // Sentinel for the organization's shared knowledge base (one per org).
 const ORG_SHARED = "@org_shared";
-const PROJECT_SCOPED = new Set([PROJECT_CONTEXT, PROJECT_MEMORY]);
+const PROJECT_SCOPED = new Set([PROJECT_CONTEXT, PROJECT_MEMORY, LIBRARY_DOCS]);
 
 // Chroma collection names allow [a-zA-Z0-9._-], 3-63 chars.
 function slug(v: unknown): string {
@@ -152,6 +153,7 @@ export {
   GENERAL,
   PROJECT_CONTEXT,
   PROJECT_MEMORY,
+  LIBRARY_DOCS,
   ORG_SHARED,
   getClient,
   clientFor,

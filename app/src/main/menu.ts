@@ -3,6 +3,7 @@
 // scripts/fix-electron-bundle.js); app.setName() alone is not enough.
 import { app, Menu, shell, BrowserWindow } from "electron";
 import { PRODUCT_NAME, productDisplayName } from "./product";
+import { appWindow } from "./window";
 
 const isMac = process.platform === "darwin";
 
@@ -14,7 +15,7 @@ type MenuContext = {
 let context: MenuContext = {};
 
 function send(action: string, payload: Record<string, unknown> = {}): void {
-  const win = BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0];
+  const win = BrowserWindow.getFocusedWindow() || appWindow();
   if (win && !win.isDestroyed()) win.webContents.send("menu:action", { action, ...payload });
 }
 

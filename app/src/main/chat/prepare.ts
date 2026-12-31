@@ -1,6 +1,7 @@
 // Builds the prompt for one turn: system blocks, then the conversation fitted
 // to the context window. Also tells the renderer what the model was given.
 import * as contextPrompt from "../context-prompt";
+import { rulesBlock } from "../dev/edits/rules";
 import * as documentIntent from "../documents/intent";
 import * as history from "../history";
 import { isProjectCodingIntent } from "../project-coding/intent";
@@ -77,17 +78,18 @@ async function prepare(turn: Turn): Promise<Prepared> {
 
   const found = await gather(turn.project, turn.threadId, text);
   const guidance = await toolGuidance(turn, format, projectCoding);
+  const rules = turn.project ? rulesBlock(turn.project.id) : "";
   const personal = userContext.promptBlock();
   sendContext(turn, found, !!personal, format);
 
-  const system = [...found.blocks, ...guidance.blocks, personal].filter(Boolean).join(DIVIDER);
+  const system = [...found.blocks, ...guidance.blocks, rules, personal].filter(Boolean).join(DIVIDER);
   const conversation = await fitConversation(turn, system);
   const full = withImages(conversation, turn.attachments.images);
   if (system) full.unshift({ role: "system", content: system });
 
   return {
     full,
-    toolInstructions: guidance.blocks.join(DIVIDER),
+    toolInstructions: [...guidance.blocks, rules].filter(Boolean).join(DIVIDER),
     ...resolveTools(turn, !!format),
     wantsDocument: !!format,
     explicitFormat: text ? documentIntent.detectExplicit(text) : null,

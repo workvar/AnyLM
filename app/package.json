@@ -31,7 +31,9 @@
     "electron-updater": "^6.3.9",
     "jszip": "^3.10.1",
     "mammoth": "^1.9.0",
+    "pg": "8.23.1",
     "pptxgenjs": "^3.12.0",
+    "semver": "7.8.6",
     "unpdf": "1.9.1"
   },
   "optionalDependencies": {
@@ -41,6 +43,8 @@
     "@electron/rebuild": "^4.0.6",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.10.0",
+    "@types/pg": "^8.23.1",
+    "@types/semver": "^7.8.0",
     "electron": "^42.5.0",
     "electron-builder": "^26.15.3",
     "js-yaml": "^4.1.0",

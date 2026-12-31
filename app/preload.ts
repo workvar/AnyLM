@@ -251,6 +251,18 @@ const api: AnyLmApi = {
     ipcRenderer.invoke("context:remove", { projectId, contextId }),
   readFileText: (file) => ipcRenderer.invoke("files:read-text", file),
 
+  // Dev tools: one typed call for all of them (see DevMethods).
+  dev: async (method, projectId, args) => {
+    const reply = await ipcRenderer.invoke("dev:call", { method, projectId, args });
+    if (reply.error) throw new Error(reply.error);
+    return reply.value;
+  },
+  onDevProgress: (cb) => {
+    const fn = (_e, m) => cb(m);
+    ipcRenderer.on("dev:progress", fn);
+    return () => ipcRenderer.removeListener("dev:progress", fn);
+  },
+
   // Streaming chat. onChunk(text) called per token; resolves on done.
   // onReplace(text), if given, fires when the main process rewrites the
   // accumulated reply in place (e.g. stripping recovered tool-call JSON).

@@ -10,6 +10,7 @@ import * as ollama from "./ollama";
 import { EMBED_MODEL } from "./embed";
 import {
   GENERAL,
+  LIBRARY_DOCS,
   ORG_SHARED,
   PROJECT_CONTEXT,
   PROJECT_MEMORY,
@@ -184,5 +185,5 @@ async function available(): Promise<boolean> {
   }
 }
 
-export { GENERAL, PROJECT_CONTEXT, PROJECT_MEMORY, ORG_SHARED, addTexts, storeTexts, queryText, remove, clearCollection, count, available, newId };
+export { GENERAL, PROJECT_CONTEXT, PROJECT_MEMORY, LIBRARY_DOCS, ORG_SHARED, addTexts, storeTexts, queryText, remove, clearCollection, count, available, newId };
 

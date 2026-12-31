@@ -6,6 +6,7 @@ import { registerChatTurnIpc } from "./chat-turns";
 import { registerChatsIpc } from "./chats";
 import { registerConfirmsIpc } from "./confirms";
 import { registerContextIpc } from "./context";
+import { registerDevIpc } from "./dev";
 import { registerFilesIpc } from "./files";
 import { registerGovernanceIpc } from "./governance";
 import { registerKnowledgeIpc } from "./knowledge";
@@ -34,6 +35,7 @@ function registerIpc(): void {
   registerChatsIpc();
   registerContextIpc();
   registerChatTurnIpc();
+  registerDevIpc();
 }
 
 export { registerIpc };

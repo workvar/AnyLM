@@ -17,6 +17,9 @@ import {
   refuseRepeat,
   searchKey,
 } from "./search-budget";
+import { NAMES as BROWSER_TOOLS } from "../dev/browser/tool-defs";
+import { searchDocs } from "../dev/docs/search";
+import { recordMove, recordWrite } from "../dev/edits/record";
 import * as documents from "../documents";
 import { generateDocumentToolMessage } from "../documents/messages";
 import { normalizeFormat } from "../documents/normalize";
@@ -65,7 +68,21 @@ function isRisky(tool, args) {
   return !!tool.risky;
 }
 
+async function searchLibraryDocs(args, projectId?: string | null): Promise<string> {
+  if (!projectId) return "Error: library docs are only available inside a project";
+  const query = String(args.query || "").trim();
+  if (!query) return "Error: query required";
+  const found = await searchDocs(projectId, query, String(args.library || ""));
+  if (!found.length) return "Nothing found. The library may not be stored for this project.";
+  return found.map((p) => `[${p.source}]\n${p.text}`).join("\n\n");
+}
+
 async function execBuiltin(tool, args, context) {
+  if (BROWSER_TOOLS.has(tool.name)) {
+    // Loaded on first use: most turns never open the test browser.
+    const browserTools = await import("../dev/browser/tools");
+    return clip(await browserTools.execute(tool.name, args, context?.projectId, context?.model));
+  }
   switch (tool.name) {
     case "ask_user": {
       if (!context || !context.ask) return "Error: cannot reach the user right now.";
@@ -122,11 +139,21 @@ async function execBuiltin(tool, args, context) {
         return `Error: ${e.message}`;
       }
     case "write_file":
-      return fsTools.writeFile(args);
+      return recordWrite(
+        contextRoot.resolveInside(args.path),
+        String(args.content ?? ""),
+        { model: context?.model, prompt: context?.prompt },
+        () => fsTools.writeFile(args)
+      );
     case "create_directory":
       return fsTools.createDirectory(args);
-    case "move_path":
-      return fsTools.movePath(args);
+    case "move_path": {
+      const result = fsTools.movePath(args);
+      if (!result.startsWith("Error")) {
+        recordMove(contextRoot.resolveInside(args.from), contextRoot.resolveInside(args.to));
+      }
+      return result;
+    }
     case "copy_path":
       return fsTools.copyPath(args);
     case "delete_path":
@@ -178,6 +205,8 @@ async function execBuiltin(tool, args, context) {
         timeoutSeconds: args.timeout_seconds,
         signal: context?.signal,
       });
+    case "search_library_docs":
+      return clip(await searchLibraryDocs(args, context?.projectId));
     case "http_fetch": {
       const url = String(args.url || "");
       const method = String(args.method || "GET").toUpperCase();
@@ -221,7 +250,7 @@ async function execCustom(tool, args, context) {
 // confirm(tool, args) → Promise<boolean>; only invoked for risky calls.
 // allow: optional Set of names permitted even when globally disabled
 // (tools referenced by an enabled skill).
-// context: { projectId, model?, onFile, onProjectCreated?, ask, fetchedUrls?,
+// context: { projectId, model?, prompt?, onFile, onProjectCreated?, ask, fetchedUrls?,
 // searchedQueries?, wantedFormat?, signal? }: chat context for tools that write
 // project files, need an answer from the user, soft-dedupe http_fetch URLs
 // within a turn, or must end when the user presses Stop.

@@ -24,6 +24,7 @@ function execute(turn: Turn, prepared: Prepared, cache: TurnCache, name: string,
   return toolsExec.execute(name, args, confirm, prepared.skillToolAllow, {
     projectId: project ? project.id : null,
     model: turn.model,
+    prompt: turn.lastUser?.content || "",
     // A project the model created mid-turn, so the sidebar shows it at once.
     onProjectCreated: (p: unknown) => send("projects:created", p),
     // Generated documents surface as a clickable file card in the chat.

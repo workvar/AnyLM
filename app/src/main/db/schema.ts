@@ -1,4 +1,4 @@
-// Tables for projects, their threads, and standalone chats.
+// Tables for projects, their threads, standalone chats, and Dev tools records.
 //
 // Each row keeps its full record as JSON in `data`, plus the few columns that
 // lists sort and filter on. Saving one message therefore rewrites one thread,
@@ -41,6 +41,32 @@ const MIGRATIONS: string[] = [
     source      TEXT PRIMARY KEY,
     imported_at TEXT NOT NULL
   );
+  `,
+  `
+  CREATE TABLE project_items (
+    seq        INTEGER PRIMARY KEY AUTOINCREMENT,
+    id         TEXT NOT NULL,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    kind       TEXT NOT NULL,
+    data       TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE (project_id, kind, id)
+  );
+  CREATE TABLE ai_edits (
+    seq        INTEGER PRIMARY KEY AUTOINCREMENT,
+    id         TEXT NOT NULL UNIQUE,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    path       TEXT NOT NULL,
+    before     TEXT,
+    after      TEXT NOT NULL,
+    model      TEXT NOT NULL,
+    prompt     TEXT NOT NULL,
+    status     TEXT NOT NULL DEFAULT 'open',
+    learned    INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX ai_edits_by_file ON ai_edits (project_id, path);
   `,
 ];
 

@@ -1,6 +1,7 @@
 // What a turn draws on besides the conversation itself: project files, shared
 // project memory, the knowledge graph, and the general knowledge base.
 import * as context from "../context";
+import { docsBlock, searchDocs } from "../dev/docs/search";
 import * as graph from "../graph";
 import * as memory from "../memory";
 import * as vectorstore from "../vectorstore";
@@ -49,6 +50,10 @@ async function gather(
   const used = retrieved.length ? retrieved : project.contexts || [];
   found.sources = [...new Set(used.map((s) => s.name))];
   if (!query) return found;
+
+  const docs = await searchDocs(project.id, query);
+  if (docs.length) found.blocks.push(docsBlock(docs));
+  found.sources.push(...new Set(docs.map((d) => d.library)));
 
   const recalled = await memory.recall({ projectId: project.id, threadId, query });
   if (recalled) found.blocks.push(recalled);
