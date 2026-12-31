@@ -1,4 +1,4 @@
-import { app, BrowserWindow, session, shell } from "electron";
+import { app, BrowserWindow, dialog, session, shell } from "electron";
 import * as path from "path";
 import { registerIpc } from "./src/main/ipc";
 import { registerProtocol } from "./src/main/protocol";
@@ -39,8 +39,8 @@ registerProtocol();
 
 function createWindow(): void {
   const win = new BrowserWindow({
-    width: 1180,
-    height: 780,
+    width: 1440,
+    height: 900,
     minWidth: 900,
     minHeight: 600,
     title: displayName,
@@ -70,6 +70,18 @@ function createWindow(): void {
       if (/^https?:\/\//i.test(url)) shell.openExternal(url);
     }
   });
+  // The editor blocks closing while files have unsaved changes.
+  win.webContents.on("will-prevent-unload", (event) => {
+    const choice = dialog.showMessageBoxSync(win, {
+      type: "warning",
+      message: "Close without saving?",
+      detail: "Some files have changes you have not saved.",
+      buttons: ["Go back", "Close without saving"],
+      defaultId: 0,
+      cancelId: 0,
+    });
+    if (choice === 1) event.preventDefault();
+  });
   // Hidden test browsers would otherwise keep the app running.
   win.on("closed", closeTestBrowsers);
   win.loadFile(RENDERER_HTML);
@@ -96,7 +108,7 @@ app.whenReady().then(async () => {
     applicationName: displayName,
     applicationVersion: app.getVersion(),
     iconPath: APP_ICON,
-    credits: "A local-first LLM workspace.",
+    credits: "A local-first AI development environment.",
   });
   appMenu.install();
   // Allow the camera (attach > Camera); deny other permission requests.

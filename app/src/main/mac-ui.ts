@@ -14,7 +14,7 @@ function windowOptions() {
   if (!isMac) return {};
   const base = {
     titleBarStyle: "hiddenInset", // inset traffic lights, frameless title area
-    trafficLightPosition: { x: 16, y: 18 },
+    trafficLightPosition: { x: 12, y: 11 },
   };
   if (supportsLiquidGlass) {
     return { ...base, transparent: true, backgroundColor: "#00000000" };

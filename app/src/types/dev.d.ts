@@ -21,6 +21,35 @@ interface DevFile {
   coverage: Array<number | null> | null;
 }
 
+/** Not saved when the file changed on disk since it was opened. */
+interface SaveResult {
+  saved: boolean;
+}
+
+interface SearchOptions {
+  query: string;
+  matchCase: boolean;
+  regex: boolean;
+}
+interface SearchMatch {
+  line: number;
+  before: string;
+  match: string;
+  after: string;
+}
+interface SearchResult {
+  files: Array<{ path: string; matches: SearchMatch[] }>;
+  matches: number;
+  truncated: boolean;
+}
+
+/** Modified, new, or deleted. */
+type GitLetter = "M" | "U" | "D";
+interface GitStatus {
+  branch: string | null;
+  files: Record<string, GitLetter>;
+}
+
 /** The AI edit a line came from. */
 interface LineAuthor {
   editId: string;
@@ -255,6 +284,14 @@ interface DevMethods {
   "items.remove": { args: { kind: DevItemKind; id: string }; result: boolean };
   "files.list": { args: {}; result: string[] };
   "files.read": { args: { path: string }; result: DevFile };
+  /** `opened` is the text the editor started from; null saves regardless. */
+  "files.save": { args: { path: string; text: string; opened: string | null }; result: SaveResult };
+  "files.create": { args: { path: string; folder: boolean }; result: string };
+  "files.rename": { args: { path: string; to: string }; result: string };
+  "files.trash": { args: { path: string }; result: boolean };
+  "files.reveal": { args: { path: string }; result: boolean };
+  "files.search": { args: SearchOptions; result: SearchResult };
+  "git.status": { args: {}; result: GitStatus };
   "setup.check": { args: {}; result: SetupCheck[] };
   "templates.list": { args: {}; result: ProjectTemplate[] };
   "templates.apply": { args: { id: string }; result: string[] };
