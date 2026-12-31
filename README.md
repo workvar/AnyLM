@@ -2,7 +2,7 @@
 
 **The AI code editor that runs on your machine.** A free, open source development IDE built on [Ollama](https://ollama.com). Local models read your project, write code, run it and test it in a browser. No account, and no code sent to a cloud model.
 
-[Download](https://anylm.workvar.com/download) · [Website](https://anylm.workvar.com) · [Releases](https://github.com/workvar/AnyLM/releases) · [Contributing](CONTRIBUTING.md)
+[Download](https://anylm.workvar.com/download) · [Docs](https://anylm.workvar.com/docs) · [Website](https://anylm.workvar.com) · [Releases](https://github.com/workvar/AnyLM/releases) · [Contributing](CONTRIBUTING.md)
 
 ![AnyLM with a project open: explorer, code editor and AI chat](web/public/screenshots/editor.webp)
 
@@ -18,13 +18,13 @@
 
 3. Open AnyLM, choose **Continue without signing in**, and create a project in the folder with your code.
 
-Models need tool calling to edit files. The Models page in Settings shows which ones fit your computer's memory.
+The [docs](https://anylm.workvar.com/docs) continue from here, with worked examples. Models need tool calling to edit files. The Models page in Settings shows which ones fit your computer's memory.
 
 ## Features
 
 ### Editor
 
-- **Code editor** (CodeMirror 6): highlighting for over 30 file types, folding, multiple cursors, bracket matching, find and replace.
+- **Code editor** (CodeMirror 6): highlighting for over 30 file types, folding, multiple cursors, bracket matching, find and replace, minimap and breadcrumbs.
 - **Tabs** for files and tools, with unsaved changes marked.
 - **Explorer**: create, rename, move and trash files, with git marks for new and changed files.
 - **Go to file** and a **command palette** in one box.
@@ -106,7 +106,7 @@ Chat, embeddings and indexing run locally. These things use the network:
 - **Packages**, which sends package names and versions to npm and PyPI when you press Scan.
 - Update checks against GitHub.
 - Sign-in and organization data, if you use an account.
-- Usage analytics, only if you accept them when asked.
+- Usage analytics, until you decline them. The app asks, and Settings, Privacy lists what is sent. By default that includes chat and project titles and model names, but not messages, code or files.
 
 ## Use the local API
 
