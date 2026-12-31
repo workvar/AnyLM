@@ -33,6 +33,7 @@ unauthenticated rate limit while developing.
 | Route       | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
 | `/`         | Screenshot tour, full feature list, setup, shortcuts, tool catalog, API, comparison |
+| `/docs`, `/docs/[slug]` | How to use the app, with worked examples                        |
 | `/download` | Every asset in the latest release, grouped by platform and arch      |
 | `/releases` | Full version history, so older builds stay reachable                 |
 | `/privacy`  | Local-first privacy summary (accounts vs on-device data)             |
@@ -48,6 +49,15 @@ Each list on the home page has its own data file in `components/home/*.data.ts`.
 
 `public/screenshots/*.webp` and `public/og.png` are taken from the real desktop
 app with a sample project. Retake them when the app's look changes.
+
+## Docs pages
+
+Each page is one Markdown file in `content/docs`, listed in `lib/docs/nav.ts`,
+which also sets the order, the side menu and the sitemap. To add a page, add the
+file and its entry. Code blocks marked `prompt` are requests to type in the
+app's chat, and `Mod Shift P` in backticks is drawn as keys.
+
+Update the matching page when a feature or a button's name changes in the app.
 
 ## Visual language
 

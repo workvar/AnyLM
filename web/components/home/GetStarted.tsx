@@ -1,4 +1,5 @@
 import { REPO_URL } from "@/lib/config";
+import Keys from "@/components/site/Keys";
 import { SHORTCUTS } from "./shortcuts.data";
 
 const SETUP = `# 1. Models, through Ollama
@@ -31,12 +32,8 @@ export default function GetStarted() {
           {SHORTCUTS.map(([action, keys]) => (
             <div key={action} className="flex items-center justify-between border-b border-white/10 py-2.5 text-sm">
               <dt className="text-white">{action}</dt>
-              <dd className="flex gap-1">
-                {keys.split(" ").map((key) => (
-                  <kbd key={key} className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-xs text-white">
-                    {key}
-                  </kbd>
-                ))}
+              <dd>
+                <Keys keys={keys} />
               </dd>
             </div>
           ))}

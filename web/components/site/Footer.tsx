@@ -9,6 +9,9 @@ export default function Footer() {
           © {new Date().getFullYear()} {PRODUCT_NAME}. Your code and models stay on your machine.
         </p>
         <div className="flex flex-wrap items-center gap-6">
+          <Link href="/docs" className="transition hover:text-white">
+            Docs
+          </Link>
           <Link href="/download" className="transition hover:text-white">
             Download
           </Link>

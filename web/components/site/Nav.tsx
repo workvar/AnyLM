@@ -7,7 +7,7 @@ const LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/#api", label: "API" },
   { href: "/#compare", label: "Compare" },
-  { href: "/download", label: "Download" },
+  { href: "/docs", label: "Docs" },
   { href: "/releases", label: "Releases" },
 ];
 
@@ -53,7 +53,12 @@ export default function Nav() {
           </a>
         </nav>
 
-        <NavDownloadCta />
+        <div className="flex items-center gap-4">
+          <Link href="/docs" className="text-sm text-[var(--md-sys-color-on-surface-variant)] md:hidden">
+            Docs
+          </Link>
+          <NavDownloadCta />
+        </div>
       </div>
     </header>
   );
