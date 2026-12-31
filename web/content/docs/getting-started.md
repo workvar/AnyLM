@@ -26,11 +26,11 @@ You can also do this in AnyLM, under **Settings > Models**, which shows which mo
 
 ![A project open in AnyLM, with files on the left, code in the middle and chat on the right](/screenshots/editor.webp)
 
-Files are on the left, code is in the middle and the chat is on the right. The bar at the bottom shows your git branch and whether Ollama and Chroma, the search index, are running.
+Files are on the left, code is in the middle and the chat is on the right. The bar at the bottom shows your git branch and whether Ollama and **Memory**, the search index, are running.
 
 ## Ask your first question
 
-Open the chat with `Mod L`, pick your model and press **Tools** below the message box, so that the model can read your files. Then ask:
+Open the chat with `Mod L`, pick your model and turn on tools with the wrench button below the message box, so that the model can read your files. Then ask:
 
 ```prompt
 Read this project and explain what it does, which file starts it, and how I run its tests.

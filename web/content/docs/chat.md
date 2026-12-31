@@ -1,6 +1,6 @@
 ## Let it work in your files
 
-Press **Tools** below the message box. With tools on, a model can read, write, move and delete files in the project, run commands, search the web and test your app. With tools off, it only answers.
+Turn on tools with the wrench button below the message box. With tools on, a model can read, write, move and delete files in the project, run commands, search the web and test your app. With tools off, it only answers.
 
 AnyLM asks whether you want tools for this chat only, or for all new ones too.
 

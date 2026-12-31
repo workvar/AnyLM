@@ -31,7 +31,7 @@ Give the request a name and press **Save**, so you can send it again later.
 
 ## 3. Ask for a change
 
-Open the chat with `Mod L`, press **Tools** below the message box, and ask for one clear thing:
+Open the chat with `Mod L`, turn on tools with the wrench button below the message box, and ask for one clear thing:
 
 ```prompt
 Add POST /greetings to src/app.ts. It takes JSON with a "name", and replies with status 201 and { "message": ... } from greet(). If the name is missing or empty, reply with status 400 and { "error": "name is required" }. Add tests for both cases.

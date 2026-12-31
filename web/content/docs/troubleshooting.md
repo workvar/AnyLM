@@ -10,7 +10,7 @@ If that fails, start the Ollama app, or run `ollama serve`. If it works but the 
 
 ## The AI shows code but does not change files
 
-- Check that **Tools** is on, below the message box.
+- Check that tools are on. The wrench button below the message box is green when they are.
 - Use a model with tool calling, from [Ollama's list](https://ollama.com/search?c=tools).
 - Ask for the change directly, and name the file: "Edit `src/app.ts` and add ...".
 
