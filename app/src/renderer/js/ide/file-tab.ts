@@ -3,7 +3,8 @@ import { node } from "../dom.js";
 import { createEditor, type EditorHandle } from "../editor/codemirror.js";
 import { state } from "../state.js";
 import { button } from "../dev/ui.js";
-import { filesChanged } from "./events.js";
+import { breadcrumbs } from "./breadcrumbs.js";
+import { filesChanged, showInTree } from "./events.js";
 import { paintCursor, paintFileInfo } from "./status-bar.js";
 import { activate, addTab, closeTab, findTab, paintTabs, type Tab } from "./tabs.js";
 
@@ -43,7 +44,7 @@ async function create(path: string, openEdit: (id: string) => void): Promise<Fil
   const host = node("div", "ed-file");
   const slot = node("div", "ed-notes");
   const area = node("div", "ed-area");
-  host.append(slot, area);
+  host.append(breadcrumbs(path, showInTree), slot, area);
   const clear = () => slot.replaceChildren();
   let at: [number, number] = [1, 1];
 
@@ -114,7 +115,7 @@ async function create(path: string, openEdit: (id: string) => void): Promise<Fil
     path,
     editor,
     onShow: () => {
-      paintFileInfo(path, editor.language);
+      paintFileInfo({ language: editor.language, indent: editor.indent, crlf: file.text.includes("\r\n") });
       paintCursor(...at);
     },
     onFind: () => editor.find(),

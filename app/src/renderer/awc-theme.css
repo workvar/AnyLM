@@ -142,8 +142,6 @@
   --r-xl: 20px;
   --r-pill: 999px;
 
-  --font-display: "Roboto", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Roboto", "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {
@@ -171,42 +169,8 @@
   --overlay-bg: color-mix(in srgb, #000 62%, transparent);
 }
 
-/* MD3-shaped native controls that are not yet AWC custom elements. */
-button.primary {
-  background: var(--md-sys-color-primary) !important;
-  color: var(--md-sys-color-on-primary) !important;
-  border-radius: var(--md-sys-shape-corner-full, 999px) !important;
-  border: none !important;
-  box-shadow: var(--md-sys-elevation-level1, none);
-}
-
-button.primary:hover {
-  filter: brightness(1.06);
-}
-
-button.ghost {
-  background: transparent !important;
-  color: var(--md-sys-color-primary) !important;
-  border: 1px solid var(--md-sys-color-outline) !important;
-  border-radius: var(--md-sys-shape-corner-full, 999px) !important;
-}
-
-button.ghost:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent) !important;
-}
-
-.auth-input,
-input.auth-input,
-textarea.auth-input,
-#sidebar-search,
-#chat-input {
-  border-radius: var(--md-sys-shape-corner-medium, 12px) !important;
-  border-color: var(--md-sys-color-outline) !important;
-  background: var(--md-sys-color-surface-container-highest) !important;
-  color: var(--md-sys-color-on-surface) !important;
-}
-
 #auth-screen md-card {
+  font-family: var(--font-sans);
   width: min(400px, 92vw);
   --md-card-padding: 28px;
   --md-card-gap: 16px;
@@ -234,14 +198,14 @@ textarea.auth-input,
 }
 
 #auth-screen .auth-brand-name {
-  font: var(--md-sys-typescale-headline-small-font, 500 24px/32px Roboto, sans-serif);
+  font: var(--md-sys-typescale-headline-small-font, 500 24px/32px var(--font-sans));
   color: var(--md-sys-color-on-surface);
 }
 
 #auth-screen #auth-sub {
   margin: 0;
   color: var(--md-sys-color-on-surface-variant);
-  font: var(--md-sys-typescale-body-medium-font, 400 14px/20px Roboto, sans-serif);
+  font: var(--md-sys-typescale-body-medium-font, 400 14px/20px var(--font-sans));
 }
 
 #auth-screen .auth-toggle {
@@ -256,26 +220,6 @@ textarea.auth-input,
   color: var(--md-sys-color-primary);
   text-decoration: none;
   font-weight: 500;
-}
-
-#sidebar .new-chat-split {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px;
-  align-items: center;
-  padding: 0 12px;
-}
-
-#sidebar .new-chat-split md-button {
-  width: 100%;
-}
-
-#sidebar .side-search {
-  padding: 8px 12px 4px;
-}
-
-#sidebar .side-search md-text-field {
-  width: 100%;
 }
 
 .side-nav-glyph {
@@ -296,11 +240,6 @@ textarea.auth-input,
   white-space: nowrap;
   direction: ltr;
   -webkit-font-smoothing: antialiased;
-}
-
-#sidebar {
-  background: var(--md-sys-color-surface-container-low) !important;
-  border-right: 1px solid var(--md-sys-color-outline-variant) !important;
 }
 
 .brand-badge {
@@ -329,12 +268,6 @@ textarea.auth-input,
   border: 1px solid var(--md-sys-color-outline-variant) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-
-.modal {
-  background: var(--md-sys-color-surface-container-high) !important;
-  border: 1px solid var(--md-sys-color-outline-variant) !important;
-  border-radius: var(--md-sys-shape-corner-extra-large, 28px) !important;
 }
 
 md-button.full,

@@ -6,9 +6,12 @@ import { loadProjects, openProject, paintProjectHome } from "../projects.js";
 import { state } from "../state.js";
 import { showView } from "../nav.js";
 import { showTool } from "./editor-area.js";
+import { onShowInTree } from "./events.js";
 import { refreshExplorer } from "./explorer.js";
+import { icon } from "./icons.js";
 import { resetSearch } from "./search-pane.js";
 import { activate, activeTab, onTabChange } from "./tabs.js";
+import { toolIcon } from "./tool-icons.js";
 
 export type Pane = "explorer" | "search" | "chats" | "tools";
 
@@ -94,18 +97,23 @@ function sync(): void {
 function buildToolList(): void {
   const nav = el("dev-nav");
   for (const [name, panels] of PANEL_GROUPS) {
-    nav.appendChild(node("div", "pane-group", name));
+    const section = node("details", "pane-section");
+    section.open = true;
+    const head = node("summary");
+    head.append(icon("chevron"), node("span", "section-title", name));
+    section.append(head);
+    nav.appendChild(section);
     for (const panel of panels) {
       const b = node("button", "tree-row");
       b.type = "button";
       b.dataset.panel = panel.id;
       b.title = panel.help;
-      b.appendChild(node("span", "tree-name", panel.title));
+      b.append(icon(toolIcon(panel.id)), node("span", "tree-name", panel.title));
       b.onclick = async () => {
         await returnToProject();
         if (isIde()) showTool(panel.id);
       };
-      nav.appendChild(b);
+      section.appendChild(b);
     }
   }
 }
@@ -124,6 +132,7 @@ export function initLayout(): void {
   el("toggle-side").onclick = toggleSidebar;
   el("toggle-chat").onclick = toggleChat;
   onView(sync);
+  onShowInTree(() => showPane("explorer"));
   onTabChange((tab) => {
     for (const b of qsa("#dev-nav button")) b.classList.toggle("active", tab?.id === `tool:${b.dataset.panel}`);
   });

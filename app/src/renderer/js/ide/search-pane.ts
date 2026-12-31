@@ -4,6 +4,7 @@ import { el, node } from "../dom.js";
 import { state } from "../state.js";
 import { showFile } from "./editor-area.js";
 import { fileIcon } from "./file-icons.js";
+import { icon } from "./icons.js";
 
 const DELAY_MS = 250;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -24,6 +25,7 @@ function fileGroup({ path, matches }: SearchResult["files"][number]): UiElement 
   const head = node("summary");
   const folder = path.split("/").slice(0, -1).join("/");
   head.append(
+    icon("chevron"),
     fileIcon(path),
     node("span", "tree-name", path.split("/").pop()),
     node("span", "dev-muted search-folder", folder),

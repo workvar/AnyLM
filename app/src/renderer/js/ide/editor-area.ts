@@ -7,6 +7,7 @@ import { state } from "../state.js";
 import { onFilesChanged } from "./events.js";
 import { isFileTab, openFile } from "./file-tab.js";
 import { clearFileInfo } from "./status-bar.js";
+import { toolIcon } from "./tool-icons.js";
 import { activate, addTab, findTab, hasUnsaved, onTabChange, openTabs, type Tab } from "./tabs.js";
 
 interface ToolTab extends Tab {
@@ -58,7 +59,7 @@ function toolTab(id: string): ToolTab {
     id: `tool:${id}`,
     title: panel.title,
     hint: panel.help,
-    icon: { name: "tools" },
+    icon: { name: toolIcon(id) },
     host,
     aim: (target) => {
       next = target;

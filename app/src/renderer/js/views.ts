@@ -1,5 +1,6 @@
 // Pure rendering helpers. They touch the DOM but hold no app logic.
 import { el, node } from "./dom.js";
+import { icon } from "./ide/icons.js";
 import { renderMarkdown } from "./markdown.js";
 import { state } from "./state.js";
 
@@ -18,7 +19,8 @@ export function relTime(iso) {
 }
 
 function dotsButton(onMenu) {
-  const b = node("button", "card-dots", "⋯");
+  const b = node("button", "card-dots bar-btn");
+  b.append(icon("ellipsis"));
   b.type = "button";
   b.setAttribute("aria-label", "More");
   b.onclick = (e) => {
@@ -38,6 +40,7 @@ export function renderProjectCards(projects, emptyText, handlers) {
   }
   for (const p of projects) {
     const card = node("div", "card");
+    card.append(icon("folder"));
     const top = node("div", "card-top");
     top.appendChild(node("div", "card-title", p.name || "Untitled project"));
     top.appendChild(dotsButton((x, y) => handlers.onMenu(p, x, y)));
@@ -55,6 +58,7 @@ export function renderProjectCards(projects, emptyText, handlers) {
 
 function chatCard(t, handlers) {
   const card = node("div", "card");
+  card.append(icon("comment"));
   const top = node("div", "card-top");
   top.appendChild(node("div", "card-title", t.title || "New chat"));
   top.appendChild(dotsButton((x, y) => handlers.onChatMenu(t, x, y)));
@@ -129,6 +133,7 @@ export function renderRecents(items, activeKey, handlers) {
     const li = node("li", key === activeKey ? "active" : "");
     // activity.ts paints the working / waiting dot onto this row.
     li.dataset.convKey = key;
+    li.appendChild(icon(it.kind === "chat" ? "comment" : "folder"));
     li.appendChild(node("span", "conv-title", it.title || "New chat"));
     li.appendChild(node("span", "conv-dot"));
     li.onclick = () => handlers.onOpen(it);

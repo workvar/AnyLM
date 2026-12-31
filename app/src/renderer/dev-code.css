@@ -4,7 +4,7 @@
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 12px/1.6 var(--font-mono);
 }
 .dev-line {
   display: flex;

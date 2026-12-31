@@ -5,10 +5,13 @@ import { commands } from "./commands.js";
 import { showFile } from "./editor-area.js";
 import { projectFiles, refreshExplorer } from "./explorer.js";
 import { fileIcon } from "./file-icons.js";
+import { highlighted } from "./highlight.js";
 
 interface Choice {
   label: string;
   detail: string;
+  /** Shortcut, such as "Ctrl+Shift+F". */
+  keys?: string;
   icon?: UiElement;
   run(): unknown;
 }
@@ -16,6 +19,7 @@ interface Choice {
 const MAX_SHOWN = 60;
 let choices: Choice[] = [];
 let selected = 0;
+let typed = "";
 let returnTo: HTMLElement | null = null;
 
 /** Letters must appear in order; closer together and later in the path is better. */
@@ -47,7 +51,7 @@ function best<T>(items: T[], text: (item: T) => string, wanted: string): T[] {
 function find(typed: string): Choice[] {
   if (typed.startsWith(">")) {
     const wanted = typed.slice(1).trim().toLowerCase();
-    return best(commands(), (c) => c.label, wanted).map((c) => ({ label: c.label, detail: c.keys || "", run: c.run }));
+    return best(commands(), (c) => c.label, wanted).map((c) => ({ label: c.label, detail: "", keys: c.keys, run: c.run }));
   }
   // "app.ts:20" goes to line 20.
   const [, name, line] = /^(.*?)(?::(\d+))?$/.exec(typed.trim())!;
@@ -59,6 +63,13 @@ function find(typed: string): Choice[] {
   }));
 }
 
+function keyCaps(keys: string): UiElement {
+  const caps = node("span", "palette-keys");
+  const parts = keys.includes("+") ? keys.split("+") : [...keys];
+  caps.append(...parts.map((key) => node("kbd", "", key)));
+  return caps;
+}
+
 function paint(): void {
   const list = el("palette-list");
   list.replaceChildren(
@@ -68,7 +79,8 @@ function paint(): void {
       item.setAttribute("role", "option");
       item.setAttribute("aria-selected", String(i === selected));
       if (choice.icon) item.append(choice.icon);
-      item.append(node("span", "palette-label", choice.label), node("span", "palette-detail", choice.detail));
+      item.append(highlighted("palette-label", choice.label, typed), node("span", "palette-detail", choice.detail));
+      if (choice.keys) item.append(keyCaps(choice.keys));
       item.onmousedown = (e) => {
         e.preventDefault();
         accept(i);
@@ -86,7 +98,9 @@ function paint(): void {
 }
 
 function update(): void {
-  choices = find(el("palette-input").value);
+  const text = el("palette-input").value;
+  typed = text.replace(/^>|:\d+$/g, "").trim().toLowerCase();
+  choices = find(text);
   selected = 0;
   paint();
 }

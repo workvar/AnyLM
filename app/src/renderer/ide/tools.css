@@ -1,0 +1,93 @@
+/* Dev tools in the editor area. */
+.dev-panel {
+  padding: 0 20px 32px;
+}
+.dev-panel h2 {
+  padding-top: 16px;
+  font-size: 20px;
+  font-weight: 400;
+}
+.dev-panel h3 {
+  margin: 14px 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.dev-panel .dev-help {
+  margin: 4px 0 14px;
+}
+.dev-panel a,
+.dev-panel .dev-link {
+  border: none;
+  color: var(--link);
+  font-weight: 400;
+}
+.dev-row {
+  gap: 6px;
+}
+.dev-textarea {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dev-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 14px;
+}
+.dev-table {
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+.dev-table th,
+.dev-table td {
+  height: 24px;
+  padding: 3px 10px;
+  border-right: 1px solid var(--border);
+}
+.dev-table th {
+  background: var(--ide-side);
+  color: var(--text);
+  font-weight: 600;
+}
+.dev-table tr:hover td {
+  background: var(--hover);
+}
+.dev-panel .dev-list .dev-link {
+  height: 22px;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dev-panel .dev-list .dev-link:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+.dev-card,
+.dev-author {
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--ide-side);
+}
+.dev-card strong {
+  font-weight: 600;
+}
+.dev-item {
+  padding: 7px 0;
+}
+.dev-pre,
+.dev-code,
+.dev-drawing {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--ide-side);
+}
+.dev-graph .box rect {
+  fill: var(--ide-editor);
+}

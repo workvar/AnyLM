@@ -175,4 +175,4 @@ That trade is deliberate: anyone who can patch the app can also run Ollama direc
 
 ## License
 
-[MIT](LICENSE) © 2026 Yash Aryan and contributors.
+[MIT](LICENSE) © 2026 Yash Aryan and contributors. Icons and fonts from other projects are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

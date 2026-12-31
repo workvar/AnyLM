@@ -25,3 +25,14 @@ export function initFileEvents(): void {
   window.api.onFileGenerated(() => filesChanged());
   window.addEventListener("focus", filesChanged);
 }
+
+const revealers: Array<(path: string) => void> = [];
+
+export function onShowInTree(run: (path: string) => void): void {
+  revealers.push(run);
+}
+
+/** Bring the explorer forward with this file or folder in view. */
+export function showInTree(path: string): void {
+  for (const run of revealers) run(path);
+}

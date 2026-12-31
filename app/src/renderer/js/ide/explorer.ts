@@ -6,12 +6,13 @@ import { showMenu, type MenuEntry } from "../menu.js";
 import { promptText } from "../prompt.js";
 import { state } from "../state.js";
 import { showFile } from "./editor-area.js";
-import { filesChanged, onFilesChanged } from "./events.js";
+import { filesChanged, onFilesChanged, onShowInTree } from "./events.js";
 import { fileIcon } from "./file-icons.js";
 import { forgetFile, isFileTab } from "./file-tab.js";
+import { setGitFiles } from "./git-state.js";
 import { icon } from "./icons.js";
 import { paintBranch } from "./status-bar.js";
-import { activeTab, onTabChange, openTabs } from "./tabs.js";
+import { activeTab, onTabChange, openTabs, paintTabs } from "./tabs.js";
 import { buildTree, parentsOf, type TreeFolder } from "./tree-model.js";
 
 interface ProjectTree {
@@ -40,6 +41,10 @@ export async function refreshExplorer(): Promise<void> {
     const [files, git] = await Promise.all([call("files.list", {}), call("git.status", {})]);
     // A file that git calls deleted is gone from the list already.
     Object.assign(tree, { files, git });
+    if (state.viewProject?.id === id) {
+      setGitFiles(git.files);
+      paintTabs();
+    }
   } catch (e) {
     console.warn("explorer:", e);
   }
@@ -123,12 +128,13 @@ function row(path: string, name: string, depth: number, isFolder: boolean, tree:
   item.type = "button";
   item.dataset.path = path;
   item.title = path;
-  item.style.paddingLeft = `${8 + depth * 12}px`;
+  item.style.setProperty("--depth", String(depth));
+  item.setAttribute("aria-level", String(depth + 1));
   item.setAttribute("role", "treeitem");
   if (isFolder) {
     const open = tree.open.has(path);
     item.setAttribute("aria-expanded", String(open));
-    item.append(icon("chevron", 14));
+    item.append(icon("chevron"));
     if (Object.keys(tree.git.files).some((f) => f.startsWith(`${path}/`))) item.classList.add("git-M");
   } else {
     item.append(fileIcon(path));
@@ -194,6 +200,17 @@ function paint(): void {
   markActive();
 }
 
+/** Open the folders down to a path and put the focus on it. */
+function reveal(path: string): void {
+  if (!state.viewProject) return;
+  const { open } = treeOf(state.viewProject.id);
+  for (const parent of parentsOf(path)) open.add(parent);
+  paint();
+  const item = el("explorer-tree").querySelector(`[data-path="${CSS.escape(path)}"]`);
+  item?.scrollIntoView({ block: "nearest" });
+  item?.focus();
+}
+
 function markActive(): void {
   const tab = activeTab();
   const path = isFileTab(tab) ? tab.path : null;
@@ -212,6 +229,7 @@ export function initExplorer(): void {
   };
   el("explorer-tree").onkeydown = onKey;
   onFilesChanged(() => void refreshExplorer());
+  onShowInTree(reveal);
   onTabChange((tab) => {
     if (isFileTab(tab) && state.viewProject) {
       const { open } = treeOf(state.viewProject.id);

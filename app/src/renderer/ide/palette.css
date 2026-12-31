@@ -1,0 +1,65 @@
+/* The box at the top: files and commands. */
+#palette {
+  position: fixed;
+  z-index: 60;
+  top: 4px;
+  left: 50%;
+  width: min(600px, 90vw);
+  transform: translateX(-50%);
+  padding: 6px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 8px;
+  background: var(--ide-widget);
+  box-shadow: var(--shadow-lg);
+  -webkit-app-region: no-drag;
+}
+#palette-input {
+  width: 100%;
+}
+#palette-list {
+  max-height: min(484px, 60vh);
+  margin: 6px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+#palette-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  line-height: 22px;
+}
+#palette-list li.active {
+  background: var(--selected);
+}
+#palette-list li:not(.active, .palette-none):hover {
+  background: var(--hover);
+}
+#palette-list .palette-none {
+  color: var(--muted);
+  cursor: default;
+}
+.palette-label {
+  flex: none;
+}
+.palette-label b {
+  color: var(--ide-highlight);
+  font-weight: 700;
+}
+.palette-detail {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-keys {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}

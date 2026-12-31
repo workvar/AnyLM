@@ -9,6 +9,7 @@ import { initLayout } from "./layout.js";
 import { initPalette } from "./palette.js";
 import { initResize } from "./resize.js";
 import { initSearchPane } from "./search-pane.js";
+import { initStartLinks } from "./start-links.js";
 import { activeTab, closeTab } from "./tabs.js";
 
 export function initIde(): void {
@@ -20,6 +21,7 @@ export function initIde(): void {
   initPalette();
   initResize();
   initFileEvents();
+  initStartLinks();
 }
 
 const isIde = () => el("app").classList.contains("ide") && !!state.viewProject;

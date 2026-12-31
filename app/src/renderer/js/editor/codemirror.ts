@@ -9,6 +9,8 @@ import {
   crosshairCursor, drawSelection, dropCursor, EditorView, highlightActiveLine, highlightActiveLineGutter,
   highlightSpecialChars, keymap, lineNumbers, rectangularSelection,
 } from "@codemirror/view";
+import { editorExtras } from "./extras.js";
+import { findPanel } from "./find-panel.js";
 import { languageFor } from "./languages.js";
 import { markGutters, setMarks, type Marks } from "./marks.js";
 import { theme } from "./theme.js";
@@ -24,6 +26,8 @@ export interface EditorOptions {
 
 export interface EditorHandle {
   language: string;
+  /** One step of indentation in this file. */
+  indent: string;
   text(): string;
   /** Replace the text with what is on disk, keeping the cursor nearby. */
   load(text: string): void;
@@ -43,6 +47,7 @@ function indentOf(text: string): string {
 
 export function createEditor(options: EditorOptions): EditorHandle {
   const language = languageFor(options.path);
+  const indent = indentOf(options.text);
   const view = new EditorView({
     parent: options.parent,
     state: EditorState.create({
@@ -61,17 +66,18 @@ export function createEditor(options: EditorOptions): EditorHandle {
         rectangularSelection(),
         crosshairCursor(),
         EditorState.allowMultipleSelections.of(true),
-        indentUnit.of(indentOf(options.text)),
+        indentUnit.of(indent),
         indentOnInput(),
         bracketMatching(),
         closeBrackets(),
         autocompletion(),
-        search({ top: true }),
+        search({ createPanel: findPanel }),
         keymap.of([
           ...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap,
           ...foldKeymap, ...completionKeymap, indentWithTab,
         ]),
         language.extension,
+        editorExtras(),
         theme,
         EditorView.contentAttributes.of({ "aria-label": options.path, spellcheck: "false" }),
         EditorView.updateListener.of((update) => {
@@ -87,6 +93,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
   });
   return {
     language: language.name,
+    indent,
     text: () => view.state.doc.toString(),
     load(text) {
       const head = Math.min(view.state.selection.main.head, text.length);

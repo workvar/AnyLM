@@ -1,6 +1,8 @@
 // Chat attachments: images, documents, folders, and camera capture.
 // Documents are sent as per-turn context; images go to vision-capable models.
 import { el, node } from "./dom.js";
+import { fileIcon } from "./ide/file-icons.js";
+import { icon } from "./ide/icons.js";
 import { uploadOf } from "./file-upload.js";
 
 let attachments = []; // { kind: "image" | "doc", name, base64?, text? }
@@ -14,8 +16,10 @@ function renderChips() {
   wrap.innerHTML = "";
   attachments.forEach((a, i) => {
     const chip = node("span", "chip");
-    chip.appendChild(node("span", "chip-name", `${a.kind === "image" ? "🖼" : "📄"} ${a.name}`));
-    const x = node("button", "chip-x", "×");
+    chip.append(fileIcon(a.name), node("span", "chip-name", a.name));
+    const x = node("button", "chip-x");
+    x.append(icon("close", 12));
+    x.setAttribute("aria-label", `Remove ${a.name}`);
     x.type = "button";
     x.onclick = () => {
       attachments.splice(i, 1);

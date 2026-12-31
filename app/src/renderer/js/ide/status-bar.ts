@@ -1,20 +1,32 @@
-// The strip along the bottom: branch, services, cursor, language and model.
+// The strip along the bottom: branch, services, cursor, file format, language.
 import { el } from "../dom.js";
+
+export interface FileFormat {
+  language: string;
+  /** One step of indentation: a tab or some spaces. */
+  indent: string;
+  crlf: boolean;
+}
+
+const FILE_ITEMS = ["sb-cursor", "sb-indent", "sb-encoding", "sb-eol", "sb-language"];
 
 export function paintBranch(branch: string | null, changed: number): void {
   el("sb-branch").classList.toggle("hidden", !branch);
-  el("sb-branch-name").textContent = branch ? `${branch}${changed ? ` (${changed} changed)` : ""}` : "";
+  el("sb-branch-name").textContent = branch ? `${branch}${changed ? "*" : ""}` : "";
+  el("sb-branch").title = `Git branch${changed ? `, ${changed} changed` : ""}`;
 }
 
 export function paintCursor(line: number, column: number): void {
   el("sb-cursor").textContent = `Ln ${line}, Col ${column}`;
 }
 
-export function paintFileInfo(path: string, language: string): void {
+export function paintFileInfo({ language, indent, crlf }: FileFormat): void {
+  el("sb-indent").textContent = indent === "\t" ? "Tabs" : `Spaces: ${indent.length}`;
+  el("sb-encoding").textContent = "UTF-8";
+  el("sb-eol").textContent = crlf ? "CRLF" : "LF";
   el("sb-language").textContent = language;
-  el("sb-path").textContent = path;
 }
 
 export function clearFileInfo(): void {
-  for (const id of ["sb-cursor", "sb-language", "sb-path"]) el(id).textContent = "";
+  for (const id of FILE_ITEMS) el(id).textContent = "";
 }

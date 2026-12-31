@@ -1,0 +1,302 @@
+/* Pages that fill the window: projects, a project's overview, settings. */
+.view-toolbar {
+  min-height: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.view-title {
+  font-size: 20px;
+  font-weight: 400;
+}
+.view-actions {
+  gap: 6px;
+}
+#projects-view,
+#artifacts-view {
+  overflow-y: auto;
+}
+#projects-view > *,
+#artifacts-view > * {
+  width: min(860px, 100%);
+  margin-inline: auto;
+  padding-inline: 32px !important;
+}
+#projects-view .view-toolbar,
+#artifacts-view .view-toolbar {
+  padding-block: 40px 14px;
+}
+.archived-toggle {
+  font-size: 12px;
+}
+.start-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-bottom: 20px;
+}
+.start-links button {
+  gap: 6px;
+  min-height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 400;
+}
+.start-links button:hover {
+  text-decoration: underline;
+}
+.start-links .codicon {
+  color: var(--link);
+}
+.view-search {
+  padding-bottom: 6px;
+}
+.view-search input {
+  width: 100%;
+}
+
+/* Projects and chats as lists: name, facts, date. */
+#projects-view .card-grid,
+.folder-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-block: 6px 32px;
+  overflow: visible;
+}
+.folder-grid {
+  padding-block: 0 8px;
+}
+.card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 4px 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none !important;
+  cursor: pointer;
+  transform: none !important;
+}
+.card:hover {
+  border: none;
+  background: var(--hover);
+}
+.card-top {
+  display: contents;
+}
+.card > .codicon {
+  order: 0;
+  flex: none;
+  color: var(--muted);
+}
+.card-title {
+  order: 1;
+  flex: 0 1 auto;
+  min-width: 80px;
+  overflow: hidden;
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-meta {
+  order: 2;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-sub {
+  order: 3;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.card-dots {
+  order: 4;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  opacity: 0;
+}
+.card:hover .card-dots,
+.card-dots:focus-visible,
+.folder-head:hover .card-dots {
+  opacity: 1;
+}
+.folder-section {
+  margin-bottom: 12px;
+}
+.folder-head {
+  height: 24px;
+  margin: 0;
+  padding: 0 4px 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.folder-head .folder-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.grid-empty {
+  padding: 6px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+/* A project's overview */
+#project-home {
+  overflow-y: auto;
+}
+#project-home > * {
+  width: min(860px, 100%);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 32px 16px;
+}
+.home-head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+}
+#project-home .folders-wrap {
+  padding-block: 12px;
+  overflow: visible;
+}
+
+/* Settings */
+#settings-back {
+  display: none !important;
+}
+#settings-nav {
+  width: 200px;
+  padding: 12px 0;
+  border-right: 1px solid var(--border);
+  background: none;
+}
+#settings-nav button[data-settings] {
+  width: 100%;
+  height: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0 20px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+#settings-nav button[data-settings]:hover {
+  color: var(--text);
+}
+:root[data-theme] #settings-nav button[data-settings].active {
+  background: none;
+  color: var(--text);
+  font-weight: 700;
+}
+#settings-view .view-toolbar {
+  padding: 16px 24px 8px;
+}
+.settings-panel-body,
+.org-body {
+  max-width: 900px;
+  padding: 4px 24px 32px;
+}
+.settings-panel-sub {
+  margin: 14px 0 6px;
+  color: var(--text);
+  font-size: 13px;
+}
+.setting-row {
+  padding: 9px 0;
+  border: none;
+}
+.setting-row .label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.setting-row .label small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+/* A check box comes before its words, as in VS Code. */
+.setting-row:has(> .switch) {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+}
+.setting-row:has(> .switch) > .switch {
+  order: -1;
+}
+.setting-row > select {
+  min-width: 200px;
+}
+.models-list {
+  border: none;
+}
+.model-row {
+  padding: 8px 4px;
+}
+.model-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+.model-tag,
+.model-badge,
+.model-pill,
+.model-compat,
+.rail-pill,
+.rail-chip {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 400;
+}
+.model-badge {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.org-row {
+  min-height: 0;
+  padding: 6px 12px;
+}
+.tool-row {
+  padding: 8px 4px;
+}
+.model-compat.compat-best {
+  color: var(--ok);
+}
+.model-compat.compat-good {
+  color: var(--warn);
+}

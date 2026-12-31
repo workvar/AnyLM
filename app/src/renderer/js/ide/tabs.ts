@@ -3,6 +3,7 @@ import { el, node } from "../dom.js";
 import { showMenu } from "../menu.js";
 import { state } from "../state.js";
 import { fileIcon } from "./file-icons.js";
+import { gitClass } from "./git-state.js";
 import { icon } from "./icons.js";
 
 export interface Tab {
@@ -89,20 +90,20 @@ function closeMany(keep: (tab: Tab) => boolean): void {
 }
 
 function tabButton(tab: Tab, active: boolean): UiElement {
-  const item = node("div", `ed-tab${active ? " active" : ""}${tab.dirty ? " dirty" : ""}`);
+  const item = node("div", `ed-tab${active ? " active" : ""}${tab.dirty ? " dirty" : ""}${"path" in tab.icon ? gitClass(tab.icon.path) : ""}`);
   item.title = tab.hint;
   const open = node("button", "ed-tab-open");
   open.type = "button";
   open.setAttribute("role", "tab");
   open.setAttribute("aria-selected", String(active));
-  open.append("path" in tab.icon ? fileIcon(tab.icon.path) : icon(tab.icon.name, 14), node("span", "", tab.title));
+  open.append("path" in tab.icon ? fileIcon(tab.icon.path) : icon(tab.icon.name), node("span", "", tab.title));
   open.onclick = () => activate(tab.id);
   item.appendChild(open);
   if (tab.id === HOME) return item;
   const close = node("button", "ed-tab-close");
   close.type = "button";
   close.setAttribute("aria-label", `Close ${tab.title}${tab.dirty ? " (not saved)" : ""}`);
-  close.appendChild(icon("close", 14));
+  close.appendChild(icon("close"));
   close.onclick = () => closeTab(tab.id);
   item.appendChild(close);
   item.onauxclick = (e) => {
