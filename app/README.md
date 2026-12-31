@@ -1,10 +1,19 @@
 # AnyLM (desktop app)
 
-A desktop app that adds a **projects + context** layer on top of local LLMs, the way Claude Projects does. Create a project, give it instructions, attach reference docs (auto-summarized), and chat. Reference summaries plus instructions are injected as a system prompt on every message.
+The Electron app: a code editor, a docked AI chat and a set of dev tools, all running on local [Ollama](https://ollama.com) models. The root [README](../README.md) lists every feature.
 
-This prototype targets **local Ollama** models. Cloud providers via API keys (Claude, OpenAI) are on the roadmap and slot in as additional backends behind the same chat flow.
+Where things are:
 
-Sign-in (email/password, Google, GitHub) is handled by Firebase Auth. Orgs, policies and usage limits are served by `src/main/api/`, which runs in this process and reads Firestore directly under the signed-in user's ID token; `../firebase/firestore.rules` is what authorizes it. Nothing has to be started locally first. Project coordinates live in `app/.env` (copy `.env.example`); point the app at a different project or the emulator by changing `ANYLM_FIREBASE_PROJECT`, `ANYLM_FIREBASE_API_KEY`, and `ANYLM_SITE_URL` there.
+| Path | Role |
+| --- | --- |
+| `src/main/` | Main process: chat, tools, storage, context, the local API |
+| `src/main/dev/` | Engine behind the editor and dev tools: files, git, edits, database, browser, tasks and more |
+| `src/main/db/` | SQLite storage |
+| `src/renderer/js/ide/` | The window frame: explorer, tabs, search, command palette, status bar |
+| `src/renderer/js/editor/` | The CodeMirror editor, bundled by `scripts/bundle-editor.js` |
+| `src/renderer/js/dev/` | One file per dev tool tab |
+
+Sign-in is optional. Sign-in (email/password, Google, GitHub) is handled by Firebase Auth. Orgs, policies and usage limits are served by `src/main/api/`, which runs in this process and reads Firestore directly under the signed-in user's ID token; `../firebase/firestore.rules` is what authorizes it. Nothing has to be started locally first. Project coordinates live in `app/.env` (copy `.env.example`); point the app at a different project or the emulator by changing `ANYLM_FIREBASE_PROJECT`, `ANYLM_FIREBASE_API_KEY`, and `ANYLM_SITE_URL` there.
 
 The app also serves an OpenAI-compatible endpoint on `http://127.0.0.1:3227/v1` so other local tools can route through AnyLM's governance. It authenticates with `anylm_` API keys, not your session. Toggle it with the `proxyEnabled` and `proxyPort` settings.
 

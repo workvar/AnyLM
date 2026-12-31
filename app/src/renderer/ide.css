@@ -258,7 +258,7 @@
 #app.ide #convo-view {
   flex: none;
   width: var(--chat-width, 400px);
-  max-width: 45%;
+  max-width: 55%;
 }
 #resize-chat,
 #app.ide.chat-hidden #convo-view,
