@@ -15,7 +15,7 @@ function bar(share: number): UiElement {
 export const coveragePanel: Panel = {
   id: "coverage",
   title: "Test coverage",
-  help: "Shows which lines your tests run, from the last coverage report in the project.",
+  help: "Shows which lines your tests run, from the last coverage report in the project. A file loses its marks once it changes.",
   async render(body, workspace) {
     const report = await call("coverage.report", {});
     body.appendChild(row(button("Reload", null, () => workspace.show("coverage"))));

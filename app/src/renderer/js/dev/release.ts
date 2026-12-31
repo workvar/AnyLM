@@ -60,6 +60,7 @@ async function render(body: UiElement): Promise<void> {
 export const releasePanel: Panel = {
   id: "release",
   title: "Release",
+  keep: true,
   help: "Raise the version, write the changelog, commit, tag and build. Nothing is pushed or published.",
   render,
 };

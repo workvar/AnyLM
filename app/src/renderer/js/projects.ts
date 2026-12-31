@@ -49,6 +49,13 @@ function projectMenu(p, x, y) {
 }
 
 // --- A single project's chats ---
+/** The overview tab, for whichever project is open. */
+export function paintProjectHome() {
+  el("detail-title").textContent = state.viewProject.name || "Untitled project";
+  renderDetail();
+  resetDetailTabs();
+}
+
 function renderDetail() {
   renderProjectChats(state.viewProject.folders || [], state.threads, {
     onOpen: openThread,
@@ -61,7 +68,6 @@ export async function openProject(id) {
   state.current = await window.api.getProject(id);
   state.viewProject = state.current;
   state.mode = null;
-  el("detail-title").textContent = state.current.name || "Untitled project";
   void window.api
     .analyticsCapture({
       event: "project_opened",
@@ -70,11 +76,11 @@ export async function openProject(id) {
     })
     .catch(() => {});
   await fetchThreads();
-  renderDetail();
-  resetDetailTabs();
+  paintProjectHome();
   showView("project");
   syncMenuContext();
-  await loadRecents(); // clear any stale conversation highlight in the sidebar
+  // The chat panel starts on the latest chat; this also repaints the sidebar.
+  await openThread(state.threads[0].id);
 }
 
 async function refreshDetail() {

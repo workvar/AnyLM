@@ -73,6 +73,7 @@ function paint(host: UiElement, scan: PackageScan): void {
 export const packagesPanel: Panel = {
   id: "packages",
   title: "Packages",
+  keep: true,
   help: "Scans installed npm and Python packages. Their names and versions are sent to npm and PyPI when you press Scan.",
   render(body) {
     const notice = createNotice();

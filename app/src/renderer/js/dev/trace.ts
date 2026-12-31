@@ -49,6 +49,7 @@ function paint(host: UiElement, text: string, { message, frames }: TraceResult, 
 export const tracePanel: Panel = {
   id: "trace",
   title: "Stack trace",
+  keep: true,
   help: "Paste an error from JavaScript, Python, Java, C#, Go, Rust or Ruby to jump to the failing line.",
   render(body, workspace) {
     const notice = createNotice();

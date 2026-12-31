@@ -115,6 +115,7 @@ async function render(body: UiElement): Promise<void> {
 export const requestsPanel: Panel = {
   id: "requests",
   title: "API requests",
+  keep: true,
   help: "Send requests and save them. Write {{NAME}} to use a value from this project's .env file instead of saving a key here.",
   render,
 };

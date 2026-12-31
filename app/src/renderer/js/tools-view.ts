@@ -14,7 +14,7 @@ export async function openToolsView() {
     node(
       "div",
       "org-hint",
-      "Enabled tools are offered to the model when the ⚒ toggle is on in a chat. Risky tools (shell, app launches, non-GET requests) always ask before running."
+      "Enabled tools are offered to the model when tools are turned on in a chat. Risky tools (shell, app launches, non-GET requests) always ask before running."
     )
   );
 

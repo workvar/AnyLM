@@ -1,0 +1,376 @@
+/* The IDE frame: colours, title bar, activity bar, editor area, status bar.
+   Loaded after the other sheets, so it can restyle them. */
+:root,
+:root[data-theme="light"] {
+  --ide-frame: #f3f4f5;
+  --ide-side: #f8f9f9;
+  --ide-editor: #ffffff;
+  --ide-line-number: #8f979e;
+  --ide-active-line: #f4f6f6;
+  --ide-selection: #c5e6d3;
+  --ide-match: #dcebd2;
+  --ide-ai: #7c6bf0;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #eceeef;
+  --border: #dfe2e4;
+  --text: #22272b;
+  --muted: #5d666e;
+  --accent: #1b7a45;
+  --accent-contrast: #ffffff;
+  --syn-keyword: #0b57b0;
+  --syn-control: #9a28a8;
+  --syn-string: #a3331f;
+  --syn-number: #0d7a5f;
+  --syn-regexp: #8a5a00;
+  --syn-comment: #5f7a64;
+  --syn-function: #765500;
+  --syn-type: #1f7189;
+  --syn-property: #10416e;
+}
+:root[data-theme="dark"] {
+  --ide-frame: #17191c;
+  --ide-side: #1a1c1f;
+  --ide-editor: #1e2023;
+  --ide-line-number: #6b737c;
+  --ide-active-line: #25282c;
+  --ide-selection: #2f5542;
+  --ide-match: #3b4a34;
+  --ide-ai: #9b8cff;
+  --bg: #1e2023;
+  --panel: #232629;
+  --panel-2: #2b2f33;
+  --border: #30343a;
+  --text: #d9dde1;
+  --muted: #98a1aa;
+  --accent: #6fdc97;
+  --accent-contrast: #0b1c12;
+  --syn-keyword: #6cb0f0;
+  --syn-control: #cf8fdc;
+  --syn-string: #dc9c7c;
+  --syn-number: #b5cea8;
+  --syn-regexp: #d8b56d;
+  --syn-comment: #7f9a80;
+  --syn-function: #dfdca4;
+  --syn-type: #5fc9b0;
+  --syn-property: #a5d3f2;
+}
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Code", Consolas, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --fs-md: 13px;
+  --fs-lg: 13px;
+  --r-xs: 2px;
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 5px;
+  --r-xl: 6px;
+  --accent-grad: var(--accent);
+  --hover: color-mix(in srgb, var(--text) 7%, transparent);
+  --selected: color-mix(in srgb, var(--accent) 18%, transparent);
+  --divider: var(--border);
+  --md-sys-shape-corner-full: 4px;
+  --md-sys-shape-corner-medium: 4px;
+  --md-sys-shape-corner-extra-large: 8px;
+  --md-sys-color-background: var(--bg);
+  --md-sys-color-surface: var(--bg);
+  --md-sys-color-primary: var(--accent);
+  --md-sys-color-on-primary: var(--accent-contrast);
+  --md-sys-color-outline: var(--border);
+  --md-sys-color-outline-variant: var(--border);
+  --md-sys-color-surface-container-highest: var(--panel-2);
+  --md-sys-color-surface-container-high: var(--panel);
+}
+
+/* Rows: title bar, everything else, status bar. */
+#app {
+  flex-direction: column;
+  background: var(--ide-frame);
+  font-size: var(--fs-md);
+}
+#frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+#app:has(> .ollama-setup-banner:not(.hidden)) {
+  padding-top: 0;
+}
+.ollama-setup-banner {
+  position: static;
+  flex: none;
+  order: 1;
+  min-height: 38px;
+}
+#title-bar { order: 0; }
+#frame { order: 2; }
+#status-bar { order: 3; }
+
+#title-bar {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 520px) 1fr;
+  align-items: center;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.title-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.title-brand .brand-badge {
+  width: 18px;
+  height: 18px;
+}
+#command-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 24px;
+  min-height: 24px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  background: var(--ide-side);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+#command-center span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.bar-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 5px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.bar-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.bar-btn[aria-pressed="true"] {
+  color: var(--text);
+}
+.bar-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Activity bar */
+#activity-bar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  padding: 4px 0;
+  border-right: 1px solid var(--border);
+}
+#activity-bar > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+#activity-bar > button:hover,
+#activity-bar > button.active {
+  color: var(--text);
+}
+#activity-bar > button.active::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 2px;
+  background: var(--accent);
+}
+.bar-gap {
+  width: 24px;
+  margin: 6px 0;
+  border-top: 1px solid var(--border);
+}
+.bar-space {
+  flex: 1;
+}
+#activity-bar #user-row {
+  margin: 0;
+  padding: 8px;
+  border: none;
+}
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: var(--fs-xs);
+}
+.user-popup {
+  bottom: 0;
+  left: calc(100% + 6px);
+  right: auto;
+  width: 200px;
+}
+.user-popup .user-name {
+  padding: 6px 10px;
+  color: var(--muted);
+}
+
+/* Main: an editor with its chat beside it, or one page. */
+#main {
+  flex-direction: row;
+  background: var(--ide-editor);
+}
+#projects-view,
+#artifacts-view,
+#settings-view,
+#project-detail,
+#convo-view {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+#project-detail {
+  display: flex;
+  flex-direction: column;
+}
+#app.ide #convo-view {
+  flex: none;
+  width: var(--chat-width, 400px);
+  max-width: 45%;
+}
+#resize-chat,
+#app.ide.chat-hidden #convo-view,
+#app.ide.chat-hidden #resize-chat {
+  display: none;
+}
+#app.ide #resize-chat {
+  display: block;
+}
+#app.ide.chat-hidden #resize-chat {
+  display: none;
+}
+.resizer {
+  flex: none;
+  width: 5px;
+  margin: 0 -2px;
+  z-index: 5;
+  cursor: col-resize;
+  touch-action: none;
+}
+.resizer:hover,
+.resizer:focus-visible,
+.resizer:active {
+  background: var(--accent);
+  outline: none;
+}
+#app.sidebar-collapsed #resize-side {
+  display: none;
+}
+
+/* Status bar */
+#status-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 24px;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+#status-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#status-bar #sb-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#status-bar .dot {
+  width: 7px;
+  height: 7px;
+}
+
+/* Pages: flat, denser */
+.view-toolbar {
+  padding: 12px 20px;
+}
+.view-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+.card,
+.artifact-tile {
+  box-shadow: none !important;
+}
+#settings-back {
+  display: none !important;
+}
+#settings-nav {
+  background: var(--ide-side);
+}
+#settings-nav button[data-settings] {
+  padding: 6px 10px;
+}
+#settings-nav button[data-settings].active,
+.seg button.active {
+  background: var(--selected);
+  color: var(--text);
+}
+button.ghost {
+  color: var(--text) !important;
+}
+button.ghost.danger {
+  color: var(--danger) !important;
+}
+button.primary {
+  box-shadow: none;
+}
+
+/* macOS: the window has no title bar of its own. */
+.platform-darwin #title-bar {
+  padding-left: 80px;
+  -webkit-app-region: drag;
+}
+.platform-darwin #sidebar,
+.platform-darwin #app.sidebar-collapsed #settings-nav {
+  padding-top: 0;
+}
+.platform-darwin #convo-header,
+.platform-darwin .ollama-setup-banner {
+  padding-left: 12px;
+  -webkit-app-region: no-drag;
+}
+.platform-darwin #app.sidebar-collapsed #convo-header,
+.platform-darwin #app.sidebar-collapsed .view-toolbar {
+  padding-left: 20px;
+}
+.platform-darwin #app.ide.sidebar-collapsed #convo-header {
+  padding-left: 12px;
+}

@@ -79,6 +79,7 @@ async function render(body: UiElement): Promise<void> {
 export const evalsPanel: Panel = {
   id: "evals",
   title: "Model tests",
+  keep: true,
   help: "Write questions about your own code with the text a good answer must contain, then score models and instructions on them.",
   render,
 };

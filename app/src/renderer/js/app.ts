@@ -23,7 +23,7 @@ import {
 } from "./projects.js";
 import { initDetailTabs, initFileViewer } from "./project-files.js";
 import { createChat, saveChatModel, scheduleChatName } from "./chats.js";
-import { createProjectThread, scheduleThreadName } from "./threads.js";
+import { scheduleThreadName } from "./threads.js";
 import { loadRecents } from "./recents.js";
 import { showView } from "./nav.js";
 import { initPrompt } from "./prompt.js";
@@ -48,7 +48,7 @@ import { initRail } from "./rail/index.js";
 import { toggleOrgShare, toggleAutoLog } from "./projects.js";
 import { initSidebar } from "./sidebar/index.js";
 import { initCustomize } from "./customize.js";
-import { initSettingsHub } from "./settings-hub.js";
+import { initSettingsHub, openSettingsHub } from "./settings-hub.js";
 import { initPrivacySettings } from "./privacy-settings.js";
 import { runAnalyticsConsentFlow } from "./analytics-consent.js";
 import { syncClarity } from "./clarity.js";
@@ -59,6 +59,8 @@ import { initSetupWizard, runSetupWizard, shouldRunSetupWizard } from "./setup-w
 import { initArtifacts, openArtifactsPane } from "./artifacts.js";
 import { initContextFiles } from "./context-files.js";
 import { initProjectPicker } from "./project-picker.js";
+import { initIde } from "./ide/index.js";
+import { newChatHere } from "./ide/commands.js";
 
 // Paints a status dot as connected / degraded / disconnected.
 function paintDot(node: UiElement, level: "on" | "warn" | "off") {
@@ -70,9 +72,8 @@ async function refreshStatus() {
   const probe = await window.api.ollamaProbe();
   const level = probe.state === "running" ? "on" : probe.state === "installed" ? "warn" : "off";
   const label =
-    probe.state === "running" ? "Ollama Connected" : probe.state === "installed" ? "Ollama Disconnected" : "Ollama Missing";
+    probe.state === "running" ? "Ollama" : probe.state === "installed" ? "Ollama stopped" : "Ollama missing";
 
-  paintDot(el("status-dot"), level);
   paintDot(el("ollama-info-dot"), level);
   el("ollama-info-text").textContent = label;
 
@@ -89,9 +90,8 @@ async function refreshStatus() {
 async function refreshChromaStatus() {
   try {
     const cs = await window.api.chromaStatus();
-    paintDot(el("chroma-dot"), cs.ok ? "on" : "off");
     paintDot(el("chroma-info-dot"), cs.ok ? "on" : "off");
-    el("chroma-info-text").textContent = cs.ok ? "Memory Connected" : "Memory Starting…";
+    el("chroma-info-text").textContent = cs.ok ? "Memory" : "Memory starting…";
     return cs.ok;
   } catch {
     return false;
@@ -106,11 +106,6 @@ function pollChromaUntilReady() {
     const ok = await refreshChromaStatus();
     if (ok || tries >= 20) clearInterval(iv);
   }, 1500);
-}
-
-function toggleSidebar() {
-  const collapsed = el("app").classList.toggle("sidebar-collapsed");
-  window.api.setSettings({ sidebarCollapsed: collapsed });
 }
 
 function closeModal(id) {
@@ -137,21 +132,12 @@ function bindClick(id: string, handler: (this: UiElement, ev: MouseEvent) => voi
 function bindEvents() {
   // Sidebar
   bindClick("new-chat-btn", () => {
-    void createChat();
+    void newChatHere();
   });
   bindClick("projects-nav", openProjectsGrid);
+  bindClick("convo-new", () => void newChatHere());
   bindClick("artifacts-nav", openArtifactsPane);
-  bindClick("sidebar-toggle", toggleSidebar);
-  bindClick("sidebar-toggle-projects", toggleSidebar);
-  bindClick("sidebar-toggle-artifacts", toggleSidebar);
-  bindClick("sidebar-toggle-detail", toggleSidebar);
-  bindClick("sidebar-toggle-models", toggleSidebar);
-  bindClick("sidebar-toggle-org", toggleSidebar);
-  bindClick("sidebar-toggle-tools", toggleSidebar);
-  bindClick("sidebar-toggle-skills", toggleSidebar);
-  bindClick("sidebar-toggle-settings", toggleSidebar);
-  bindClick("sidebar-toggle-privacy", toggleSidebar);
-  bindClick("sidebar-toggle-customize", toggleSidebar);
+  bindClick("settings-nav-btn", () => openSettingsHub("general"));
 
   // Projects grid controls
   el("new-project-btn").onclick = createProject;
@@ -175,10 +161,12 @@ function bindEvents() {
   // Project detail
   initDetailTabs();
   initFileViewer();
-  el("detail-back").onclick = openProjectsGrid;
-  el("detail-manage").onclick = openProjectSettings;
+  el("detail-manage").onclick = () => {
+    state.current = state.viewProject;
+    openProjectSettings();
+  };
   el("detail-new-folder").onclick = newFolder;
-  el("detail-new-chat").onclick = createProjectThread;
+  el("detail-new-chat").onclick = newChatHere;
 
   // Conversation
   el("convo-back").onclick = convoBack;
@@ -233,6 +221,7 @@ function bindEvents() {
 
 // Runs once the user is authenticated.
 async function startApp(settings) {
+  initIde();
   bindEvents();
   initArtifacts();
   initProjectPicker();

@@ -1,10 +1,9 @@
-// The project's Files tab (contents of its on-disk folder) and the in-app
+// The project's generated files (contents of its on-disk folder) and the in-app
 // viewer for MD, PDF, and text files.
 import { el, node, qsa } from "./dom.js";
 import { state } from "./state.js";
 import { relTime } from "./views.js";
 import { renderMarkdown } from "./markdown.js";
-import { closeWorkspace, initWorkspace, openWorkspace } from "./dev/workspace.js";
 
 function fmtSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -12,27 +11,24 @@ function fmtSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-// --- Chats/Files/Dev tools tabs inside the project detail view ---
-const TAB_VIEWS = { chats: "project-chats", files: "project-files", dev: "project-dev" };
+// --- Chats/Files switch on the project's overview ---
+const TAB_VIEWS = { chats: "project-chats", files: "project-files" };
 
 function showDetailTab(tab: string) {
-  closeWorkspace();
   for (const x of qsa("#detail-tabs button")) x.classList.toggle("active", x.dataset.tab === tab);
   for (const [id, view] of Object.entries(TAB_VIEWS)) el(view).classList.toggle("hidden", id !== tab);
 }
 
 export function initDetailTabs() {
-  initWorkspace();
   for (const b of qsa("#detail-tabs button")) {
     b.onclick = () => {
       showDetailTab(b.dataset.tab);
       if (b.dataset.tab === "files") renderProjectFiles();
-      if (b.dataset.tab === "dev") openWorkspace();
     };
   }
 }
 
-// Reset the detail view to the Chats tab (called when a project opens).
+// Reset the overview to its chats (called when a project opens).
 export function resetDetailTabs() {
   showDetailTab("chats");
 }

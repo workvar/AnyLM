@@ -9,11 +9,13 @@ interface Panel {
   title: string;
   /** One sentence under the title. */
   help: string;
+  /** Keep what was typed when you come back to the tab. */
+  keep?: boolean;
   /** Fill `body`. May return a function that runs when the panel closes. */
   render(body: UiElement, workspace: Workspace, target?: any): void | (() => void) | Promise<void>;
 }
 
-/** Tells the code viewer which file and line to open. */
+/** Tells the editor which file and line to open. */
 interface FileTarget {
   path: string;
   line?: number;

@@ -1,66 +1,30 @@
 /* Dev tools tab of a project. */
-#project-dev {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-}
-#project-dev.hidden {
-  display: none;
-}
-#dev-nav {
-  flex: none;
-  width: 158px;
-  padding: 12px 10px;
-  overflow-y: auto;
-  border-right: 1px solid var(--border);
-}
-#dev-nav button {
-  display: block;
-  width: 100%;
-  padding: 6px 10px;
-  background: none;
-  color: var(--text);
-  font-size: var(--fs-sm);
-  text-align: left;
-}
-#dev-nav button:hover {
-  background: var(--hover);
-}
-#dev-nav button.active {
-  background: var(--selected);
-  font-weight: 600;
-}
-.dev-nav-group {
-  padding: 12px 10px 4px;
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
-#dev-panel {
-  flex: 1;
-  min-width: 0;
+.dev-panel {
+  height: 100%;
+  box-sizing: border-box;
   padding: 16px 20px 32px;
   overflow-y: auto;
   font-size: var(--fs-md);
 }
-#dev-panel h2 {
+.dev-panel h2 {
   margin: 0;
   font-size: 18px;
 }
-#dev-panel h3 {
+.dev-panel h3 {
   margin: 16px 0 6px;
   font-size: var(--fs-md);
 }
-#dev-panel p {
+.dev-panel p {
   margin: 4px 0;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-#dev-panel .dev-help {
+.dev-panel .dev-help {
   max-width: 70ch;
   margin-bottom: 14px;
   color: var(--muted);
 }
-#dev-panel .auth-input {
+.dev-panel .auth-input {
   width: 100%;
   margin: 4px 0;
   box-sizing: border-box;
@@ -73,11 +37,11 @@
 .dev-muted {
   color: var(--muted);
 }
-#dev-panel .grid-empty {
+.dev-panel .grid-empty {
   padding: 8px 0;
   text-align: left;
 }
-#dev-panel a {
+.dev-panel a {
   color: var(--focus-ring);
 }
 #np-template {
@@ -122,7 +86,7 @@
   cursor: pointer;
   padding: 4px 0;
 }
-#dev-panel .dev-link {
+.dev-panel .dev-link {
   min-height: 0;
   padding: 0;
   background: none;
@@ -131,7 +95,7 @@
   text-align: left;
   overflow-wrap: anywhere;
 }
-#dev-panel .dev-link:hover {
+.dev-panel .dev-link:hover {
   text-decoration: underline;
 }
 .dev-badge {
@@ -170,14 +134,14 @@
   max-height: 60vh;
   overflow-y: auto;
 }
-#dev-panel .dev-list .dev-link {
+.dev-panel .dev-list .dev-link {
   display: block;
   width: 100%;
   padding: 4px 6px;
   color: var(--text);
   font-size: var(--fs-sm);
 }
-#dev-panel .dev-list .dev-link.active {
+.dev-panel .dev-list .dev-link.active {
   background: var(--selected);
 }
 .dev-card,

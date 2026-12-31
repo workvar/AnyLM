@@ -20,7 +20,7 @@ export async function openSkillsView() {
     node(
       "div",
       "org-hint",
-      "A skill bundles instructions and tools the model gets when the ⚒ toggle is on in a chat. " +
+      "A skill bundles instructions and tools the model gets when tools are turned on in a chat. " +
         "Connector skills (Calendar, Outlook) need their account connected first. Write actions always ask before running."
     )
   );

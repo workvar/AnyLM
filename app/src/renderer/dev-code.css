@@ -1,31 +1,4 @@
-/* Dev tools: code viewer, changes, and the architecture drawing. */
-.dev-file-name {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.dev-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 6px 0;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-.dev-legend span::before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  border-radius: var(--r-xs);
-  background: #8b7cf6;
-}
-.dev-legend .covered::before {
-  background: var(--ok);
-}
-.dev-legend .missed::before {
-  background: var(--danger);
-}
+/* Dev tools: changes and the architecture drawing. */
 .dev-code {
   max-height: 65vh;
   overflow: auto;
@@ -41,17 +14,6 @@
   content-visibility: auto;
   contain-intrinsic-height: 19px;
 }
-#dev-panel .dev-mark {
-  flex: none;
-  width: 6px;
-  min-height: 0;
-  padding: 0;
-  border-radius: 0;
-  background: none;
-}
-#dev-panel .dev-mark.ai {
-  background: #8b7cf6;
-}
 .dev-number {
   flex: none;
   width: 48px;
@@ -64,18 +26,6 @@
 .dev-text {
   padding: 0 12px;
   white-space: pre;
-}
-.dev-line.covered .dev-number {
-  border-right-color: var(--ok);
-}
-.dev-line.missed .dev-number {
-  border-right-color: var(--danger);
-}
-.dev-line.missed {
-  background: color-mix(in srgb, var(--danger) 9%, transparent);
-}
-.dev-line.target {
-  background: color-mix(in srgb, var(--warn) 30%, transparent);
 }
 .dev-line.add {
   background: color-mix(in srgb, var(--ok) 16%, transparent);

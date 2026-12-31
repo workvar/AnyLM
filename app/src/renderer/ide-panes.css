@@ -1,0 +1,290 @@
+/* Side bar panes: explorer, search, chats, dev tools. And the palette. */
+#sidebar {
+  flex: none;
+  width: var(--side-width, 260px);
+  padding: 0;
+  background: var(--ide-side) !important;
+  border-right: 1px solid var(--border) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pane-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 36px;
+  padding: 0 6px 0 14px;
+}
+.pane-head h2 {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pane-actions {
+  flex: none;
+  display: flex;
+}
+.pane-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+.pane-empty,
+.pane-note,
+.pane-closed {
+  padding: 6px 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pane-closed,
+.no-project .pane-actions {
+  display: none;
+}
+.no-project .pane-closed {
+  display: block;
+}
+.pane-group {
+  padding: 12px 14px 4px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.tree-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 10px 0 14px;
+  border-radius: 0;
+  background: none;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  text-align: left;
+}
+.tree-row svg {
+  flex: none;
+  color: var(--muted);
+}
+.tree-row[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.tree-row:hover {
+  background: var(--hover);
+}
+.tree-row.active {
+  background: var(--selected);
+}
+.tree-row:focus-visible,
+.search-match:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.tree-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-git {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+}
+.git-M .tree-name,
+.git-M .tree-git {
+  color: var(--warn);
+}
+.git-U .tree-name,
+.git-U .tree-git {
+  color: var(--ok);
+}
+.file-icon {
+  flex: none;
+  width: 18px;
+  font: 700 10px/1 var(--font-mono);
+  text-align: center;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  margin: 0 12px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--ide-editor);
+}
+.search-box:focus-within {
+  border-color: var(--accent);
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  box-shadow: none !important;
+}
+.search-box .bar-btn[aria-pressed="true"] {
+  background: var(--selected);
+}
+.search-file > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  list-style: none;
+}
+.search-file > summary:hover,
+.search-match:hover {
+  background: var(--hover);
+}
+.search-folder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-count {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.search-match {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 2px 10px 2px 34px;
+  overflow: hidden;
+  border-radius: 0;
+  background: none;
+  font: 12px/1.5 var(--font-mono);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-match mark {
+  background: var(--ide-match);
+  color: inherit;
+}
+
+/* Chats */
+#sidebar .new-chat-split {
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+}
+#new-chat-project-btn svg {
+  transform: rotate(90deg);
+}
+#sidebar .side-search {
+  padding: 8px 12px 0;
+}
+#sidebar-search {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  background: var(--ide-editor) !important;
+  font: inherit;
+}
+.nav-list li {
+  height: 28px;
+  margin: 0;
+  padding: 0 10px 0 14px;
+  border-radius: 0;
+  font-size: var(--fs-sm);
+}
+.nav-list li:hover {
+  background: var(--hover);
+}
+.nav-list li.active {
+  border-radius: 0;
+  background: var(--selected);
+}
+
+/* Command palette */
+#palette {
+  position: fixed;
+  z-index: 60;
+  top: 5px;
+  left: 50%;
+  width: min(620px, 90vw);
+  transform: translateX(-50%);
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+  -webkit-app-region: no-drag;
+}
+#palette-input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  outline: none;
+  background: var(--ide-editor);
+  color: var(--text);
+  font: inherit;
+}
+#palette-list {
+  max-height: 50vh;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+#palette-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+#palette-list li.active {
+  background: var(--selected);
+}
+#palette-list li:not(.active, .palette-none):hover {
+  background: var(--hover);
+}
+#palette-list .palette-none {
+  color: var(--muted);
+  cursor: default;
+}
+.palette-label {
+  flex: none;
+}
+.palette-detail {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

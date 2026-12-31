@@ -23,6 +23,10 @@
     <link rel="stylesheet" href="context-files.css" />
     <link rel="stylesheet" href="dev.css" />
     <link rel="stylesheet" href="dev-code.css" />
+    <link rel="stylesheet" href="ide.css" />
+    <link rel="stylesheet" href="ide-flat.css" />
+    <link rel="stylesheet" href="ide-panes.css" />
+    <link rel="stylesheet" href="ide-editor.css" />
     <script type="module" src="js/awc-boot.js"></script>
     <script>
       // Tag the platform before paint so macOS glass styling applies with no flash.
@@ -98,72 +102,109 @@
         </div>
       </div>
 
-      <aside id="sidebar" aria-label="Chats and navigation">
-        <div class="brand">
-          <span class="logo">
-            <span class="brand-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="brand-badge-icon" fill="none">
-                <circle cx="12" cy="12" r="3" fill="currentColor" />
-                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
-                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-              </svg>
-            </span>
-            AnyLM
+      <header id="title-bar">
+        <span class="title-brand">
+          <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="brand-badge-icon" fill="none">
+            <circle cx="12" cy="12" r="3" fill="currentColor" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
           </span>
-          <span class="status-dots">
-            <span id="status-dot" class="dot" role="img" title="Ollama status" aria-label="Ollama status"></span>
-            <span id="chroma-dot" class="dot" role="img" title="Memory backend (Chroma) status" aria-label="Memory backend status"></span>
-          </span>
-        </div>
-        <div class="new-chat-split">
-          <md-button id="new-chat-btn" variant="filled" icon="add" size="sm">New chat</md-button>
-          <md-icon-button id="new-chat-project-btn" variant="standard" icon="arrow_drop_down"
-                  type="button"
-                  aria-haspopup="menu" aria-expanded="false"
-                  title="Start a chat in a project" aria-label="Start a chat in a project">
-          </md-icon-button>
-        </div>
-        <button id="projects-nav" class="side-nav" type="button">
-          <span class="material-symbols-outlined side-nav-glyph" aria-hidden="true">folder</span>
-          Projects
+          AnyLM
+        </span>
+        <button type="button" id="command-center" data-icon="search" data-icon-size="14" title="Go to a file, or type > for commands">
+          <span id="command-center-text">Search files and commands</span>
         </button>
-        <button id="artifacts-nav" class="side-nav" type="button">
-          <span class="material-symbols-outlined side-nav-glyph" aria-hidden="true">description</span>
-          Artifacts
-        </button>
-        <div class="side-search">
-          <md-text-field id="sidebar-search" type="search" variant="outlined" label="Search chats" leading-icon="search" density="-1"></md-text-field>
-        </div>
+        <span class="title-actions">
+          <button type="button" id="toggle-side" class="bar-btn" data-icon="panel-left" title="Toggle side bar" aria-label="Toggle side bar"></button>
+          <button type="button" id="toggle-chat" class="bar-btn" data-icon="panel-right" title="Toggle chat panel" aria-label="Toggle chat panel"></button>
+        </span>
+      </header>
 
-        <div class="side-scroll">
-          <div class="side-section-label"><span id="side-chats-label">Chats</span></div>
-          <ul id="recents-list" class="nav-list"></ul>
-        </div>
-        <div class="sidebar-foot">
-          <div id="ollama-info" class="status-row">
-            <span id="ollama-info-dot" class="dot" aria-hidden="true"></span>
-            <span id="ollama-info-text">Checking Ollama…</span>
-          </div>
-          <div id="chroma-info" class="status-row">
-            <span id="chroma-info-dot" class="dot" aria-hidden="true"></span>
-            <span id="chroma-info-text">Checking memory…</span>
-          </div>
-        </div>
-        <div id="user-row">
+      <div id="palette" class="hidden" role="dialog" aria-label="Go to file or command">
+        <input id="palette-input" type="text" placeholder="Go to a file, or type &gt; for commands" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Go to a file, or type &gt; for commands" />
+        <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+      </div>
+
+      <div id="frame">
+      <nav id="activity-bar" aria-label="Main">
+        <button type="button" data-pane="explorer" data-icon="files" data-icon-size="22" title="Explorer" aria-label="Explorer"></button>
+        <button type="button" data-pane="search" data-icon="search" data-icon-size="22" title="Find in files" aria-label="Find in files"></button>
+        <button type="button" data-pane="chats" data-icon="chats" data-icon-size="22" title="Chats" aria-label="Chats"></button>
+        <button type="button" data-pane="tools" data-icon="tools" data-icon-size="22" title="Dev tools" aria-label="Dev tools"></button>
+        <span class="bar-gap"></span>
+        <button type="button" id="projects-nav" data-icon="projects" data-icon-size="22" title="Projects" aria-label="Projects"></button>
+        <button type="button" id="artifacts-nav" data-icon="artifacts" data-icon-size="22" title="Artifacts" aria-label="Artifacts"></button>
+        <span class="bar-space"></span>
+        <div id="user-row" title="Account">
           <div class="user-avatar" id="user-avatar"></div>
-          <span id="user-name" class="user-name"></span>
           <div id="user-popup" class="user-popup hidden">
+            <span id="user-name" class="user-name"></span>
             <button id="open-settings" class="ghost small">Settings</button>
             <button id="logout-btn" class="ghost small danger">Sign out</button>
           </div>
         </div>
+        <button type="button" id="settings-nav-btn" data-icon="settings" data-icon-size="22" title="Settings" aria-label="Settings"></button>
+      </nav>
+
+      <aside id="sidebar" aria-label="Side bar">
+        <section id="pane-explorer" class="pane hidden">
+          <header class="pane-head">
+            <h2 id="explorer-name" title="Explorer"></h2>
+            <span class="pane-actions">
+              <button type="button" id="explorer-new-file" class="bar-btn" data-icon="new-file" title="New file" aria-label="New file"></button>
+              <button type="button" id="explorer-new-folder" class="bar-btn" data-icon="new-folder" title="New folder" aria-label="New folder"></button>
+              <button type="button" id="explorer-refresh" class="bar-btn" data-icon="refresh" title="Refresh" aria-label="Refresh files"></button>
+              <button type="button" id="explorer-collapse" class="bar-btn" data-icon="collapse" title="Collapse all" aria-label="Collapse all folders"></button>
+            </span>
+          </header>
+          <div class="pane-closed">
+            <p>No project is open.</p>
+            <button type="button" class="primary small open-projects">Open a project</button>
+          </div>
+          <div id="explorer-tree" class="pane-scroll" role="tree" aria-label="Project files"></div>
+        </section>
+
+        <section id="pane-search" class="pane hidden">
+          <header class="pane-head"><h2>Search</h2></header>
+          <div class="search-box">
+            <input id="search-query" type="text" placeholder="Find in files" aria-label="Find in files" autocomplete="off" spellcheck="false" />
+            <button type="button" id="search-case" class="bar-btn" aria-pressed="false" title="Match case" aria-label="Match case">Aa</button>
+            <button type="button" id="search-regex" class="bar-btn" aria-pressed="false" title="Use a regular expression" aria-label="Use a regular expression">.*</button>
+          </div>
+          <div id="search-summary" class="pane-note" role="status"></div>
+          <div id="search-results" class="pane-scroll"></div>
+        </section>
+
+        <section id="pane-tools" class="pane hidden">
+          <header class="pane-head"><h2>Dev tools</h2></header>
+          <nav id="dev-nav" class="pane-scroll" aria-label="Dev tools"></nav>
+        </section>
+
+        <section id="pane-chats" class="pane">
+          <header class="pane-head"><h2 id="side-chats-label">Chats</h2></header>
+          <div class="new-chat-split">
+            <md-button id="new-chat-btn" variant="filled" size="sm">New chat</md-button>
+            <button id="new-chat-project-btn" class="bar-btn" type="button" data-icon="chevron" data-icon-size="14"
+                    aria-haspopup="menu" aria-expanded="false"
+                    title="Start a chat in a project" aria-label="Start a chat in a project"></button>
+          </div>
+          <div class="side-search">
+            <input id="sidebar-search" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off" />
+          </div>
+          <div class="side-scroll pane-scroll">
+            <ul id="recents-list" class="nav-list"></ul>
+          </div>
+        </section>
       </aside>
+      <div id="resize-side" class="resizer" role="separator" aria-orientation="vertical" aria-label="Side bar width" tabindex="0"></div>
 
       <main id="main" tabindex="-1">
         <!-- Projects grid -->
         <section id="projects-view">
           <header class="view-toolbar">
-            <button id="sidebar-toggle-projects" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
             <h1 class="view-title">Projects</h1>
             <div class="view-actions">
               <label class="archived-toggle"><input type="checkbox" id="show-archived" /> Show archived</label>
@@ -183,7 +224,6 @@
         <!-- Artifacts explorer (standalone + project-generated files) -->
         <section id="artifacts-view" class="hidden">
           <header class="view-toolbar">
-            <button id="sidebar-toggle-artifacts" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
             <button type="button" id="artifacts-back" class="ghost small hidden">‹ Artifacts</button>
             <h1 class="view-title" id="artifacts-title">Artifacts</h1>
           </header>
@@ -195,38 +235,38 @@
           </div>
         </section>
 
-        <!-- A single project's chats -->
+        <!-- The open project: files, tools and an overview, each in a tab -->
         <section id="project-detail" class="hidden">
-          <header class="view-toolbar">
-            <button id="sidebar-toggle-detail" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
-            <button id="detail-back" class="ghost small">‹ Projects</button>
-            <h1 class="view-title" id="detail-title">Project</h1>
-            <div class="view-actions">
+          <div id="editor-tabs" role="tablist" aria-label="Open tabs"></div>
+          <div id="editor-body">
+            <div id="project-home">
+              <header class="home-head">
+                <h1 id="detail-title">Project</h1>
+                <div class="view-actions">
+                  <button id="detail-new-chat" class="primary">New chat</button>
+                  <button id="detail-new-folder" class="ghost small">New chat folder</button>
+                  <button id="detail-manage" class="ghost small">Project settings</button>
+                </div>
+              </header>
               <div class="seg" id="detail-tabs">
                 <button data-tab="chats" class="active">Chats</button>
-                <button data-tab="files">Files</button>
-                <button data-tab="dev">Dev tools</button>
+                <button data-tab="files">Generated files</button>
               </div>
-              <button id="detail-manage" class="ghost small">Manage</button>
-              <button id="detail-new-folder" class="ghost small">New folder</button>
-              <button id="detail-new-chat" class="primary">New chat</button>
+              <div id="project-chats" class="folders-wrap"></div>
+              <div id="project-files" class="folders-wrap hidden"></div>
             </div>
-          </header>
-          <div id="project-chats" class="folders-wrap"></div>
-          <div id="project-files" class="folders-wrap hidden"></div>
-          <div id="project-dev" class="hidden">
-            <nav id="dev-nav" aria-label="Dev tools"></nav>
-            <div id="dev-panel"></div>
           </div>
         </section>
+        <div id="resize-chat" class="resizer" role="separator" aria-orientation="vertical" aria-label="Chat panel width" tabindex="0"></div>
 
         <section id="convo-view" class="hidden">
           <div id="convo-body">
           <div id="chat-col">
             <header id="convo-header">
-              <button id="sidebar-toggle" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
               <button id="convo-back" class="icon-btn" title="Back" aria-label="Back">‹</button>
               <input id="convo-name" class="name-input" aria-label="Conversation title" />
+              <button type="button" id="rail-open" class="bar-btn" data-icon="info" title="Progress, skills and context" aria-label="Progress, skills and context"></button>
+              <button type="button" id="convo-new" class="bar-btn" data-icon="plus" title="New chat" aria-label="New chat"></button>
             </header>
             <div id="messages" role="log" aria-live="polite" aria-label="Conversation messages"></div>
             <div id="ask-dock" class="ask-dock hidden"></div>
@@ -253,7 +293,7 @@
               <div class="composer-toolbar">
                 <div class="composer-left">
                   <div class="attach-wrap">
-                    <button type="button" id="attach-btn" class="icon-btn" title="Attach" aria-label="Attach a file" aria-haspopup="true" aria-expanded="false">+</button>
+                    <button type="button" id="attach-btn" class="icon-btn" title="Attach" aria-label="Attach a file" aria-haspopup="true" aria-expanded="false" data-icon="plus"></button>
                     <div id="attach-menu" class="attach-menu hidden" role="menu" aria-label="Attach">
                       <button type="button" role="menuitem" data-attach="image">Image…</button>
                       <button type="button" role="menuitem" data-attach="document">Document…</button>
@@ -262,10 +302,10 @@
                     </div>
                   </div>
                   <button type="button" id="tools-toggle" class="icon-btn tools-toggle" title="Enable tools" aria-label="Enable tools">
-                    <span class="tools-toggle-icon" aria-hidden="true">⚒</span>
+                    <span class="tools-toggle-icon" aria-hidden="true" data-icon="tools"></span>
                     <span class="tools-toggle-label">Tools</span>
                   </button>
-                  <button type="button" id="workspace-btn" class="icon-btn tools-toggle" title="Choose a working folder for file tools" aria-label="Choose a working folder for file tools">📁</button>
+                  <button type="button" id="workspace-btn" class="icon-btn tools-toggle" title="Choose a working folder for file tools" aria-label="Choose a working folder for file tools" data-icon="projects"></button>
                   <span id="workspace-label" class="chip hidden"></span>
                   <div id="project-picker" class="dropdown composer-model composer-project hidden">
                     <button id="project-trigger" class="dropdown-trigger" type="button"
@@ -347,7 +387,6 @@
           <div id="settings-panels">
             <div id="settings-panel-general" class="settings-panel">
               <header class="view-toolbar">
-                <button id="sidebar-toggle-settings" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
                 <h1 class="view-title">General</h1>
               </header>
               <div class="settings-panel-body">
@@ -577,7 +616,6 @@
 
             <div id="settings-panel-privacy" class="settings-panel hidden">
               <header class="view-toolbar">
-                <button id="sidebar-toggle-privacy" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
                 <h1 class="view-title">Privacy</h1>
               </header>
               <div class="settings-panel-body">
@@ -680,7 +718,6 @@
           <!-- Organization: governance, members, usage, billing -->
           <section id="org-view" class="hidden">
             <header class="view-toolbar">
-              <button id="sidebar-toggle-org" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
               <h1 class="view-title" id="org-title">Organization</h1>
               <div class="view-actions" id="org-actions"></div>
             </header>
@@ -691,7 +728,6 @@
           <!-- Tools: model function calling -->
           <section id="tools-view" class="hidden">
             <header class="view-toolbar">
-              <button id="sidebar-toggle-tools" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
               <h1 class="view-title">Tools</h1>
               <div class="view-actions">
                 <button id="new-tool-btn" class="primary">New tool</button>
@@ -703,7 +739,6 @@
           <!-- Skills: instruction + tool bundles (Google Calendar, Outlook, custom) -->
           <section id="skills-view" class="hidden">
             <header class="view-toolbar">
-              <button id="sidebar-toggle-skills" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
               <h1 class="view-title">Skills</h1>
               <div class="view-actions">
                 <button id="new-skill-btn" class="primary">New skill</button>
@@ -715,7 +750,6 @@
           <!-- Models browser -->
           <section id="models-view" class="hidden">
             <header class="view-toolbar">
-              <button id="sidebar-toggle-models" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
               <h1 class="view-title">Models</h1>
               <div class="view-actions">
                 <div class="seg" id="models-filter">
@@ -738,7 +772,6 @@
           </section>
             <div id="settings-panel-customize" class="settings-panel hidden">
               <header class="view-toolbar">
-                <button id="sidebar-toggle-customize" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
                 <h1 class="view-title">Customize</h1>
               </header>
               <div class="settings-panel-body customize-body">
@@ -812,6 +845,23 @@
           </div>
         </section>
       </main>
+      </div>
+
+      <footer id="status-bar">
+        <span id="sb-branch" class="hidden" data-icon="branch" data-icon-size="13" title="Git branch"><span id="sb-branch-name"></span></span>
+        <span id="ollama-info" title="Ollama runs the models">
+          <span id="ollama-info-dot" class="dot" aria-hidden="true"></span>
+          <span id="ollama-info-text">Checking Ollama…</span>
+        </span>
+        <span id="chroma-info" title="Chroma stores file context, docs and memory">
+          <span id="chroma-info-dot" class="dot" aria-hidden="true"></span>
+          <span id="chroma-info-text">Checking memory…</span>
+        </span>
+        <span class="bar-space"></span>
+        <span id="sb-path"></span>
+        <span id="sb-cursor"></span>
+        <span id="sb-language"></span>
+      </footer>
     </div>
 
     <div id="ollama-setup-modal" class="modal-overlay hidden">

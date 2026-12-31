@@ -109,6 +109,7 @@ async function render(body: UiElement): Promise<void> {
 export const databasePanel: Panel = {
   id: "database",
   title: "Database",
+  keep: true,
   help: "Browse tables and run queries. Queries can only read, unless you turn on Allow changes.",
   render,
 };

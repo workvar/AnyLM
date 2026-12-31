@@ -60,7 +60,10 @@ export const browserPanel: Panel = {
     );
     body.append(row(url, open, close, ask), notice.root, view);
     void refresh().catch((e) => notice.fail(e));
-    const timer = setInterval(() => void refresh().catch(() => {}), REFRESH_MS);
+    const timer = setInterval(() => {
+      // Hidden tabs have no size; do not take pictures nobody sees.
+      if (body.offsetParent) void refresh().catch(() => {});
+    }, REFRESH_MS);
     return () => clearInterval(timer);
   },
 };

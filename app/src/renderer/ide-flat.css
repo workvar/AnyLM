@@ -1,0 +1,102 @@
+/* Flat surfaces for the older pages and dialogs, so they match the frame:
+   no gradients, glass or pills. */
+.card,
+.org-card,
+.org-table,
+.org-audit,
+.models-list,
+.model-card,
+.doc-card,
+.ask-card,
+.ctx-item,
+.modal,
+#chat-form {
+  background: var(--panel);
+  border-color: var(--border);
+  border-radius: var(--r-xl);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.card:hover {
+  background: var(--panel);
+}
+.card {
+  min-height: 0;
+  padding: 12px 14px;
+}
+.card-title {
+  font-size: 14px;
+}
+.card-meta {
+  margin-top: 4px;
+}
+.view-toolbar {
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#settings-nav {
+  background: var(--ide-side);
+  border-color: var(--border);
+}
+:root[data-theme] #settings-nav button[data-settings].active,
+:root[data-theme] .seg button.active {
+  background: var(--selected);
+  color: var(--text);
+}
+/* One ring for text fields: the border itself. */
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+#palette-input:focus-visible,
+#search-query:focus-visible,
+#sidebar-search:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+#new-chat-btn {
+  --md-sys-shape-corner-full: 4px;
+  border-radius: 4px;
+}
+
+/* Composer buttons stay quiet; only Send is filled. */
+#chat-form #attach-btn,
+#chat-form #tools-toggle,
+#chat-form #workspace-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+}
+#app:not(.ide) #chat-form #tools-toggle {
+  display: inline-flex;
+  width: auto;
+  padding: 0 8px;
+}
+#chat-form #attach-btn:hover,
+#chat-form #tools-toggle:hover,
+#chat-form #workspace-btn:hover {
+  background: var(--hover);
+}
+#chat-form #tools-toggle.tools-toggle.active,
+#chat-form #workspace-btn.active {
+  background: var(--selected);
+  color: var(--text);
+}
+.tools-toggle-icon {
+  display: grid;
+}
+#chat-form #send-btn {
+  height: 28px;
+  min-height: 28px;
+}
