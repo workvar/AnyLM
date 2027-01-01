@@ -257,6 +257,11 @@ const api: AnyLmApi = {
     if (reply.error) throw new Error(reply.error);
     return reply.value;
   },
+  onMlEvent: (cb) => {
+    const fn = (_e, m) => cb(m);
+    ipcRenderer.on("ml:event", fn);
+    return () => ipcRenderer.removeListener("ml:event", fn);
+  },
   onDevProgress: (cb) => {
     const fn = (_e, m) => cb(m);
     ipcRenderer.on("dev:progress", fn);

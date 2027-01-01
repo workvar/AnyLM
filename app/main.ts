@@ -13,6 +13,7 @@ import * as analytics from "./src/main/analytics";
 import { killAll as stopCommands } from "./src/main/tools/shell";
 import { close as closeDatabase } from "./src/main/db";
 import { closeAll as closeTestBrowsers } from "./src/main/dev/browser/sessions";
+import { shutdown as stopModelWork } from "./src/main/ml";
 import { appWindow } from "./src/main/window";
 import { PRODUCT_NAME, productDisplayName } from "./src/main/product";
 
@@ -155,6 +156,7 @@ app.on("will-quit", (event) => {
       // best-effort
     }
     stopCommands();
+    stopModelWork();
     chromaServer.stop();
     proxy.stop();
     closeDatabase();

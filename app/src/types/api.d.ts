@@ -315,6 +315,7 @@ interface AnyLmApi {
     args: DevMethods[K]["args"]
   ): Promise<DevMethods[K]["result"]>;
   onDevProgress(cb: (progress: DevProgress) => void): () => void;
+  onMlEvent(cb: (event: MlEvent) => void): () => void;
 
   /**
    * Streaming chat. onChunk(text) fires per token; resolves when done.

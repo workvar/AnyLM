@@ -79,7 +79,7 @@ async function sheetFiles(zip: Zip, workbook: string) {
   }));
 }
 
-async function readXlsx(bytes: Buffer): Promise<Section[]> {
+async function openBook(bytes: Buffer) {
   const JSZip = require("jszip") as typeof import("jszip");
   const zip = await JSZip.loadAsync(bytes);
   const workbook = await readPart(zip, "xl/workbook.xml");
@@ -90,12 +90,27 @@ async function readXlsx(bytes: Buffer): Promise<Section[]> {
     dates: dateStyles(await readPart(zip, "xl/styles.xml")),
     uses1904: /date1904\s*=\s*["'](?:1|true)/.test(workbook),
   };
+  return { zip, book, sheets: await sheetFiles(zip, workbook) };
+}
+
+async function readXlsx(bytes: Buffer): Promise<Section[]> {
+  const { zip, book, sheets } = await openBook(bytes);
   const sections: Section[] = [];
-  for (const { name, file } of await sheetFiles(zip, workbook)) {
+  for (const { name, file } of sheets) {
     const section = tableSection(`Sheet "${name}"`, sheetRows(await readPart(zip, file), book));
     if (section) sections.push(section);
   }
   return sections;
 }
 
-export { readXlsx };
+/** The cells of the first sheet that has any, as rows. */
+async function readXlsxRows(bytes: Buffer): Promise<string[][]> {
+  const { zip, book, sheets } = await openBook(bytes);
+  for (const { file } of sheets) {
+    const rows = sheetRows(await readPart(zip, file), book).filter((row) => row.some((cell) => cell.trim()));
+    if (rows.length) return rows;
+  }
+  return [];
+}
+
+export { readXlsx, readXlsxRows };

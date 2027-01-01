@@ -36,6 +36,23 @@ function copyIconFont() {
   }
 }
 
+/** The training scripts run in Python, so they are copied as they are. */
+function copyPython() {
+  const src = path.join(appDir, "src", "main", "ml", "python");
+  const dest = path.join(appDir, "dist", "ml-python");
+  fs.rmSync(dest, { recursive: true, force: true });
+  const copy = (a, b) => {
+    fs.mkdirSync(b, { recursive: true });
+    for (const entry of fs.readdirSync(a, { withFileTypes: true })) {
+      if (entry.name === "__pycache__") continue;
+      if (entry.isDirectory()) copy(path.join(a, entry.name), path.join(b, entry.name));
+      else fs.copyFileSync(path.join(a, entry.name), path.join(b, entry.name));
+    }
+  };
+  copy(src, dest);
+}
+
 const n = copyTree(from, to);
+copyPython();
 copyIconFont();
 console.log(`  copy-assets: copied ${n} renderer asset(s) to dist/renderer`);

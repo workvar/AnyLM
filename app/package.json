@@ -103,7 +103,8 @@
     ],
     "asarUnpack": [
       "**/node_modules/electron-liquid-glass/**",
-      "**/node_modules/chromadb*/**"
+      "**/node_modules/chromadb*/**",
+      "dist/ml-python/**"
     ],
     "protocols": [
       {
