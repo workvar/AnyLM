@@ -24,7 +24,7 @@ export function evaluationView(e: MlEvaluation): UiElement {
     node("p", "dev-muted", "Lower loss and perplexity mean the model finds the expected replies more likely. Overlap is a rough F1 of shared words."),
     node("h3", "", "Replies side by side")
   );
-  const cut = (s: string) => (s.length > 400 ? `${s.slice(0, 397)}...` : s);
+  const cut = (s: string) => (s.length > 240 ? `${s.slice(0, 237)}...` : s);
   root.append(table(["Prompt", "Expected", "Base model", "Trained"], e.samples.slice(0, 10).map((s) => [
     cut(s.prompt),
     cut(s.reference),
