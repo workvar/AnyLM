@@ -1,7 +1,8 @@
 // Everything the command palette can do.
 import { openArtifactsPane } from "../artifacts.js";
 import { createChat } from "../chats.js";
-import { PANELS } from "../dev/panels.js";
+import { PANEL_GROUPS } from "../dev/panels.js";
+import { STUDIO_PANELS } from "../ml/panels.js";
 import { createProject, openProjectSettings } from "../projects.js";
 import { openSettingsHub, type SettingsSection } from "../settings-hub.js";
 import { state } from "../state.js";
@@ -51,7 +52,8 @@ export function commands(): Command[] {
           state.current = state.viewProject;
           openProjectSettings();
         } },
-        ...[...PANELS.values()].map((p) => ({ label: `Dev tools: ${p.title}`, run: () => openTool(p.id) })),
+        ...STUDIO_PANELS.map((p) => ({ label: `Model: ${p.title}`, run: () => openTool(p.id) })),
+        ...PANEL_GROUPS.flatMap(([, panels]) => panels).map((p) => ({ label: `Dev tools: ${p.title}`, run: () => openTool(p.id) })),
       ];
   return [
     ...inProject,
@@ -59,6 +61,7 @@ export function commands(): Command[] {
     { label: "Chat: New chat without a project", keys: keys("Mod+N"), run: () => createChat() },
     { label: "Project: New project", keys: keys("Mod+Shift+N"), run: () => createProject() },
     { label: "Project: Open a project", run: openProjects },
+    { label: "View: Model studio", keys: keys("Mod+Shift+M"), run: () => showPane("studio") },
     { label: "View: Explorer", keys: keys("Mod+Shift+E"), run: () => showPane("explorer") },
     { label: "View: Chats", run: () => showPane("chats") },
     { label: "View: Dev tools", keys: keys("Mod+Shift+D"), run: () => showPane("tools") },

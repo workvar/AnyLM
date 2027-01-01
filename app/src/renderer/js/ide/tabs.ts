@@ -37,7 +37,7 @@ function current(): TabSet {
   const id = state.viewProject?.id || "";
   if (!sets.has(id)) {
     const home: Tab = {
-      id: HOME, title: "Overview", hint: "This project's chats and files",
+      id: HOME, title: "Chats and files", hint: "This project's chats and files",
       icon: { name: "home" }, host: el("project-home"),
     };
     sets.set(id, { tabs: [home], active: HOME });

@@ -2,7 +2,7 @@
 // and lets you try it with your own prompt before exporting it.
 import type { DevContext, DevHandlers } from "../dev/types";
 import { datasetFolder, findDataset } from "./datasets";
-import { withJob } from "./jobs";
+import { broadcast, withJob } from "./jobs";
 import { pathOf } from "./models";
 import { runScript } from "./python";
 import { change, getVersion } from "./registry";
@@ -54,15 +54,17 @@ async function evaluate(ctx: DevContext, id: string, samples: number, maxTokens:
 async function generate(ctx: DevContext, args: DevMethods["ml.generate"]["args"]): Promise<string> {
   const version = getVersion(ctx.project.id, args.id);
   const messages = [...(args.system.trim() ? [{ role: "system", content: args.system }] : []), { role: "user", content: args.prompt }];
-  return withJob("generate", `Trying ${version.name}`, ctx.project.id, async (job) => {
+  const model = args.base ? { model: pathOf(version.base), adapter: null } : modelOf(version);
+  const label = args.base ? version.baseName : `${version.name} v${version.version}`;
+  return withJob("generate", `Trying ${label}`, ctx.project.id, async (job) => {
     let text = "";
     const script = runScript(
       scriptFor(version.backend, "generate"),
-      { ...modelOf(version), messages, temperature: args.temperature, max_tokens: args.maxTokens },
+      { ...model, messages, temperature: args.temperature, max_tokens: args.maxTokens },
       (e) => {
         if (e.event !== "token") return;
         text += e.text;
-        job.update("Writing", text.length);
+        broadcast({ projectId: ctx.project.id, token: e.text });
       }
     );
     job.onStop(script.stop);

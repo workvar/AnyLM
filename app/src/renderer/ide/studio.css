@@ -1,0 +1,291 @@
+/* Model studio: the pipeline overview, job strip, loss chart and forms. */
+:root,
+:root[data-theme="light"] {
+  --series-1: #257de0;
+  --series-2: #f47230;
+}
+:root[data-theme="dark"] {
+  --series-1: #338ced;
+  --series-2: #e76624;
+}
+
+/* The steps from setup to deployment */
+.ml-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.ml-step {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--ide-side);
+}
+.ml-step.next {
+  border-color: var(--focus-ring);
+}
+.ml-step p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.ml-step .dev-row {
+  margin-top: auto;
+  padding-top: 10px;
+}
+.ml-step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ml-step-head strong {
+  flex: 1;
+  font-weight: 600;
+}
+.ml-step.done .ml-step-head .codicon {
+  color: var(--ok);
+}
+
+/* The job that runs now */
+.ml-job {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--ide-widget);
+  font-size: 12px;
+}
+.ml-job.hidden {
+  display: none;
+}
+.ml-job-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ml-progress {
+  width: 160px;
+  height: 4px;
+  accent-color: var(--focus-ring);
+}
+.ml-run .ml-progress {
+  width: 100%;
+}
+#studio-job .ml-job {
+  margin: 8px;
+}
+.no-project #studio-nav {
+  display: none;
+}
+
+/* Status bar item */
+#sb-ml {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  margin-right: 3px;
+  padding: 0 5px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+#sb-ml.hidden {
+  display: none;
+}
+#sb-ml:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+#sb-ml .codicon {
+  animation: codicon-spin 1.5s steps(30) infinite;
+}
+
+/* Training run */
+.ml-run-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 18px;
+}
+.ml-run-head h3 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: none;
+}
+.ml-error {
+  color: var(--danger);
+}
+
+/* Loss chart */
+.ml-chart {
+  margin: 10px 0;
+}
+.ml-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.ml-key {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-left: 10px;
+}
+.ml-key:first-child {
+  margin-left: 0;
+}
+.ml-key.s1 {
+  background: var(--series-1);
+}
+.ml-key.s2 {
+  background: var(--series-2);
+}
+.ml-plot {
+  position: relative;
+  min-height: 240px;
+}
+.ml-plot[data-empty]::before {
+  content: attr(data-empty);
+  display: grid;
+  place-items: center;
+  height: 240px;
+  color: var(--muted);
+}
+.ml-plot svg {
+  display: block;
+  overflow: visible;
+}
+.ml-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.ml-axis,
+.ml-end {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ml-end {
+  fill: var(--text);
+}
+.ml-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ml-line.s1 {
+  stroke: var(--series-1);
+}
+.ml-line.s2 {
+  stroke: var(--series-2);
+}
+.ml-dot.s2 {
+  fill: var(--series-2);
+  stroke: var(--ide-editor);
+  stroke-width: 2;
+}
+.ml-cross {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.ml-cross.hidden {
+  display: none;
+}
+.ml-tip {
+  position: absolute;
+  top: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--ide-widget);
+  box-shadow: var(--shadow-lg);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.ml-tip strong {
+  font-weight: 600;
+}
+
+/* Models, playground and deploy */
+.ml-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.ml-reply,
+.ml-samples {
+  min-height: 60px;
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.ml-section {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.ml-advanced {
+  margin: 8px 0;
+}
+.ml-fit {
+  margin: 0 0 8px;
+}
+
+/* Forms: labels above their controls, fields side by side in a row. */
+.ml-panel .dev-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+}
+.ml-panel .dev-field > span {
+  color: var(--text);
+  font-size: 12px;
+}
+.ml-panel .dev-row > .dev-field {
+  flex: 1 1 150px;
+  max-width: 280px;
+}
+.ml-panel .dev-field select,
+.ml-panel .dev-field .auth-input {
+  width: 100%;
+}
+.ml-panel .dev-row {
+  align-items: flex-end;
+}
+.ml-panel .dev-details > summary {
+  margin: 14px 0 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ml-panel .dev-field .auth-input {
+  margin: 0;
+}
+.ml-facts {
+  margin: 8px 0;
+}
+.ml-facts th {
+  width: 180px;
+  text-align: left;
+}
+.ml-eval .dev-table {
+  width: 100%;
+  table-layout: fixed;
+}
+.ml-eval .dev-table td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}

@@ -39,6 +39,7 @@ function follow(ctx: DevContext, id: string, run: TrainRun, config: object): voi
       push(metric);
     } else if (e.event === "checkpoint") {
       run.checkpoints = [...run.checkpoints.filter((c) => c.step !== e.step), { step: e.step, path: e.path }];
+      run.step = Math.max(run.step, e.step);
       push();
     }
   };

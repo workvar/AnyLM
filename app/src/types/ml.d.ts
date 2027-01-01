@@ -264,7 +264,7 @@ interface DevMethods {
   "ml.registry.update": { args: { id: string; name?: string; notes?: string }; result: DevItem<MlModelVersion> };
   "ml.registry.remove": { args: { id: string }; result: boolean };
   "ml.evaluate": { args: { id: string; samples: number; maxTokens: number }; result: DevItem<MlModelVersion> };
-  "ml.generate": { args: { id: string; prompt: string; system: string; temperature: number; maxTokens: number }; result: string };
+  "ml.generate": { args: { id: string; base?: boolean; prompt: string; system: string; temperature: number; maxTokens: number }; result: string };
   "ml.export": { args: { id: string; quant: GgufQuant }; result: DevItem<MlModelVersion> };
   "ml.deploy.ollama": { args: { id: string; quant: GgufQuant; name: string; system: string; temperature: number; contextLength: number }; result: DevItem<MlModelVersion> };
   "ml.deploy.bundle": { args: BundleOptions; result: DevItem<MlModelVersion> };

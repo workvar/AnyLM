@@ -29,7 +29,7 @@ export async function showFile(path: string, line?: number): Promise<void> {
 
 function toolTab(id: string): ToolTab {
   const panel = PANELS.get(id)!;
-  const host = node("div", "dev-panel");
+  const host = node("div", `dev-panel ${panel.className || ""}`.trim());
   let leave: (() => void) | null = null;
   let drawn = false;
   let next: unknown;
@@ -48,7 +48,12 @@ function toolTab(id: string): ToolTab {
     const result = panel.render(body, workspace, target);
     if (typeof result === "function") leave = result;
     else if (result) {
-      result.catch((e) => {
+      result.then((done) => {
+        if (typeof done !== "function") return;
+        // A later visit already replaced this body: clean up at once.
+        if (body.isConnected) leave = done;
+        else done();
+      }, (e) => {
         const notice = createNotice();
         notice.fail(e);
         body.appendChild(notice.root);

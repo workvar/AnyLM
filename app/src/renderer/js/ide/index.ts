@@ -6,6 +6,8 @@ import { initFileEvents } from "./events.js";
 import { initExplorer } from "./explorer.js";
 import { hydrateIcons } from "./icons.js";
 import { initLayout } from "./layout.js";
+import { initMlEvents } from "../ml/events.js";
+import { initJobStatus } from "../ml/status-item.js";
 import { initPalette } from "./palette.js";
 import { initResize } from "./resize.js";
 import { initSearchPane } from "./search-pane.js";
@@ -22,6 +24,8 @@ export function initIde(): void {
   initResize();
   initFileEvents();
   initStartLinks();
+  initMlEvents();
+  initJobStatus();
 }
 
 const isIde = () => el("app").classList.contains("ide") && !!state.viewProject;
