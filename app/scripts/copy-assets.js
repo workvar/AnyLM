@@ -36,6 +36,19 @@ function copyIconFont() {
   }
 }
 
+/** The interface fonts, Geist and Geist Mono (OFL), also come from npm. */
+function copyFonts() {
+  const dest = path.join(to, "assets", "fonts");
+  fs.mkdirSync(dest, { recursive: true });
+  for (const name of ["geist", "geist-mono"]) {
+    const pkg = path.join(appDir, "node_modules", "@fontsource-variable", name);
+    for (const subset of ["latin", "latin-ext"]) {
+      fs.copyFileSync(path.join(pkg, "files", `${name}-${subset}-wght-normal.woff2`), path.join(dest, `${name}-${subset}.woff2`));
+    }
+    fs.copyFileSync(path.join(pkg, "LICENSE"), path.join(dest, `${name}-LICENSE`));
+  }
+}
+
 /** The training scripts run in Python, so they are copied as they are. */
 function copyPython() {
   const src = path.join(appDir, "src", "main", "ml", "python");
@@ -55,4 +68,5 @@ function copyPython() {
 const n = copyTree(from, to);
 copyPython();
 copyIconFont();
+copyFonts();
 console.log(`  copy-assets: copied ${n} renderer asset(s) to dist/renderer`);
