@@ -1,0 +1,262 @@
+/* Dev tools tab of a project. */
+.dev-panel {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px 32px;
+  overflow-y: auto;
+  font-size: var(--fs-md);
+}
+.dev-panel h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.dev-panel h3 {
+  margin: 16px 0 6px;
+  font-size: var(--fs-md);
+}
+.dev-panel p {
+  margin: 4px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.dev-panel .dev-help {
+  max-width: 70ch;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+.dev-panel .auth-input {
+  width: 100%;
+  margin: 4px 0;
+  box-sizing: border-box;
+}
+.dev-textarea {
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+.dev-muted {
+  color: var(--muted);
+}
+.dev-panel .grid-empty {
+  padding: 8px 0;
+  text-align: left;
+}
+.dev-panel a {
+  color: var(--focus-ring);
+}
+#np-template {
+  width: 100%;
+}
+.dev-notice:empty {
+  display: none;
+}
+.dev-notice.failed {
+  color: var(--danger);
+}
+
+/* Controls */
+.dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.dev-row > .auth-input {
+  flex: 1 1 200px;
+  width: auto;
+}
+.dev-address {
+  flex-wrap: nowrap;
+}
+.dev-field {
+  display: block;
+  margin: 8px 0;
+}
+.dev-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.dev-details {
+  margin: 8px 0;
+}
+.dev-details > summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.dev-panel .dev-link {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--focus-ring);
+  font-size: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.dev-panel .dev-link:hover {
+  text-decoration: underline;
+}
+.dev-badge {
+  display: inline-block;
+  flex: none;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--panel-2);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.dev-badge.ok {
+  background: color-mix(in srgb, var(--ok) 24%, transparent);
+}
+.dev-badge.warn {
+  background: color-mix(in srgb, var(--warn) 24%, transparent);
+}
+.dev-badge.fail {
+  background: color-mix(in srgb, var(--danger) 24%, transparent);
+}
+
+/* Containers */
+.dev-split {
+  display: flex;
+  gap: 16px;
+}
+.dev-side {
+  flex: none;
+  width: 200px;
+}
+.dev-main {
+  flex: 1;
+  min-width: 0;
+}
+.dev-list {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.dev-panel .dev-list .dev-link {
+  display: block;
+  width: 100%;
+  padding: 4px 6px;
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.dev-panel .dev-list .dev-link.active {
+  background: var(--selected);
+}
+.dev-card,
+.dev-author {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.dev-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.dev-item > .dev-badge {
+  min-width: 92px;
+  text-align: center;
+}
+.dev-item-main {
+  min-width: 0;
+}
+.dev-message {
+  margin: 10px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dev-frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px 0;
+}
+.dev-frame.outside {
+  color: var(--muted);
+}
+.dev-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.dev-column {
+  min-width: 0;
+}
+
+/* Tables and output */
+.dev-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.dev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.dev-table th,
+.dev-table td {
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.dev-table th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.dev-table .dev-null {
+  color: var(--muted);
+  font-style: italic;
+}
+.dev-bar {
+  width: 120px;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--panel-2);
+}
+.dev-bar > div {
+  height: 100%;
+}
+.dev-bar .ok {
+  background: var(--ok);
+}
+.dev-bar .warn {
+  background: var(--warn);
+}
+.dev-bar .fail {
+  background: var(--danger);
+}
+.dev-pre {
+  max-height: 400px;
+  margin: 6px 0;
+  padding: 10px;
+  overflow: auto;
+  border-radius: var(--r-md);
+  background: var(--panel-2);
+  font: 12px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dev-pre:empty {
+  display: none;
+}
+.dev-shot {
+  width: 100%;
+  max-width: 900px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.dev-log {
+  font: 12px/1.6 var(--font-mono);
+}
+.dev-log .error,
+.dev-log .blocked {
+  color: var(--danger);
+}

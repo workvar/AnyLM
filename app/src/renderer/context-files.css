@@ -1,0 +1,33 @@
+/* Context tab of project settings: file drop area and import states. */
+#ps-panel-context .ctx-help {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+#ps-panel-context.dragging {
+  outline: 2px dashed var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--r-lg);
+}
+.ctx-item .ctx-name {
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.ctx-item .ctx-action {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  cursor: pointer;
+}
+.ctx-item .ctx-action:hover {
+  color: var(--text);
+}
+.ctx-item .ctx-meta.ctx-warn {
+  color: var(--danger);
+}

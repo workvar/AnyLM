@@ -1,30 +1,23 @@
 // Wire native application-menu actions into renderer navigation / creation.
 import { el } from "./dom.js";
 import { createChat } from "./chats.js";
-import { createProject, openProject, loadProjects } from "./projects.js";
+import { createProject, openProject } from "./projects.js";
 import { createProjectThread } from "./threads.js";
 import { openSettingsHub } from "./settings-hub.js";
-import { showView } from "./nav.js";
+import { closeActive, findInFile, saveActive } from "./ide/index.js";
+import { openProjects, showPane, toggleChat, toggleSidebar } from "./ide/layout.js";
+import { openPalette } from "./ide/palette.js";
+import { toggleRail } from "./rail/index.js";
 import { syncMenuContext, currentMenuProject } from "./menu-context.js";
 
 function focusSidebarSearch(): void {
   const input = el("sidebar-search");
   if (!input) return;
-  el("app")?.classList.remove("sidebar-collapsed");
+  showPane("chats");
   const anyInput = input as UiElement & { focusInput?: () => void };
   if (typeof anyInput.focusInput === "function") anyInput.focusInput();
   else anyInput.focus?.();
   anyInput.select?.();
-}
-
-function toggleSidebar(): void {
-  const collapsed = el("app").classList.toggle("sidebar-collapsed");
-  window.api.setSettings({ sidebarCollapsed: collapsed });
-}
-
-function toggleRail(): void {
-  const collapsed = el("app").classList.toggle("rail-collapsed");
-  window.api.setSettings({ railCollapsed: collapsed });
 }
 
 async function newProjectChat(): Promise<void> {
@@ -48,10 +41,18 @@ export function initAppMenu(): void {
     else if (action === "rail") toggleRail();
     else if (action === "check-updates") window.api.checkForUpdate();
     else if (action === "projects") {
-      showView("projects");
-      loadProjects();
+      openProjects();
       syncMenuContext();
-    }
+    } else if (action === "go-to-file") openPalette();
+    else if (action === "commands") openPalette(">");
+    else if (action === "save") saveActive();
+    else if (action === "close-tab") closeActive();
+    else if (action === "find") {
+      if (!findInFile()) focusSidebarSearch();
+    } else if (action === "find-in-files") showPane("search");
+    else if (action === "explorer") showPane("explorer");
+    else if (action === "dev-tools") showPane("tools");
+    else if (action === "chat-panel") toggleChat();
   });
 }
 

@@ -6,6 +6,7 @@ import { promptText } from "./prompt.js";
 import { initPolicyModal, openPolicyModal } from "./policy-editor.js";
 import { POLICY_TEMPLATES } from "./policy-templates.js";
 import { createSwitch } from "./switch.js";
+import { isSignedIn, signInPrompt } from "./session.js";
 
 const rank = { member: 0, manager: 1, admin: 2, owner: 3 };
 
@@ -83,8 +84,23 @@ async function refresh() {
 }
 
 export async function openOrgView() {
+  if (!isSignedIn()) return renderSignedOut();
   await refresh();
   render();
+}
+
+function renderSignedOut() {
+  el("org-title").textContent = "Organization";
+  el("org-actions").innerHTML = "";
+  el("org-tabs").classList.add("hidden");
+  const body = el("org-body");
+  body.innerHTML = "";
+  body.appendChild(
+    signInPrompt(
+      "Sign in to use organizations",
+      "Organizations, shared policies, usage limits and API keys need an account. Everything else works without one."
+    )
+  );
 }
 
 // ---------- shell ----------

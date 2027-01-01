@@ -50,6 +50,24 @@ const ICONS: Record<string, ReactNode> = {
       strokeLinejoin="round"
     />
   ),
+  "◈": (
+    <path
+      d="M12 4v5M12 9l-6 5M12 9l6 5M6 14v5M18 14v5"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  "⌘": (
+    <path
+      d="M4 20v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M17 20v-1a4 4 0 0 0-2-3.5M15 5.2a3 3 0 0 1 0 5.6"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
   "☁": (
     <path
       d="M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6-1.5A3.5 3.5 0 0 0 7 18z"
@@ -62,15 +80,13 @@ const ICONS: Record<string, ReactNode> = {
 
 export default function Features() {
   return (
-    <section id="features" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24">
+    <section className="mx-auto max-w-[75rem] scroll-mt-28 px-6 py-24">
       <div className="max-w-2xl">
-        <p className="text-sm text-[var(--color-slime)]">Platform</p>
-        <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Everything the router does
+        <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          Under the editor
         </h2>
         <p className="mt-4 text-[var(--color-mist)]">
-          A background service with a desktop app on top. Install it once and every other tool on
-          the machine gets a well-behaved model server for free.
+          Models, context and storage all run on your computer.
         </p>
       </div>
 

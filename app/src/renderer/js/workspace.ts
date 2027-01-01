@@ -16,7 +16,7 @@ export function initWorkspace() {
     if (!root) return;
     const text = document.createElement("span");
     text.className = "chip-name";
-    text.textContent = `📁 ${name}`;
+    text.textContent = name;
     text.title = root;
     label.appendChild(text);
     const x = document.createElement("button");

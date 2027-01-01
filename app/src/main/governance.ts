@@ -37,7 +37,9 @@ async function evaluatePrompt(text) {
 // Server-side pre-flight: token limits, budgets, rate limits, model allowlist.
 // `promptTokens` is a local estimate used by token_limit policies.
 // Fails open with a warning if the backend is unreachable (local-first app).
+// Signing in is optional: without an account there are no limits to check.
 async function preflight(model, promptTokens = 0) {
+  if (!auth.loadTokens()) return { allowed: true, warnings: [] };
   try {
     return await auth.request("POST", "/usage/check", { model, promptTokens });
   } catch (e) {

@@ -21,12 +21,12 @@ export default function DownloadButton({ release }: Props) {
 
   if (!release) {
     return (
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-start gap-2">
         <a href={RELEASES_URL} target="_blank" rel="noreferrer" className="btn-ghost">
-          No build published yet
+          See downloads on GitHub
         </a>
         <p className="text-sm text-[var(--color-mist)]">
-          Push a version tag and the release workflow will fill this in.
+          macOS, Windows and Linux.
         </p>
       </div>
     );
@@ -46,7 +46,7 @@ export default function DownloadButton({ release }: Props) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-start gap-3">
       <a
         href={asset?.downloadUrl ?? "/download"}
         className="btn-primary text-base"

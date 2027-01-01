@@ -1,4 +1,4 @@
-import { app, BrowserWindow, session, shell } from "electron";
+import { app, BrowserWindow, dialog, session, shell } from "electron";
 import * as path from "path";
 import { registerIpc } from "./src/main/ipc";
 import { registerProtocol } from "./src/main/protocol";
@@ -10,6 +10,10 @@ import * as settings from "./src/main/settings";
 import * as startupDeps from "./src/main/startup-deps";
 import * as appMenu from "./src/main/menu";
 import * as analytics from "./src/main/analytics";
+import { killAll as stopCommands } from "./src/main/tools/shell";
+import { close as closeDatabase } from "./src/main/db";
+import { closeAll as closeTestBrowsers } from "./src/main/dev/browser/sessions";
+import { appWindow } from "./src/main/window";
 import { PRODUCT_NAME, productDisplayName } from "./src/main/product";
 
 // Force the app name everywhere (menu bar, dock, About) — without this the dev
@@ -35,8 +39,8 @@ registerProtocol();
 
 function createWindow(): void {
   const win = new BrowserWindow({
-    width: 1180,
-    height: 780,
+    width: 1440,
+    height: 900,
     minWidth: 900,
     minHeight: 600,
     title: displayName,
@@ -66,6 +70,20 @@ function createWindow(): void {
       if (/^https?:\/\//i.test(url)) shell.openExternal(url);
     }
   });
+  // The editor blocks closing while files have unsaved changes.
+  win.webContents.on("will-prevent-unload", (event) => {
+    const choice = dialog.showMessageBoxSync(win, {
+      type: "warning",
+      message: "Close without saving?",
+      detail: "Some files have changes you have not saved.",
+      buttons: ["Go back", "Close without saving"],
+      defaultId: 0,
+      cancelId: 0,
+    });
+    if (choice === 1) event.preventDefault();
+  });
+  // Hidden test browsers would otherwise keep the app running.
+  win.on("closed", closeTestBrowsers);
   win.loadFile(RENDERER_HTML);
 
   // macOS 26+: apply the native Liquid Glass view (no-op elsewhere).
@@ -90,7 +108,7 @@ app.whenReady().then(async () => {
     applicationName: displayName,
     applicationVersion: app.getVersion(),
     iconPath: APP_ICON,
-    credits: "A local-first LLM workspace.",
+    credits: "A local-first AI development environment.",
   });
   appMenu.install();
   // Allow the camera (attach > Camera); deny other permission requests.
@@ -106,7 +124,7 @@ app.whenReady().then(async () => {
   analytics.init();
   analytics.trackAppOpened();
   app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    if (!appWindow()) createWindow();
   });
 });
 
@@ -136,8 +154,10 @@ app.on("will-quit", (event) => {
     } catch {
       // best-effort
     }
+    stopCommands();
     chromaServer.stop();
     proxy.stop();
+    closeDatabase();
     app.exit(0);
   })();
 });

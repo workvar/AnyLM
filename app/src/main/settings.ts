@@ -65,6 +65,10 @@ const DEFAULTS: AppSettings = {
       killPercent: 90,
     },
   },
+  // 0 = Auto; see context-window.ts.
+  contextWindow: 0,
+  // Signing in is optional: true once the user chose to continue without it.
+  skipSignIn: false,
   analyticsConsent: null,
   analytics: {
     productUsage: true,

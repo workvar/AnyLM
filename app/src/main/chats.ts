@@ -1,59 +1,54 @@
-// Standalone "general" chats, persisted as JSON in userData. Separate from
-// projects: these are independent conversations (no per-project context).
-import { app } from "electron";
-import * as fs from "fs";
-import * as path from "path";
+// Standalone "general" chats, one database row each. Separate from projects:
+// these are independent conversations (no per-project context).
+import { newId, open } from "./db";
+import { saveChat } from "./db/rows";
 import * as settings from "./settings";
 import { resolveNewChatUseTools } from "./chat-tools-seed";
 import { resolveUseTools } from "./use-tools";
 
-function filePath() {
-  return path.join(app.getPath("userData"), "llmeter-chats.json");
+interface ChatRow {
+  id: string;
+  title: string;
+  model: string;
+  msg_count: number;
+  updated_at: string;
 }
 
-function readAll(): StandaloneChat[] {
-  try {
-    return JSON.parse(fs.readFileSync(filePath(), "utf8"));
-  } catch {
-    return [];
-  }
-}
-
-function writeAll(chats: StandaloneChat[]): void {
-  fs.writeFileSync(filePath(), JSON.stringify(chats, null, 2));
-}
-
-function id(): string {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function read(cid: string): StandaloneChat | null {
+  const row = open().prepare("SELECT data FROM chats WHERE id = ?").get(cid) as
+    | { data: string }
+    | undefined;
+  return row ? JSON.parse(row.data) : null;
 }
 
 // Sidebar summaries, most-recently-updated first.
 function list(): ChatSummary[] {
-  return readAll()
-    .filter((c) => !c.archived)
-    .map(({ id, title, model, messages, updatedAt }) => ({
-      id,
-      kind: "chat" as const,
-      title,
-      model,
-      msgCount: (messages || []).length,
-      updatedAt,
-    }))
-    .sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  const rows = open()
+    .prepare(
+      `SELECT id, title, model, msg_count, updated_at FROM chats
+       WHERE archived = 0 ORDER BY updated_at DESC, seq`
+    )
+    .all() as unknown as ChatRow[];
+  return rows.map((c) => ({
+    id: c.id,
+    kind: "chat" as const,
+    title: c.title,
+    model: c.model,
+    msgCount: c.msg_count,
+    updatedAt: c.updated_at,
+  }));
 }
 
 function get(cid: string): StandaloneChat | null {
-  const chat = readAll().find((c) => c.id === cid);
-  if (!chat) return null;
+  const chat = read(cid);
   // Normalise here so the renderer never has to guess what `undefined` means.
-  return { ...chat, useTools: resolveUseTools(chat.useTools) };
+  return chat ? { ...chat, useTools: resolveUseTools(chat.useTools) } : null;
 }
 
 function create({ title, model, useTools }: Partial<StandaloneChat> = {}): StandaloneChat {
-  const all = readAll();
   const now = new Date().toISOString();
   const chat: StandaloneChat = {
-    id: id(),
+    id: newId(),
     title: title || "New chat",
     model: model || "",
     messages: [],
@@ -61,24 +56,21 @@ function create({ title, model, useTools }: Partial<StandaloneChat> = {}): Stand
     updatedAt: now,
     useTools: resolveNewChatUseTools(useTools, settings.read().defaultUseToolsForChats),
   };
-  all.push(chat);
-  writeAll(all);
+  saveChat(open(), chat);
   return chat;
 }
 
 function update(cid: string, patch: Partial<StandaloneChat>): StandaloneChat | null {
-  const all = readAll();
-  const i = all.findIndex((c) => c.id === cid);
-  if (i === -1) return null;
-  all[i] = { ...all[i], ...patch, updatedAt: new Date().toISOString() };
-  writeAll(all);
-  return all[i];
+  const current = read(cid);
+  if (!current) return null;
+  const next = { ...current, ...patch, id: cid, updatedAt: new Date().toISOString() };
+  saveChat(open(), next);
+  return next;
 }
 
 function remove(cid: string): boolean {
-  writeAll(readAll().filter((c) => c.id !== cid));
+  open().prepare("DELETE FROM chats WHERE id = ?").run(cid);
   return true;
 }
 
 export { list, get, create, update, remove };
-

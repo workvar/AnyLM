@@ -1,47 +1,51 @@
-// The folder the model's file tools operate in ("the context").
+// The folder the model's file tools and shell operate in ("the context").
 //
 // Precedence: the active project's own folder, then the user-picked working
-// folder. Before this existed, file tools always used the global working
-// folder, so a chat inside a project could not write into that project.
+// folder. Each chat turn runs inside its own scope, so two chats in different
+// projects can work at the same time without moving each other's folder.
+import { AsyncLocalStorage } from "async_hooks";
 import * as fs from "fs";
 import * as path from "path";
 import * as workspace from "./workspace";
 
 type RootKind = "project" | "workspace" | "none";
 
-let projectRoot: string | null = null;
-let projectName: string | null = null;
-// Which turn last set the root. Two chats in different projects can run at
-// once, so a turn re-claims the root before each tool call; the owner check is
-// what stops that from undoing an override made earlier in the same turn.
-let owner: string | null = null;
-
-/** Point the root at a turn's project folder (null when the chat has none). */
-function claim(turnId: string, root: string | null, name?: string | null): void {
-  if (owner === turnId) return;
-  owner = turnId;
-  projectRoot = root || null;
-  projectName = root ? name || null : null;
+interface Scope {
+  root: string | null;
+  name: string | null;
 }
 
-/** Move the root mid-turn (create_project), keeping the current owner. */
+const scopes = new AsyncLocalStorage<Scope>();
+
+/** Run `fn`, and everything it awaits, with `root` as the context folder. */
+function run<T>(root: string | null, name: string | null | undefined, fn: () => T): T {
+  return scopes.run({ root: root || null, name: (root && name) || null }, fn);
+}
+
+/** Move the current turn to another project's folder (create_project). */
 function setProject(root: string | null, name?: string | null): void {
-  projectRoot = root || null;
-  projectName = root ? name || null : null;
+  const scope = scopes.getStore();
+  if (!scope) return;
+  scope.root = root || null;
+  scope.name = (root && name) || null;
+}
+
+function projectRoot(): string | null {
+  const root = scopes.getStore()?.root;
+  return root && fs.existsSync(root) ? root : null;
 }
 
 function get(): string | null {
-  if (projectRoot && fs.existsSync(projectRoot)) return projectRoot;
-  return workspace.get();
+  return projectRoot() || workspace.get();
 }
 
 function kind(): RootKind {
-  if (projectRoot && fs.existsSync(projectRoot)) return "project";
+  if (projectRoot()) return "project";
   return workspace.get() ? "workspace" : "none";
 }
 
 function describe(): { root: string | null; kind: RootKind; name: string | null } {
-  return { root: get(), kind: kind(), name: projectName };
+  return { root: get(), kind: kind(), name: scopes.getStore()?.name || null };
 }
 
 // Resolve a model-supplied path so it stays inside the context folder.
@@ -60,4 +64,4 @@ function resolveInside(p: string): string {
   return abs;
 }
 
-export { claim, setProject, get, kind, describe, resolveInside };
+export { run, setProject, get, kind, describe, resolveInside };

@@ -1,72 +1,37 @@
-"use client";
-
-import Link from "next/link";
-import { MdChip } from "@awc-ui/react";
+import Image from "next/image";
 import DownloadButton from "@/components/download/DownloadButton";
-import { AppShot } from "./AppShowcase";
-import { PRODUCT_NAME } from "@/lib/config";
+import { REPO_URL } from "@/lib/config";
 import type { Release } from "@/lib/releases";
-
-const WORKS_WITH = ["OpenAI SDK", "Ollama", "Cursor", "Continue", "Custom scripts"];
 
 export default function Hero({ release }: { release: Release | null }) {
   return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-28 sm:pt-32">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        aria-hidden
-        style={{
-          background: `
-            radial-gradient(ellipse 70% 50% at 70% 20%, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent), transparent 70%),
-            radial-gradient(ellipse 50% 40% at 10% 80%, color-mix(in srgb, var(--md-sys-color-secondary) 12%, transparent), transparent 65%),
-            var(--md-sys-color-background)
-          `,
-        }}
-      />
-
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
-        <div className="max-w-xl">
-          <p className="font-display text-4xl font-semibold tracking-tight text-[var(--md-sys-color-primary)] sm:text-5xl">
-            {PRODUCT_NAME}
-          </p>
-
-          <h1 className="font-display mt-4 text-balance text-3xl font-semibold tracking-tight text-[var(--md-sys-color-on-surface)] sm:text-4xl lg:text-5xl">
-            One endpoint for every local model.
-          </h1>
-
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-[var(--md-sys-color-on-surface-variant)]">
-            Local-first workspace for Ollama — projects with RAG, multi-agent chat, and a single
-            OpenAI-compatible router your whole machine can share.
-          </p>
-
-          <div className="mt-8 flex flex-col items-start gap-4">
-            <DownloadButton release={release} />
-            <Link
-              href="#product"
-              className="text-sm font-medium text-[var(--md-sys-color-primary)] hover:underline"
-            >
-              See the new Material UI →
-            </Link>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-2">
-            {WORKS_WITH.map((name) => (
-              <MdChip key={name} label={name} variant="assist" density={-1} />
-            ))}
-          </div>
+    <section className="px-6 pb-12 pt-28 sm:pt-32">
+      <div className="mx-auto max-w-6xl">
+        <h1 className="font-display max-w-4xl text-balance text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+          The AI code editor that runs on your machine
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-mist)]">
+          AnyLM is a free, open source development IDE built on Ollama. Models read your project, write
+          code, run it and test it in a browser, and your code never leaves your computer to get there.
+        </p>
+        <div className="mt-8 flex flex-wrap items-start gap-3">
+          <DownloadButton release={release} />
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn-ghost">
+            View the source
+          </a>
         </div>
-
-        <div className="relative hero-shot-motion">
-          <div
-            className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] opacity-80"
-            aria-hidden
-            style={{
-              background:
-                "radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent), transparent 60%)",
-            }}
-          />
-          <AppShot id="hero" />
-        </div>
+        <Image
+          src="/screenshots/editor.webp"
+          alt="AnyLM with a project open: the file explorer, pricing.ts in the editor with AI-written lines marked, and a chat beside it"
+          width={2160}
+          height={1310}
+          priority
+          sizes="(min-width: 1152px) 1152px, 100vw"
+          className="mt-14 h-auto w-full rounded-lg border border-white/10"
+        />
+        <p className="mt-3 text-sm text-[var(--color-mist)]">
+          The purple bar marks lines a model wrote. Shown with a sample project.
+        </p>
       </div>
     </section>
   );

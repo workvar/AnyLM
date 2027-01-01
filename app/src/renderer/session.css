@@ -1,0 +1,11 @@
+/* Sign-in is optional: the way past the sign-in card. */
+.auth-skip {
+  margin-top: 14px;
+  text-align: center;
+}
+.auth-skip p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}

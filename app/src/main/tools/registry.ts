@@ -4,6 +4,7 @@
 import { app } from "electron";
 import * as fs from "fs";
 import * as path from "path";
+import { TOOL_DEFS as BROWSER_TOOLS } from "../dev/browser/tool-defs";
 
 // Built-ins. `risky: true` tools require user confirmation before running —
 // unless the user granted a standing permission for them (see ../tool-grants).
@@ -143,8 +144,16 @@ const BUILTINS = [
     builtin: true,
     risky: true,
     description:
-      "Run a shell command on this computer and return its output. Use for automation the other tools can't do.",
-    params: [{ name: "command", description: "The shell command to execute", required: true }],
+      "Run a shell command in the project or working folder and return its output. Use for builds, " +
+      "tests, git, and automation the other tools can't do. Stops after 120 seconds by default.",
+    params: [
+      { name: "command", description: "The shell command to execute", required: true },
+      {
+        name: "timeout_seconds",
+        description: "Time limit in seconds for slow commands such as installs (up to 600)",
+        required: false,
+      },
+    ],
   },
   {
     id: "http_fetch",
@@ -200,6 +209,21 @@ const BUILTINS = [
       { name: "content", description: "Full document content in markdown", required: true },
     ],
   },
+  {
+    id: "search_library_docs",
+    name: "search_library_docs",
+    builtin: true,
+    risky: false,
+    projectOnly: true,
+    description:
+      "Search the stored documentation of the library versions this project has installed. Use it " +
+      "before calling a library API you are not certain about.",
+    params: [
+      { name: "query", description: "What you want to know", required: true },
+      { name: "library", description: "Package name, to search only that one", required: false },
+    ],
+  },
+  ...BROWSER_TOOLS,
 ];
 
 function filePath() {
@@ -300,15 +324,20 @@ function sanitizeName(name) {
     .slice(0, 48);
 }
 
+/** Tools that need an open project, such as the test browser. */
+function isProjectOnly(name: string): boolean {
+  return BUILTINS.some((t) => t.name === name && "projectOnly" in t);
+}
+
 // Ollama /api/chat `tools` payload for all enabled tools.
 function ollamaTools() {
   return enabledTools().map((t) => ({
-    type: "function",
+    type: "function" as const,
     function: {
       name: t.name,
       description: t.description,
       parameters: {
-        type: "object",
+        type: "object" as const,
         properties: Object.fromEntries(
           (t.params || []).map((p) => [p.name, { type: "string", description: p.description }])
         ),
@@ -318,5 +347,5 @@ function ollamaTools() {
   }));
 }
 
-export { list, enabledTools, get, toggle, save, remove, ollamaTools };
+export { list, enabledTools, get, toggle, save, remove, ollamaTools, isProjectOnly };
 

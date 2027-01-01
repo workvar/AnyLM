@@ -1,0 +1,204 @@
+/* Colours, type and sizes of the IDE, after VS Code's Dark Modern and
+   Light Modern themes. Loaded after the older sheets, so it can restyle them. */
+:root,
+:root[data-theme="light"] {
+  --ide-frame: #f8f8f8;
+  --ide-side: #f8f8f8;
+  --ide-editor: #ffffff;
+  --ide-widget: #f8f8f8;
+  --ide-input: #ffffff;
+  --ide-input-border: #cecece;
+  --ide-placeholder: #767676;
+  --ide-icon: #616161;
+  --ide-badge: #cccccc;
+  --ide-badge-text: #3b3b3b;
+  --ide-button-2: #e5e5e5;
+  --ide-button-2-hover: #cccccc;
+  --ide-line-number: #6e7681;
+  --ide-active-line: #eeeeee;
+  --ide-guide: #d3d3d3;
+  --ide-guide-active: #939393;
+  --ide-selection: #add6ff;
+  --ide-match: #e8dcc0;
+  --ide-find: #f5d7a8;
+  --ide-highlight: #0b6b36;
+  --ide-ai: #7c5cd6;
+  --git-modified: #895503;
+  --git-added: #587c0c;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f2f2f2;
+  --border: #e5e5e5;
+  --text: #3b3b3b;
+  --muted: #616161;
+  --link: #005fb8;
+  --accent: #1f7a45;
+  --accent-2: #17613a;
+  --accent-contrast: #ffffff;
+  --ok: #2a7d3f;
+  --warn: #8a5a00;
+  --danger: #c72e0f;
+  --hover: #f2f2f2;
+  --selected: #e4e6e8;
+  --focus-ring: #1f7a45;
+  --shadow-lg: 0 2px 12px rgba(0, 0, 0, 0.16);
+  --syn-keyword: #0000ff;
+  --syn-control: #af00db;
+  --syn-string: #a31515;
+  --syn-number: #098658;
+  --syn-regexp: #811f3f;
+  --syn-comment: #008000;
+  --syn-function: #795e26;
+  --syn-type: #267f99;
+  --syn-property: #001080;
+  --syn-tag: #800000;
+}
+:root[data-theme="dark"] {
+  --ide-frame: #181818;
+  --ide-side: #181818;
+  --ide-editor: #1f1f1f;
+  --ide-widget: #202020;
+  --ide-input: #313131;
+  --ide-input-border: #3c3c3c;
+  --ide-placeholder: #989898;
+  --ide-icon: #868686;
+  --ide-badge: #616161;
+  --ide-badge-text: #f8f8f8;
+  --ide-button-2: #313131;
+  --ide-button-2-hover: #3c3c3c;
+  --ide-line-number: #6e7681;
+  --ide-active-line: #282828;
+  --ide-guide: #404040;
+  --ide-guide-active: #707070;
+  --ide-selection: #264f78;
+  --ide-match: #373d42;
+  --ide-find: #6b4b22;
+  --ide-highlight: #6fcf97;
+  --ide-ai: #9b8cff;
+  --git-modified: #e2c08d;
+  --git-added: #73c991;
+  --bg: #1f1f1f;
+  --panel: #1f1f1f;
+  --panel-2: #2b2b2b;
+  --border: #2b2b2b;
+  --text: #cccccc;
+  --muted: #9d9d9d;
+  --link: #4daafc;
+  --accent: #4fb87a;
+  --accent-2: #3f9f67;
+  --accent-contrast: #0c1a11;
+  --ok: #2ea043;
+  --warn: #cca700;
+  --danger: #f85149;
+  --hover: #2a2d2e;
+  --selected: #37373d;
+  --focus-ring: #4fb87a;
+  --shadow-lg: 0 4px 18px rgba(0, 0, 0, 0.5);
+  --syn-keyword: #569cd6;
+  --syn-control: #c586c0;
+  --syn-string: #ce9178;
+  --syn-number: #b5cea8;
+  --syn-regexp: #d16969;
+  --syn-comment: #6a9955;
+  --syn-function: #dcdcaa;
+  --syn-type: #4ec9b0;
+  --syn-property: #9cdcfe;
+  --syn-tag: #569cd6;
+}
+
+/* The same font stacks and sizes VS Code uses on each system. */
+:root {
+  --font-sans: system-ui, "Ubuntu", "Droid Sans", sans-serif;
+  --font-mono: "Droid Sans Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --editor-size: 14px;
+  --button: #1f7a45;
+  --button-hover: #26924f;
+}
+:root.platform-darwin {
+  --font-sans: -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: Menlo, Monaco, "Courier New", monospace;
+  --editor-size: 12px;
+}
+:root.platform-win32 {
+  --font-sans: "Segoe WPC", "Segoe UI", sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --font-display: var(--font-sans);
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 13px;
+  --lh-body: 1.45;
+  --ctl-h: 26px;
+  --ctl-h-sm: 24px;
+  --r-xs: 2px;
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 6px;
+  --accent-grad: var(--accent);
+  --glass: var(--panel);
+  --glass-border: var(--border);
+  --divider: var(--border);
+  --divider-strong: color-mix(in srgb, var(--text) 22%, var(--bg));
+  --shadow-sm: none;
+  --shadow-md: none;
+  --md-button-container-shape: 4px;
+  --md-sys-typescale-label-large-font-family: var(--font-sans);
+  --md-sys-typescale-body-large-font-family: var(--font-sans);
+  --md-sys-typescale-body-small-font-family: var(--font-sans);
+  --md-sys-shape-corner-full: 4px;
+  --md-sys-shape-corner-medium: 4px;
+  --md-sys-shape-corner-extra-large: 8px;
+  --md-sys-color-background: var(--bg);
+  --md-sys-color-surface: var(--bg);
+  --md-sys-color-on-surface: var(--text);
+  --md-sys-color-on-surface-variant: var(--muted);
+  --md-sys-color-primary: var(--button);
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-outline: var(--ide-input-border);
+  --md-sys-color-outline-variant: var(--border);
+  --md-sys-color-surface-container-highest: var(--ide-input);
+  --md-sys-color-surface-container-high: var(--panel);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-rendering: auto;
+}
+.platform-win32 body,
+.platform-linux body {
+  -webkit-font-smoothing: auto;
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: 0;
+}
+
+/* File icons, from the Seti font. */
+@font-face {
+  font-family: "seti";
+  src: url("../assets/seti/seti.woff") format("woff");
+}
+.file-icon {
+  flex: none;
+  width: 16px;
+  height: 22px;
+  margin-right: 0;
+  color: var(--on-light);
+  font: 150%/22px "seti";
+  font-size: 19.5px;
+  text-align: center;
+  text-indent: -2px;
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="dark"] .file-icon {
+  color: var(--on-dark);
+}

@@ -36,7 +36,7 @@ const roboto = Roboto({
 
 export async function generateMetadata(): Promise<Metadata> {
   const metadataBase = await resolveMetadataBase();
-  const titleDefault = TAGLINE;
+  const titleDefault = `${PRODUCT_NAME}: ${TAGLINE.replace(/\.$/, "")}`;
 
   return {
     metadataBase,
@@ -48,7 +48,10 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: PRODUCT_NAME,
     keywords: [
       "AnyLM",
+      "local AI IDE",
+      "AI code editor",
       "local LLM",
+      "offline coding assistant",
       "Ollama",
       "RAG",
       "OpenAI compatible",
@@ -70,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/og.png",
           width: 1200,
           height: 630,
-          alt: `${PRODUCT_NAME} — one endpoint for every local model`,
+          alt: `${PRODUCT_NAME}, the local AI development IDE`,
           type: "image/png",
         },
       ],

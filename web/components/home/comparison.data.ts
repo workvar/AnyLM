@@ -19,6 +19,30 @@ export const COMPARISON_COLUMNS = [
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
+    axis: "Code editor with file explorer and git status",
+    anylm: "yes",
+    ollama: "no",
+    lmStudio: "no",
+    jan: "no",
+    gpt4all: "no",
+  },
+  {
+    axis: "Review and undo each AI edit",
+    anylm: "yes",
+    ollama: "no",
+    lmStudio: "no",
+    jan: "no",
+    gpt4all: "no",
+  },
+  {
+    axis: "Database, API request and browser tools",
+    anylm: "yes",
+    ollama: "no",
+    lmStudio: "no",
+    jan: "no",
+    gpt4all: "no",
+  },
+  {
     axis: "Desktop app",
     anylm: "yes",
     ollama: "partial",

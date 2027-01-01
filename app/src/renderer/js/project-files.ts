@@ -1,4 +1,4 @@
-// The project's Files tab (contents of its on-disk folder) and the in-app
+// The project's generated files (contents of its on-disk folder) and the in-app
 // viewer for MD, PDF, and text files.
 import { el, node, qsa } from "./dom.js";
 import { state } from "./state.js";
@@ -11,26 +11,26 @@ function fmtSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-// --- Chats/Files tab toggle inside the project detail view ---
+// --- Chats/Files switch on the project's overview ---
+const TAB_VIEWS = { chats: "project-chats", files: "project-files" };
+
+function showDetailTab(tab: string) {
+  for (const x of qsa("#detail-tabs button")) x.classList.toggle("active", x.dataset.tab === tab);
+  for (const [id, view] of Object.entries(TAB_VIEWS)) el(view).classList.toggle("hidden", id !== tab);
+}
+
 export function initDetailTabs() {
   for (const b of qsa("#detail-tabs button")) {
     b.onclick = () => {
-      for (const x of qsa("#detail-tabs button"))
-        x.classList.toggle("active", x === b);
-      const files = b.dataset.tab === "files";
-      el("project-chats").classList.toggle("hidden", files);
-      el("project-files").classList.toggle("hidden", !files);
-      if (files) renderProjectFiles();
+      showDetailTab(b.dataset.tab);
+      if (b.dataset.tab === "files") renderProjectFiles();
     };
   }
 }
 
-// Reset the detail view to the Chats tab (called when a project opens).
+// Reset the overview to its chats (called when a project opens).
 export function resetDetailTabs() {
-  for (const x of qsa("#detail-tabs button"))
-    x.classList.toggle("active", x.dataset.tab === "chats");
-  el("project-chats").classList.remove("hidden");
-  el("project-files").classList.add("hidden");
+  showDetailTab("chats");
 }
 
 export async function renderProjectFiles() {

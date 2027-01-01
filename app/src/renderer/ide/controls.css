@@ -1,0 +1,347 @@
+/* Buttons, fields, menus and dialogs, the same everywhere. */
+button {
+  font-family: inherit;
+}
+button.primary,
+button.ghost,
+button.danger:not(.ghost),
+.act-allow,
+.act-deny,
+.working-confirm-btn,
+.working-stop-btn {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: none;
+}
+button.primary,
+:root[data-theme="light"] button.primary,
+.act-allow:not(.act-allow-scope),
+.working-allow {
+  background: var(--button);
+  color: #ffffff;
+}
+button.primary:hover,
+:root[data-theme="light"] button.primary:hover,
+.act-allow:not(.act-allow-scope):hover,
+.working-allow:hover {
+  background: var(--button-hover);
+  color: #ffffff;
+}
+button.ghost,
+:root[data-theme="light"] button.ghost,
+.act-deny,
+.act-allow.act-allow-scope,
+.working-deny,
+.working-stop-btn {
+  border-color: transparent;
+  background: var(--ide-button-2);
+  color: var(--text);
+}
+button.ghost:hover,
+:root[data-theme="light"] button.ghost:hover,
+.act-deny:hover,
+.act-allow.act-allow-scope:hover,
+.working-deny:hover,
+.working-stop-btn:hover {
+  border-color: transparent;
+  background: var(--ide-button-2-hover);
+  color: var(--text);
+}
+button.danger:not(.ghost),
+button.danger:not(.ghost):hover {
+  background: var(--ide-button-2);
+  color: var(--danger);
+}
+button.danger:not(.ghost):hover {
+  background: var(--ide-button-2-hover);
+}
+button.ghost.danger,
+:root[data-theme="light"] button.ghost.danger {
+  color: var(--danger);
+}
+.popup-item.danger {
+  background: none;
+  color: var(--text);
+}
+button.primary.small,
+button.ghost.small {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+}
+button:active {
+  transform: none !important;
+}
+button:disabled {
+  opacity: 0.4;
+}
+
+/* Fields */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+textarea,
+select,
+.auth-input {
+  border: 1px solid var(--ide-input-border);
+  border-radius: 4px;
+  background-color: var(--ide-input);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+select {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+}
+textarea {
+  padding: 5px 8px;
+  line-height: 1.45;
+}
+select {
+  appearance: none;
+  padding-right: 24px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-position: right 12px center, right 8px center;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+}
+::placeholder {
+  color: var(--ide-placeholder);
+}
+input:not([type="checkbox"], [type="radio"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--focus-ring) !important;
+  outline-offset: -1px !important;
+  box-shadow: none;
+}
+
+.field-label,
+.modal label:not(.switch) {
+  margin: 10px 0 4px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Check boxes. The older switches are drawn as check boxes too. */
+input[type="checkbox"],
+.switch .track {
+  box-sizing: border-box;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ide-input-border);
+  border-radius: 3px;
+  background: var(--ide-input);
+  box-shadow: none;
+  appearance: none;
+}
+:root[data-theme="light"] .switch .track {
+  border-color: var(--ide-input-border);
+  background: var(--ide-input);
+  box-shadow: none;
+}
+.switch {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+}
+.switch input {
+  width: 100%;
+  height: 100%;
+}
+.switch .knob {
+  display: none;
+}
+input[type="checkbox"]:checked,
+.switch input:checked + .track {
+  display: grid;
+  place-items: center;
+  border-color: var(--ide-input-border);
+  background: var(--ide-input);
+}
+input[type="checkbox"]:checked::before,
+.switch input:checked + .track::before {
+  content: "\eab2";
+  color: var(--text);
+  font: 14px/1 "codicon";
+}
+
+/* Choices beside each other, as tabs with a line under the chosen one. */
+.seg {
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.seg button {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.seg button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+:root[data-theme] .seg button.active {
+  background: var(--selected);
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* Menus */
+.popup-menu,
+.dropdown-menu,
+.attach-menu,
+.user-popup,
+.doc-open-menu {
+  min-width: 180px;
+  padding: 4px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: none;
+}
+.popup-item,
+.dropdown-option,
+.attach-menu button,
+.user-popup button,
+.doc-open-menu button {
+  justify-content: flex-start;
+  width: 100%;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.popup-item:hover,
+.popup-item:focus-visible,
+.dropdown-option.active,
+.attach-menu button:hover,
+.user-popup button:hover,
+.doc-open-menu button:hover {
+  outline: none !important;
+  background: var(--selected);
+  color: var(--text);
+}
+.popup-check,
+.dropdown-option .check,
+.dropdown-option.active .check {
+  color: var(--text);
+}
+.popup-sep {
+  margin: 4px 0;
+  background: var(--border);
+}
+.popup-item.danger:hover {
+  color: var(--danger);
+}
+
+/* Dialogs */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.modal {
+  padding: 18px 20px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 8px;
+  background: var(--ide-widget);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.modal h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Boxes that stay boxes: flat, with a thin edge. */
+.org-card,
+.org-table,
+.org-audit,
+.models-list,
+.model-card,
+.doc-card,
+.ask-card,
+.ctx-item {
+  border-color: var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: none;
+}
+.act-link {
+  border: none;
+  color: var(--link);
+}
+kbd {
+  display: inline-block;
+  min-width: 12px;
+  padding: 2px 4px;
+  border: 1px solid var(--ide-input-border);
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: 11px/12px var(--font-sans);
+  text-align: center;
+}
+.nebula {
+  background: var(--bg) !important;
+}
+.brand-badge {
+  background: none !important;
+  color: var(--accent) !important;
+}
+
+/* Scroll bars without arrows, square, over the content's own colour. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+/* The handles show while you point at the area they scroll. */
+:hover::-webkit-scrollbar-thumb {
+  background: rgba(121, 121, 121, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 100, 100, 0.7);
+}
+.modal .field-label:not(:first-child) {
+  margin-top: 12px;
+}

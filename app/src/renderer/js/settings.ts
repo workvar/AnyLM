@@ -98,6 +98,8 @@ function bind() {
       save({ notifyInterventions: (e.target as UiElement).checked });
   }
   el("report-frequency").onchange = (e) => save({ reportFrequency: (e.target as UiElement).value });
+  el("context-window").onchange = (e) =>
+    save({ contextWindow: Number((e.target as UiElement).value) });
   el("check-now").onclick = () => checkNow();
   el("knowledge-clear").onclick = async () => {
     await window.api.knowledgeClear();
@@ -135,6 +137,7 @@ export async function initSettings() {
     notifyInterventions.checked = settings.notifyInterventions !== false;
   }
   el("report-frequency").value = settings.reportFrequency || "off";
+  el("context-window").value = String(settings.contextWindow || 0);
   paintAgentsSettings();
   await populateAgentModelSelects();
   el("settings-version").textContent = `AnyLM v${await window.api.getVersion()}`;

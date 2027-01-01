@@ -1,0 +1,366 @@
+/* The chat: requests as boxes, replies and steps as plain text, like a log. */
+#convo-view {
+  background: var(--ide-editor);
+}
+#app.ide #convo-view {
+  position: relative;
+  border-left: 1px solid var(--border);
+  background: var(--ide-side);
+}
+#app.ide #chat-col {
+  background: none;
+}
+#convo-header {
+  flex: none;
+  gap: 4px;
+  height: 35px;
+  min-height: 35px;
+  padding: 0 8px 0 12px !important;
+  border-bottom: 1px solid var(--border);
+  background: none !important;
+}
+#convo-header .name-input {
+  min-width: 0;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 4px;
+  border-color: transparent;
+  background: none;
+  font-size: 13px;
+  font-weight: 400;
+}
+#convo-header .name-input:hover {
+  border-color: var(--ide-input-border);
+}
+#app.ide #convo-back,
+#app:not(.ide) #convo-new,
+#app:not(.ide) #rail-open {
+  display: none;
+}
+#messages {
+  gap: 10px;
+  padding: 12px;
+}
+#app:not(.ide) #messages > *,
+#app:not(.ide) #chat-form,
+#app:not(.ide) #working-strip,
+#app:not(.ide) .ctx-meter {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+}
+/* Shown until the first message. */
+#messages:empty::before {
+  content: "Ask about this project, or describe a change. The model works on this computer, and asks before it writes files or runs commands.";
+  max-width: 300px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
+#app:not(.ide) #messages:empty::before {
+  content: "Ask anything. The model runs on this computer.";
+}
+.msg {
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.msg.user {
+  align-self: stretch;
+  padding: 7px 10px;
+  border: 1px solid var(--ide-input-border);
+  border-radius: 6px;
+  background: var(--ide-input);
+  color: var(--text);
+}
+.msg.assistant {
+  align-self: stretch;
+  padding: 0 2px;
+  border: none;
+  background: none !important;
+  box-shadow: none;
+}
+.msg.assistant a {
+  color: var(--link);
+}
+.msg.assistant :not(pre) > code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  font-size: 12px;
+}
+.msg.assistant pre {
+  border-radius: 4px;
+  background: var(--ide-editor);
+  font-size: 12px;
+}
+#app:not(.ide) .msg.assistant pre {
+  background: var(--ide-side);
+}
+
+/* Steps */
+#messages .activity-trail-host,
+#messages .activity-summary {
+  align-self: stretch;
+  justify-content: flex-start;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+}
+.activity-summary {
+  height: 22px;
+  min-height: 22px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.activity-summary::before,
+.activity-summary.is-expanded::before {
+  content: "\eab6";
+  font: 16px/1 "codicon";
+  opacity: 1;
+}
+.activity-summary.is-expanded::before {
+  content: "\eab4";
+}
+.activity-summary:hover {
+  background: none;
+}
+.activity-trail {
+  gap: 0;
+  padding: 0 2px;
+}
+.act-row {
+  gap: 6px;
+  min-height: 22px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.act-bullet {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 22px;
+  margin: 0;
+}
+.act-icon {
+  width: 16px;
+  height: 22px;
+  margin: 0;
+  border: none;
+  background: none;
+}
+.act-icon.done {
+  color: var(--muted);
+}
+.act-tool-toggle {
+  font-size: 13px;
+  font-weight: 400;
+}
+.act-tool-toggle:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.act-tool-detail {
+  padding: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+}
+.act-tool-out {
+  border-radius: 4px;
+  background: var(--ide-editor);
+}
+.act-live-tag {
+  margin-left: 4px;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.act-confirm {
+  padding: 6px 8px;
+  border: 1px solid var(--ide-input-border);
+  border-radius: 6px;
+  background: var(--ide-widget);
+}
+.act-confirm-prompt {
+  flex: 1 1 calc(100% - 30px);
+  font-weight: 400;
+}
+.act-confirm-actions {
+  gap: 4px;
+  margin-left: 22px;
+}
+.working-strip {
+  margin: 0 12px 6px;
+  padding: 5px 6px 5px 10px;
+  border: 1px solid var(--ide-input-border);
+  border-radius: 6px;
+  background: var(--ide-widget);
+  box-shadow: none;
+}
+.working-strip-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+.working-strip-label {
+  font-size: 12px;
+}
+
+/* How full the model's context is: a short bar with its numbers. */
+.ctx-meter {
+  justify-content: flex-end;
+  gap: 6px;
+  height: 20px;
+  padding: 0 14px;
+}
+.ctx-track {
+  flex: none;
+  width: 48px;
+  height: 3px;
+}
+.ctx-text {
+  font-size: 11px;
+}
+
+/* Composer */
+#chat-form {
+  gap: 4px;
+  margin: 0 12px 12px;
+  padding: 4px;
+  border: 1px solid var(--ide-input-border);
+  border-radius: 6px;
+  background: var(--ide-input);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#chat-form:focus-within {
+  border-color: var(--focus-ring);
+}
+#chat-form #chat-input {
+  padding: 4px 6px;
+  border: none !important;
+  outline: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#chat-form .composer-toolbar,
+#chat-form .composer-left {
+  gap: 2px;
+}
+#app.ide #chat-form .composer-left {
+  flex-wrap: wrap;
+}
+#chat-form #attach-btn,
+#chat-form #tools-toggle,
+#chat-form #workspace-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--muted);
+}
+#app:not(.ide) #chat-form #tools-toggle {
+  display: inline-flex;
+  gap: 4px;
+  width: auto;
+  padding: 0 6px;
+  font-size: 12px;
+}
+.tools-toggle-icon {
+  display: grid;
+}
+#chat-form :is(#attach-btn, #tools-toggle, #workspace-btn):hover,
+#chat-form .composer-model .dropdown-trigger:not(.disabled):hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  color: var(--text);
+}
+#chat-form #tools-toggle.tools-toggle.active,
+#chat-form #workspace-btn.active {
+  border: none;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--ide-highlight);
+}
+#chat-form .composer-model .dropdown-trigger,
+#chat-form #workspace-label.chip {
+  gap: 4px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+#chat-form .composer-model .dropdown-trigger.disabled {
+  opacity: 1;
+}
+#chat-form .composer-model .dropdown-trigger.disabled .dropdown-chevrons {
+  display: none;
+}
+#chat-form #send-btn {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 50%;
+}
+#app.ide .tools-toggle-label,
+#app.ide .composer-project {
+  display: none;
+}
+
+#app:not(.ide) #chat-form {
+  width: calc(100% - 24px);
+}
+.composer-project .dropdown-trigger {
+  gap: 4px;
+}
+
+/* Progress, skills and context */
+#rail {
+  background: var(--ide-side);
+}
+#app.ide #rail {
+  display: none;
+}
+#app.ide.rail-open #rail {
+  display: block;
+  position: absolute;
+  inset: 35px 0 0 0;
+  z-index: 6;
+  width: auto;
+}
+.rail-group + .rail-group {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.rail-head,
+.rail-head:hover {
+  border: none;
+  background: none;
+}
+.rail-head {
+  min-height: 22px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}

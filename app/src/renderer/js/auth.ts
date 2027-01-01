@@ -1,8 +1,10 @@
-// Renderer auth: login/signup screen, OAuth buttons, and the auth gate.
+// Renderer auth: login/signup screen, OAuth buttons, and the choice to go on
+// without an account.
 import { el, qsa } from "./dom.js";
+import { isSignedIn, onSignInRequested, setUser } from "./session.js";
 
 let mode = "login"; // login | register
-let onAuthed: (user: AuthUser) => void = () => {};
+let onAuthed: (user: AuthUser | null) => void = () => {};
 const MIN_SPLASH_MS = 1000;
 const AUTH_TIMEOUT_MS = 10_000;
 
@@ -54,6 +56,10 @@ export async function initAuth(onAuthedCallback) {
     enterApp(user);
     return true;
   }
+  if (await choseLocalBefore()) {
+    enterLocal();
+    return true;
+  }
   showAuth();
   return false;
 }
@@ -63,23 +69,40 @@ function showAuth() {
   el("app").classList.add("hidden");
 }
 
-function enterApp(user) {
+// True once the app is running without an account, so signing in later can
+// restart it with the account's own data.
+let enteredLocally = false;
+
+function showApp() {
   el("auth-screen").classList.add("hidden");
   el("app").classList.remove("hidden");
+}
 
-  const displayName = user.name || user.email || "";
-  el("user-name").textContent = displayName;
-  el("user-name").title = `${user.email} (${user.provider})`;
-
-  const initials = displayName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join("");
-  el("user-avatar").textContent = initials || "?";
-
+function enterApp(user: AuthUser) {
+  if (enteredLocally) {
+    location.reload();
+    return;
+  }
+  setUser(user);
+  showApp();
   onAuthed(user);
+}
+
+/** Use the app without an account. */
+function enterLocal() {
+  showApp();
+  if (enteredLocally) return;
+  enteredLocally = true;
+  setUser(null);
+  onAuthed(null);
+}
+
+async function choseLocalBefore(): Promise<boolean> {
+  try {
+    return (await window.api.getSettings()).skipSignIn === true;
+  } catch {
+    return false;
+  }
 }
 
 function setError(msg) {
@@ -156,7 +179,23 @@ function bind() {
   userPopup.onclick = (e) => e.stopPropagation();
 
   el("logout-btn").onclick = async () => {
+    userPopup.classList.add("hidden");
+    if (!isSignedIn()) {
+      showAuth();
+      return;
+    }
     await window.api.authLogout();
+    // Ask again after an explicit sign-out: another account, or none.
+    await window.api.setSettings({ skipSignIn: false });
     location.reload();
   };
+
+  onSignInRequested(showAuth);
+  const skip = el("auth-skip");
+  if (skip) {
+    skip.onclick = () => {
+      void window.api.setSettings({ skipSignIn: true });
+      enterLocal();
+    };
+  }
 }

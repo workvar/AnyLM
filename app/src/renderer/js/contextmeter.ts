@@ -20,7 +20,8 @@ function paint(tokens) {
   el("ctx-meter").classList.remove("hidden");
   el("ctx-bar").style.width = `${percent}%`;
   el("ctx-bar").classList.toggle("warn", percent >= WARN_AT);
-  el("ctx-text").textContent = `Context ~${fmt(tokens)} / ${fmt(ctx)} tokens (${percent}%)`;
+  el("ctx-text").textContent = `${percent}% of ${fmt(ctx)} context`;
+  el("ctx-meter").title = `About ${fmt(tokens)} of ${fmt(ctx)} tokens`;
   el("ctx-compact").classList.toggle("hidden", percent < WARN_AT);
 }
 

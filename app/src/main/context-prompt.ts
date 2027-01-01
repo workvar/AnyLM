@@ -36,7 +36,7 @@ function promptBlock(): string {
   const listed = outline(root);
   const lines = [
     where,
-    "This folder is your context. File tools (read_file, list_directory, find_files, write_file, " +
+    "This folder is your context, and run_shell starts in it. File tools (read_file, list_directory, find_files, write_file, " +
       "create_directory, move_path, copy_path, delete_path) take paths relative to it and cannot " +
       "reach outside it. create_project makes a new project with its own folder.",
     "Read before you write: open the files below with read_file (or list_directory on a subfolder) " +

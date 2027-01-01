@@ -5,7 +5,12 @@ import { startStep, finishStep, noteStep, resetProgress } from "./progress.js";
 import { refreshSkills } from "./skills-panel.js";
 import { setTurnContext, refreshContext, resetContext } from "./context-panel.js";
 
-function toggleRail() {
+/** Beside an editor there is no room for it, so it opens over the chat. */
+export function toggleRail() {
+  if (el("app").classList.contains("ide")) {
+    el("app").classList.toggle("rail-open");
+    return;
+  }
   const collapsed = el("app").classList.toggle("rail-collapsed");
   window.api.setSettings({ railCollapsed: collapsed });
 }
@@ -17,6 +22,7 @@ export function initRail(settings) {
   bound = true;
   if (settings && settings.railCollapsed) el("app").classList.add("rail-collapsed");
   el("rail-toggle").onclick = toggleRail;
+  el("rail-open").onclick = toggleRail;
 
   // Collapsible groups.
   for (const head of qsa(".rail-head")) {

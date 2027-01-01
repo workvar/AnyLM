@@ -1,11 +1,12 @@
 // Inline chat cards for document generation: the permission prompt shown
 // before a file is created, and the finished-file row with an Open-with split
 // control (default app + dropdown for Preview / Show in folder when allowed).
+import { fileIcon } from "./ide/file-icons.js";
+import { icon } from "./ide/icons.js";
 import { el, node } from "./dom.js";
 import { state } from "./state.js";
 import { openFileViewer, openGeneratedViewer } from "./project-files.js";
 
-const ICONS = { ".pdf": "📄", ".docx": "📝", ".pptx": "📊", ".xlsx": "📈", ".md": "🗒️" };
 
 const TYPE_LINE = {
   ".pdf": "Document · PDF",
@@ -133,7 +134,9 @@ export async function renderFileCard(
   const projectId = currentProjectId();
 
   const card = node("div", "doc-card doc-file" + (opts.missing ? " missing" : ""));
-  card.appendChild(node("div", "doc-card-icon", ICONS[ext] || "📄"));
+  const mark = node("div", "doc-card-icon");
+  mark.append(fileIcon(name));
+  card.appendChild(mark);
 
   const body = node("div", "doc-card-body");
   body.appendChild(node("div", "doc-card-name", name));
@@ -169,7 +172,8 @@ export async function renderFileCard(
   main.setAttribute("aria-label", defaultLabel);
   main.appendChild(node("span", "doc-open-label-full", defaultLabel));
   main.appendChild(node("span", "doc-open-label-short", "Open"));
-  const chevron = node("button", "doc-open-chevron", "▾");
+  const chevron = node("button", "doc-open-chevron");
+  chevron.append(icon("chevron-down"));
   chevron.setAttribute("aria-label", "More open options");
   const menu = node("div", "doc-open-menu hidden");
 

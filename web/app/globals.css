@@ -11,6 +11,12 @@
   --color-glass: rgba(255, 255, 255, 0.04);
   --color-glass-border: rgba(255, 255, 255, 0.1);
 
+  /* Small corners, like the app itself. */
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Code", Consolas, monospace;
+
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -32,8 +38,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .motion-safe-only,
-  .hero-shot-motion {
+  .motion-safe-only {
     animation: none !important;
     transition: none !important;
   }
@@ -75,7 +80,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
+  border-radius: 8px;
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
   font-weight: 600;
@@ -96,7 +101,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
+  border-radius: 8px;
   border: 1px solid var(--md-sys-color-outline);
   background: transparent;
   color: var(--md-sys-color-primary);
@@ -111,55 +116,6 @@ body {
 
 .btn-ghost:active {
   transform: scale(0.97);
-}
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes hero-glow {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.hero-shot-motion {
-  animation: hero-float 7s ease-in-out infinite;
-}
-
-.hero-shot-motion > div:first-child {
-  animation: hero-glow 5s ease-in-out infinite;
-}
-
-@keyframes pulse-soft {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.pulse-node {
-  animation: pulse-soft 3.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pulse-node {
-    animation: none;
-    opacity: 0.8;
-  }
 }
 
 /* Brand MD3 roles must load AFTER @awc-ui/core tokens (Next concatenates CSS

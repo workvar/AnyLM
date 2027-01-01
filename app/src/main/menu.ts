@@ -3,6 +3,7 @@
 // scripts/fix-electron-bundle.js); app.setName() alone is not enough.
 import { app, Menu, shell, BrowserWindow } from "electron";
 import { PRODUCT_NAME, productDisplayName } from "./product";
+import { appWindow } from "./window";
 
 const isMac = process.platform === "darwin";
 
@@ -14,7 +15,7 @@ type MenuContext = {
 let context: MenuContext = {};
 
 function send(action: string, payload: Record<string, unknown> = {}): void {
-  const win = BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0];
+  const win = BrowserWindow.getFocusedWindow() || appWindow();
   if (win && !win.isDestroyed()) win.webContents.send("menu:action", { action, ...payload });
 }
 
@@ -83,10 +84,12 @@ function build(): Menu {
     },
     { type: "separator" },
     {
-      label: "Search Chats…",
-      accelerator: "CmdOrCtrl+F",
-      click: () => send("search"),
+      label: "Go to File…",
+      accelerator: "CmdOrCtrl+P",
+      click: () => send("go-to-file"),
     },
+    { label: "Save", accelerator: "CmdOrCtrl+S", click: () => send("save") },
+    { label: "Close Tab", accelerator: "CmdOrCtrl+W", click: () => send("close-tab") },
   ];
 
   if (!isMac) {
@@ -104,7 +107,7 @@ function build(): Menu {
     );
   }
 
-  fileSubmenu.push({ type: "separator" }, isMac ? { role: "close" } : { role: "quit" });
+  fileSubmenu.push({ type: "separator" }, isMac ? { role: "close", accelerator: "Cmd+Shift+W" } : { role: "quit" });
   template.push({ label: "File", submenu: fileSubmenu });
 
   template.push({
@@ -117,11 +120,33 @@ function build(): Menu {
       { role: "copy" },
       { role: "paste" },
       { role: "selectAll" },
+      { type: "separator" },
+      { label: "Find", accelerator: "CmdOrCtrl+F", click: () => send("find") },
+      {
+        label: "Find in Files",
+        accelerator: "CmdOrCtrl+Shift+F",
+        click: () => send("find-in-files"),
+      },
+      { label: "Search Chats…", click: () => send("search") },
     ],
   });
 
   const viewSubmenu: Electron.MenuItemConstructorOptions[] = [
+    {
+      label: "Command Palette…",
+      accelerator: "CmdOrCtrl+Shift+P",
+      click: () => send("commands"),
+    },
+    { type: "separator" },
+    { label: "Explorer", accelerator: "CmdOrCtrl+Shift+E", click: () => send("explorer") },
+    { label: "Dev Tools", accelerator: "CmdOrCtrl+Shift+D", click: () => send("dev-tools") },
+    { type: "separator" },
     { label: "Toggle Sidebar", accelerator: "CmdOrCtrl+B", click: () => send("sidebar") },
+    {
+      label: "Toggle Chat Panel",
+      accelerator: "CmdOrCtrl+L",
+      click: () => send("chat-panel"),
+    },
     {
       label: "Toggle Context Panel",
       accelerator: "CmdOrCtrl+Shift+B",
@@ -143,7 +168,7 @@ function build(): Menu {
     role: "window",
     submenu: isMac
       ? [{ role: "minimize" }, { role: "zoom" }, { type: "separator" }, { role: "front" }]
-      : [{ role: "minimize" }, { role: "close" }],
+      : [{ role: "minimize" }, { role: "close", accelerator: "Ctrl+Shift+W" }],
   });
 
   const helpSubmenu: Electron.MenuItemConstructorOptions[] = [

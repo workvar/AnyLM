@@ -25,7 +25,7 @@ const OLLAMA_COPY: Record<
 > = {
   missing: {
     title: "Install Ollama",
-    body: "Ollama runs AI models on your device. Download it from ollama.com, then return here — we'll detect it automatically.",
+    body: "Ollama runs AI models on your device. Download it from ollama.com, then return here. We'll detect it automatically.",
     primary: "Open download page",
   },
   installed: {

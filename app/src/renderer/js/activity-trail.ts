@@ -4,6 +4,7 @@ import { formatThought } from "./activity-store.js";
 import { paintAgentTrail } from "./agent-trail.js";
 import { appendLinkified, detailNode } from "./linkify.js";
 import { iconFor, kindOf } from "./activity-icons.js";
+import { icon } from "./ide/icons.js";
 import { formatElapsed } from "./elapsed.js";
 
 export function createTrailHost(): HTMLElement {
@@ -27,7 +28,7 @@ export type ConfirmScope = "once" | "session" | "project";
 
 function bullet(done: boolean, running: boolean): HTMLElement {
   const b = node("span", `act-bullet${done ? " done" : ""}${running ? " run" : ""}`);
-  b.textContent = done ? "✓" : running ? "●" : "•";
+  b.append(icon(done ? "check" : running ? "circle-filled" : "circle-small-filled"));
   return b;
 }
 
@@ -126,15 +127,16 @@ export function paintTrail(
     if (ev.kind === "confirm") {
       // generate_document uses the file-card permission UI — skip duplicate Allow/Deny.
       if (ev.tool?.name === "generate_document") continue;
-      const row = node("div", "act-row act-confirm");
-      row.appendChild(bullet(false, true));
-      row.appendChild(node("span", "act-confirm-prompt", `Allow ${ev.label}?`));
-      const showActions =
-        opts.live &&
-        !!opts.pendingConfirmToken &&
-        opts.pendingConfirmToken === ev.token;
-      if (showActions) {
+      const waiting = opts.live && !!opts.pendingConfirmToken && opts.pendingConfirmToken === ev.token;
+      const row = node("div", waiting ? "act-row act-confirm" : "act-row");
+      const mark = node("span", "act-icon");
+      mark.append(icon("shield"));
+      row.appendChild(mark);
+      if (waiting) {
+        row.appendChild(node("span", "act-confirm-prompt", `Allow ${ev.label}?`));
         row.appendChild(confirmActions(ev.token, opts));
+      } else {
+        row.appendChild(node("span", "act-text", "Asked for permission"));
       }
       trail.appendChild(row);
       continue;

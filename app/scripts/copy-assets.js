@@ -26,5 +26,16 @@ function copyTree(srcDir, destDir) {
   return copied;
 }
 
+/** The icon font comes from npm, so its files are copied at build time. */
+function copyIconFont() {
+  const pkg = path.join(appDir, "node_modules", "@vscode", "codicons");
+  const dest = path.join(to, "assets", "codicons");
+  fs.mkdirSync(dest, { recursive: true });
+  for (const file of ["dist/codicon.css", "dist/codicon.ttf", "LICENSE", "LICENSE-CODE"]) {
+    fs.copyFileSync(path.join(pkg, file), path.join(dest, path.basename(file)));
+  }
+}
+
 const n = copyTree(from, to);
+copyIconFont();
 console.log(`  copy-assets: copied ${n} renderer asset(s) to dist/renderer`);

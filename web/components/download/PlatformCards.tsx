@@ -6,7 +6,7 @@ const ORDER: Platform[] = ["mac", "windows", "linux"];
 
 const HINTS: Record<Platform, string> = {
   mac: "Apple Silicon and Intel builds. Open the DMG and drag AnyLM to Applications.",
-  windows: "Signed NSIS installer. Installs per user, no admin rights needed.",
+  windows: "NSIS installer. Installs per user, no admin rights needed.",
   linux: "AppImage runs anywhere: chmod +x, then launch.",
 };
 

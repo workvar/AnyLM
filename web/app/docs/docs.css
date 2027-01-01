@@ -1,0 +1,104 @@
+/* Text and code on the documentation pages. */
+.doc-body {
+  margin-top: 1.5rem;
+  color: var(--color-mist);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.doc-body h2,
+.doc-body h3 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  /* Clears the fixed bar, and the page menu below it on small screens. */
+  scroll-margin-top: 7.5rem;
+}
+
+.doc-body h2 { margin-top: 2.75rem; font-size: 1.5rem; line-height: 1.3; }
+.doc-body h3 { margin-top: 1.75rem; font-size: 1.1rem; }
+.doc-body p { margin-top: 1rem; }
+.doc-body strong { color: #fff; font-weight: 600; }
+.doc-body a { color: var(--color-slime); }
+.doc-body a:hover { text-decoration: underline; }
+
+.doc-body ul,
+.doc-body ol { margin-top: 1rem; padding-left: 1.4rem; }
+.doc-body ul { list-style: disc; }
+.doc-body ol { list-style: decimal; }
+.doc-body li { margin-top: 0.4rem; }
+.doc-body li::marker { color: #7d877f; }
+
+.doc-body :not(pre) > code {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  padding: 0.12em 0.36em;
+  color: #fff;
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.doc-body blockquote {
+  margin-top: 1.25rem;
+  border-radius: 6px;
+  background: var(--color-ink);
+  padding: 0.8rem 1rem;
+}
+.doc-body blockquote p { margin: 0; }
+
+.doc-body img {
+  margin-top: 1.5rem;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.doc-table { margin-top: 1.25rem; overflow-x: auto; }
+.doc-table table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.doc-table th,
+.doc-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.55rem 1rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table th { color: #fff; font-weight: 600; }
+
+/* Code blocks, in the colours of the editor's dark theme. */
+.doc-code {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #1f1f1f;
+}
+.doc-code figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #181818;
+  padding: 0.2rem 0.4rem 0.2rem 1rem;
+  color: #9d9d9d;
+  font-size: 0.75rem;
+}
+.doc-code pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  color: #d4d4d4;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+/* Requests to the AI are sentences, so they wrap. */
+.doc-code[data-language="prompt"] pre { white-space: pre-wrap; font-family: inherit; font-size: 0.9rem; }
+
+.hljs-keyword, .hljs-literal, .hljs-built_in { color: #569cd6; }
+.hljs-string, .hljs-regexp { color: #ce9178; }
+.hljs-number { color: #b5cea8; }
+.hljs-comment { color: #6a9955; }
+.hljs-attr, .hljs-variable, .hljs-property, .hljs-params { color: #9cdcfe; }
+.hljs-title.function_ { color: #dcdcaa; }
+.hljs-title.class_, .hljs-type { color: #4ec9b0; }
+.hljs-section, .hljs-bullet { color: #569cd6; }

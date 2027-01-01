@@ -32,17 +32,34 @@ unauthenticated rate limit while developing.
 
 | Route       | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
-| `/`         | Glass hero with constellation, insights, comparison, capabilities catalog, features |
+| `/`         | Screenshot tour, full feature list, setup, shortcuts, tool catalog, API, comparison |
+| `/docs`, `/docs/[slug]` | How to use the app, with worked examples                        |
 | `/download` | Every asset in the latest release, grouped by platform and arch      |
 | `/releases` | Full version history, so older builds stay reachable                 |
 | `/privacy`  | Local-first privacy summary (accounts vs on-device data)             |
 | `/api/releases`, `/api/releases/latest` | JSON, same data, for anything else that needs it |
 
-Open Graph image and icons live in `public/` (`og.png`, favicons). Regenerate from repo root with `node scripts/generate-press-kit.js` (requires `@resvg/resvg-js`).
+Icons live in `public/`. Regenerate them from the repo root with `node scripts/generate-press-kit.js` (requires `@resvg/resvg-js`).
+
+## Content
+
+Each list on the home page has its own data file in `components/home/*.data.ts`.
+`feature-index.data.ts` is the full feature list; keep it in step with the root
+`README.md`.
+
+`public/screenshots/*.webp` and `public/og.png` are taken from the real desktop
+app with a sample project. Retake them when the app's look changes.
+
+## Docs pages
+
+Each page is one Markdown file in `content/docs`, listed in `lib/docs/nav.ts`,
+which also sets the order, the side menu and the sitemap. To add a page, add the
+file and its entry. Code blocks marked `prompt` are requests to type in the
+app's chat, and `Mod Shift P` in backticks is drawn as keys.
+
+Update the matching page when a feature or a button's name changes in the app.
 
 ## Visual language
 
-Dark glassmorphism with mint accents: pill nav, nebula glows, constellation
-backdrop, and frosted cards. Homepage content covers comparison vs peer desktop
-apps, how AnyLM enhances local models, and the full skills/tools catalog from
-the desktop app.
+Dark, flat and dense, like the app: small corners, thin rules, mint accent, and
+real screenshots instead of drawn mockups.

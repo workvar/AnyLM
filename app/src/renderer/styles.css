@@ -14,8 +14,6 @@
   --danger: #ff5a5a;
   --ok: #7df9a6;
   --warn: #ffd166;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.55);
@@ -951,7 +949,7 @@ select {
   color: var(--accent);
 }
 .msg.assistant :not(pre) > code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
   background: color-mix(in srgb, var(--text) 12%, transparent);
   padding: 1px 5px;
@@ -966,7 +964,7 @@ select {
   overflow-x: auto;
 }
 .msg.assistant pre code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
 }
 .msg.assistant blockquote {
@@ -1141,7 +1139,7 @@ select {
 .act-tool-out {
   margin: 6px 0 2px;
   padding: 8px 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
   line-height: 1.4;
   color: var(--muted);
@@ -3067,7 +3065,7 @@ button.full {
 .model-tag {
   font-size: var(--fs-xs);
   color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
 }
 
 .model-badge {
@@ -3932,7 +3930,7 @@ button.full {
   color: var(--text);
   padding: 10px;
   resize: vertical;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
 }
 #tool-modal select {
@@ -3956,7 +3954,7 @@ button.full {
 }
 .tool-confirm-args {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
   white-space: pre-wrap;
   word-break: break-word;
@@ -4772,22 +4770,16 @@ p, li {
 /* Several components set `outline: none` on :focus. That is fine for mouse
    users and hostile to keyboard users, so the ring is reinstated here for
    :focus-visible only, and marked !important to survive id-level selectors. */
-/* Two rings: the accent outline sits 2px out and a 2px shadow in the page
-   background colour fills that gap, so the ring stays visible against BOTH
-   the control (which may be white, green or dark) and the surface behind it.
-   A single-colour ring cannot do that. */
 :focus-visible {
-  outline: 2px solid var(--focus-ring) !important;
-  outline-offset: 2px !important;
-  box-shadow: 0 0 0 2px var(--focus-ring-offset);
-  border-radius: var(--r-sm);
+  outline: 1px solid var(--focus-ring) !important;
+  outline-offset: 0 !important;
 }
 /* Inputs and text areas own their border, so hug it instead of floating. */
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [contenteditable]:focus-visible {
-  outline-offset: 1px !important;
+  outline-offset: -1px !important;
 }
 /* Never show the ring for pointer interaction. */
 :focus:not(:focus-visible) {
@@ -4953,29 +4945,6 @@ textarea:disabled,
 }
 button:disabled:hover {
   background: var(--panel-2);
-}
-
-/* --- Scrollbars ------------------------------------------------------ */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--divider-strong) transparent;
-}
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--divider-strong);
-  border: 3px solid transparent;
-  background-clip: content-box;
-  border-radius: var(--r-pill);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
-  background-clip: content-box;
 }
 
 /* --- Forced colors / high contrast ----------------------------------- */
