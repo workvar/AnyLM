@@ -230,7 +230,7 @@ interface AnyLmApi {
   modelsSystem(): Promise<{ totalRamGB: number }>;
   modelsCatalog(): Promise<ModelCatalogEntry[]>;
   modelsSearch(query: string, installedOnly?: boolean): Promise<ModelCatalogEntry[]>;
-  summarizeChat(model: string, messages: ChatMessage[]): Promise<string>;
+  summarizeChat(model: string, messages: ChatMessage[], projectId?: string | null): Promise<string>;
 
   // Projects
   listProjects(): Promise<ProjectSummary[]>;
@@ -279,7 +279,7 @@ interface AnyLmApi {
   updateChat(id: string, patch: Partial<StandaloneChat>): Promise<StandaloneChat | null>;
   deleteChat(id: string): Promise<boolean>;
 
-  titleChat(model: string, messages: ChatMessage[]): Promise<string>;
+  titleChat(model: string, messages: ChatMessage[], projectId?: string | null): Promise<string>;
 
   // Folders
   listFolders(projectId: string): Promise<ProjectFolder[]>;

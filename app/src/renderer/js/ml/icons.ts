@@ -7,4 +7,5 @@ export const STUDIO_ICONS: Record<string, string> = {
   runs: "graph-line",
   models: "layers",
   deploy: "rocket",
+  usage: "dashboard",
 };

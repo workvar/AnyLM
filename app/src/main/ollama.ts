@@ -2,6 +2,7 @@
 //
 // Every generation asks for the same context window per model (see
 // context-window.ts) and accepts an abort signal, so Stop reaches Ollama.
+import { recordCall } from "./usage/record";
 import { HOST, info, forget } from "./model-info";
 import { windowFor } from "./context-window";
 
@@ -54,6 +55,22 @@ async function generateWithUsage(
   prompt: string,
   { signal, format, images }: GenerateOptions = {}
 ): Promise<{ text: string; promptTokens: number; completionTokens: number }> {
+  const startedAt = Date.now();
+  try {
+    const result = await generateOnce(model, prompt, { signal, format, images });
+    recordCall({ model, kind: "generate", startedAt, ...result });
+    return result;
+  } catch (e) {
+    recordCall({ model, kind: "generate", startedAt, aborted: !!signal?.aborted, error: signal?.aborted ? null : (e as Error).message });
+    throw e;
+  }
+}
+
+async function generateOnce(
+  model: string,
+  prompt: string,
+  { signal, format, images }: GenerateOptions
+): Promise<{ text: string; promptTokens: number; completionTokens: number; frame: any }> {
   const res = await fetch(`${HOST}/api/generate`, {
     method: "POST",
     signal,
@@ -73,6 +90,7 @@ async function generateWithUsage(
     text: data.response || "",
     promptTokens: data.prompt_eval_count || 0,
     completionTokens: data.eval_count || 0,
+    frame: data,
   };
 }
 
@@ -87,14 +105,21 @@ async function failure(res: Response): Promise<string> {
 
 // Embed one or many strings. Returns an array of vectors (number[][]).
 async function embed(model: string, input: string | string[]): Promise<number[][]> {
-  const res = await fetch(`${HOST}/api/embed`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model, input }),
-  });
-  if (!res.ok) throw new Error(await failure(res));
-  const data = ((await res.json()) as any);
-  return data.embeddings || [];
+  const startedAt = Date.now();
+  try {
+    const res = await fetch(`${HOST}/api/embed`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model, input }),
+    });
+    if (!res.ok) throw new Error(await failure(res));
+    const data = ((await res.json()) as any);
+    recordCall({ model, kind: "embed", startedAt, promptTokens: data.prompt_eval_count || 0, frame: data });
+    return data.embeddings || [];
+  } catch (e) {
+    recordCall({ model, kind: "embed", startedAt, error: (e as Error).message });
+    throw e;
+  }
 }
 
 // Pull (download) a model. Calls onProgress({ percent, status }) as it streams.
@@ -142,6 +167,14 @@ async function chatStream(
     completionTokens: 0,
     toolCalls: [],
   };
+  const startedAt = Date.now();
+  let firstTokenAt: number | null = null;
+  let last: any = null;
+  let error: string | null = null;
+  const onFirst = (piece: ChatStreamPiece) => {
+    firstTokenAt = firstTokenAt || Date.now();
+    onPiece(piece);
+  };
   try {
     const res = await fetch(`${HOST}/api/chat`, {
       method: "POST",
@@ -157,12 +190,23 @@ async function chatStream(
       }),
     });
     if (!res.ok) throw new Error(await failure(res));
-    await readFrames(res, (frame) => applyFrame(frame, result, onPiece));
+    await readFrames(res, (frame) => {
+      if (frame.done) last = frame;
+      applyFrame(frame, result, onFirst);
+    });
   } catch (e) {
-    if (!signal?.aborted) throw e;
+    if (!signal?.aborted) {
+      error = (e as Error).message;
+      throw e;
+    }
     result.aborted = true;
     // Half-received tool calls must not run after a stop.
     result.toolCalls = [];
+  } finally {
+    recordCall({
+      model, kind: "chat", startedAt, firstTokenAt, frame: last, error, aborted: !!result.aborted,
+      promptTokens: result.promptTokens, completionTokens: result.completionTokens,
+    });
   }
   return result;
 }

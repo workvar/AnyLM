@@ -1,0 +1,315 @@
+/* The model usage dashboard and the chart colours it shares with the studio. */
+:root,
+:root[data-theme="light"] {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+}
+:root[data-theme="dark"] {
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+}
+
+/* Cards */
+.us-card {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 14px 16px 12px;
+  border-radius: var(--radius, 10px);
+  background: var(--ide-editor);
+  box-shadow: var(--shadow-panel, 0 0 0 1px var(--border));
+}
+.us-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.us-card-head h3 {
+  margin: 0 !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+}
+.us-unit {
+  flex: 1;
+  color: var(--muted);
+  font-size: 12px;
+}
+.us-toggle {
+  min-height: 24px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+.us-toggle:hover,
+.us-toggle[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--hover);
+}
+.us-card .dev-scroll {
+  max-height: 360px;
+  overflow: auto;
+}
+
+/* Filters and the live strip */
+.us-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 14px;
+}
+.us-filter-note {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.us-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--ide-widget);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.us-seg button {
+  min-height: 26px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.us-seg button.on {
+  background: var(--ide-editor);
+  box-shadow: var(--shadow-panel, 0 0 0 1px var(--border));
+  color: var(--text);
+}
+.us-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ide-widget);
+  font-size: 12.5px;
+}
+.us-live strong {
+  font-weight: 600;
+}
+.us-live-load {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.us-dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.us-dot-live.on {
+  background: var(--ok, #2a7d3f);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok, #2a7d3f) 25%, transparent);
+}
+
+/* Headline numbers */
+.us-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.us-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius, 10px);
+  background: var(--ide-editor);
+  box-shadow: var(--shadow-panel, 0 0 0 1px var(--border));
+}
+.us-kpi-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.us-kpi-value {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.us-kpi-note {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.us-kpi.bad .us-kpi-value {
+  color: var(--danger);
+}
+
+/* Charts */
+.us-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.us-grid .us-card {
+  margin: 0;
+}
+.us-grid .us-card:first-child {
+  grid-column: 1 / -1;
+}
+.us-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+.us-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.sw.s1 { background: var(--series-1); }
+.sw.s2 { background: var(--series-2); }
+.sw.s3 { background: var(--series-3); }
+.sw.s4 { background: var(--series-4); }
+.us-plot {
+  position: relative;
+  min-height: 200px;
+}
+.us-plot-small {
+  min-height: 200px;
+}
+.us-plot svg {
+  display: block;
+  overflow: visible;
+}
+.us-empty {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  margin: 0;
+  color: var(--muted);
+}
+.us-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.us-axis,
+.us-end {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.us-end {
+  fill: var(--text);
+}
+.us-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.us-line.s1 { stroke: var(--series-1); }
+.us-line.s2 { stroke: var(--series-2); }
+.us-line.s3 { stroke: var(--series-3); }
+.us-line.s4 { stroke: var(--series-4); }
+.us-dot {
+  stroke: var(--ide-editor);
+  stroke-width: 2;
+}
+.us-dot.s1, .us-bar.s1 { fill: var(--series-1); }
+.us-dot.s2, .us-bar.s2 { fill: var(--series-2); }
+.us-dot.s3, .us-bar.s3 { fill: var(--series-3); }
+.us-dot.s4, .us-bar.s4 { fill: var(--series-4); }
+.us-cross {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.us-cross.hidden {
+  display: none;
+}
+.us-tip {
+  position: absolute;
+  top: 6px;
+  z-index: 3;
+  min-width: 150px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ide-widget);
+  box-shadow: var(--shadow-lg);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.us-tip strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.us-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.us-tip-row b {
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+/* Share bars in the feature table */
+.us-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+.us-share i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--series-1);
+}
+
+/* The summary on the studio overview */
+.us-summary {
+  margin: 4px 0 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius, 10px);
+  background: var(--ide-side);
+  box-shadow: var(--shadow-panel, 0 0 0 1px var(--border));
+}
+.us-summary .us-kpi {
+  background: var(--ide-editor);
+}
+.us-kpi-value.none {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 29px;
+}
+.us-summary .us-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+}

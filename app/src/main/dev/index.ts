@@ -15,6 +15,7 @@ import * as setup from "./setup";
 import * as templates from "./templates";
 import * as trace from "./trace";
 import * as ml from "../ml";
+import * as usage from "../usage";
 import type { DevHandlers } from "./types";
 
 const handlers: DevHandlers = {
@@ -34,6 +35,7 @@ const handlers: DevHandlers = {
   ...evals.handlers,
   ...release.handlers,
   ...ml.handlers,
+  ...usage.handlers,
 };
 
 export { handlers };

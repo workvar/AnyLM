@@ -7,6 +7,7 @@ import { runsPanel } from "./runs.js";
 import { mlSetupPanel } from "./setup.js";
 import { studioPanel } from "./studio.js";
 import { trainPanel } from "./train.js";
+import { usagePanel } from "../usage/dashboard.js";
 
-export const STUDIO_PANELS: Panel[] = [studioPanel, mlSetupPanel, datasetsPanel, trainPanel, runsPanel, modelsPanel, deployPanel];
+export const STUDIO_PANELS: Panel[] = [studioPanel, mlSetupPanel, datasetsPanel, trainPanel, runsPanel, modelsPanel, deployPanel, usagePanel];
 

@@ -1,4 +1,5 @@
-// Tables for projects, their threads, standalone chats, and Dev tools records.
+// Tables for projects, their threads, standalone chats, Dev tools records,
+// and the model calls and load samples behind the usage dashboard.
 //
 // Each row keeps its full record as JSON in `data`, plus the few columns that
 // lists sort and filter on. Saving one message therefore rewrites one thread,
@@ -67,6 +68,38 @@ const MIGRATIONS: string[] = [
     created_at TEXT NOT NULL
   );
   CREATE INDEX ai_edits_by_file ON ai_edits (project_id, path);
+  `,
+  `
+  CREATE TABLE model_calls (
+    seq               INTEGER PRIMARY KEY AUTOINCREMENT,
+    at                INTEGER NOT NULL,
+    project_id        TEXT,
+    model             TEXT NOT NULL,
+    kind              TEXT NOT NULL,
+    source            TEXT NOT NULL,
+    prompt_tokens     INTEGER NOT NULL DEFAULT 0,
+    completion_tokens INTEGER NOT NULL DEFAULT 0,
+    duration_ms       REAL,
+    first_token_ms    REAL,
+    load_ms           REAL,
+    prompt_ms         REAL,
+    eval_ms           REAL,
+    ok                INTEGER NOT NULL DEFAULT 1,
+    aborted           INTEGER NOT NULL DEFAULT 0,
+    error             TEXT
+  );
+  CREATE INDEX model_calls_by_project ON model_calls (project_id, at);
+  CREATE INDEX model_calls_by_time ON model_calls (at);
+  CREATE TABLE model_load (
+    seq        INTEGER PRIMARY KEY AUTOINCREMENT,
+    at         INTEGER NOT NULL,
+    models     TEXT NOT NULL,
+    ram_bytes  INTEGER NOT NULL,
+    vram_bytes INTEGER NOT NULL,
+    cpu        REAL NOT NULL,
+    mem_used   REAL NOT NULL
+  );
+  CREATE INDEX model_load_by_time ON model_load (at);
   `,
 ];
 

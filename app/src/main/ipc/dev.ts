@@ -1,9 +1,11 @@
 // One channel for all Dev tools calls. Failures come back as values, because
 // Electron wraps a rejected call in wording of its own.
+import { withUsage } from "../usage/scope";
 import { ipcMain } from "electron";
 import { handlers } from "../dev";
 import type { DevContext } from "../dev/types";
 import { WITHOUT_PROJECT as ML_WITHOUT_PROJECT } from "../ml";
+import { WITHOUT_PROJECT as USAGE_WITHOUT_PROJECT } from "../usage";
 import * as projectFiles from "../project-files";
 import * as store from "../store";
 
@@ -14,7 +16,7 @@ interface DevCall {
 }
 
 /** Asked while creating a project, before there is one. */
-const WITHOUT_PROJECT = new Set<DevMethod>(["templates.list", ...ML_WITHOUT_PROJECT]);
+const WITHOUT_PROJECT = new Set<DevMethod>(["templates.list", ...ML_WITHOUT_PROJECT, ...USAGE_WITHOUT_PROJECT]);
 
 function registerDevIpc(): void {
   ipcMain.handle("dev:call", async (event, { method, projectId, args }: DevCall) => {
@@ -30,7 +32,8 @@ function registerDevIpc(): void {
         const update: DevProgress = { projectId, scope, text, done, total };
         if (!event.sender.isDestroyed()) event.sender.send("dev:progress", update);
       };
-      return { value: await handler({ project, root, progress }, args || {}) };
+      const source = method.startsWith("ml.") ? "Model studio" : "Dev tools";
+      return { value: await withUsage({ projectId, source }, () => handler({ project, root, progress }, args || {})) };
     } catch (e) {
       return { error: (e as Error).message || "something went wrong" };
     }

@@ -7,6 +7,7 @@ import { badge, button, createNotice, row } from "../dev/ui.js";
 import { icon } from "../ide/icons.js";
 import { jobBar } from "./job-bar.js";
 import { recentRuns } from "./studio-recent.js";
+import { usageSummary } from "../usage/summary.js";
 
 interface Step {
   panel: string;
@@ -56,7 +57,7 @@ async function render(body: UiElement, workspace: Workspace): Promise<() => void
   const list = await steps();
   const next = list.findIndex((s) => !s.done);
   grid.append(...list.map((s, i) => card(s, i, i === next, workspace)));
-  body.append(job.root, notice.root, grid, await recentRuns(workspace));
+  body.append(job.root, notice.root, await usageSummary(workspace), grid, await recentRuns(workspace));
   return job.leave;
 }
 

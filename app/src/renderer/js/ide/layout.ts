@@ -133,8 +133,11 @@ function panelSection(name: string, panels: Panel[]): UiElement {
 }
 
 function buildStudioList(): void {
-  const [overview, ...rest] = STUDIO_PANELS;
-  el("studio-nav").append(panelSection("Model studio", [overview]), panelSection("Build a model", rest));
+  const watch = new Set(["studio", "usage"]);
+  el("studio-nav").append(
+    panelSection("Overview", STUDIO_PANELS.filter((p) => watch.has(p.id))),
+    panelSection("Build a model", STUDIO_PANELS.filter((p) => !watch.has(p.id)))
+  );
   el("studio-job").appendChild(jobBar().root);
 }
 
