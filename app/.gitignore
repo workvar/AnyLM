@@ -29,12 +29,12 @@ app/out/
 *.snap
 *.blockmap
 *.zip
-release/
+/release/
 
 # Generated / compiled
 *.tsbuildinfo
 .prisma/
-coverage/
+/coverage/
 .nyc_output/
 # Written by scripts/build-env.js from app/.env at build time.
 src/main/env.generated.ts
