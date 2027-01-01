@@ -1,13 +1,14 @@
 // Standalone chats, titles, summaries, and recents.
 import { ipcMain } from "electron";
 import * as ollama from "../ollama";
+import { withUsage } from "../usage/scope";
 import * as store from "../store";
 import * as chats from "../chats";
 import * as analytics from "../analytics";
 
 function registerChatsIpc(): void {
   // Generate a short title from a conversation (for auto-naming chats).
-  ipcMain.handle("chat:title", async (_e, { model, messages }) => {
+  ipcMain.handle("chat:title", async (_e, { model, messages, projectId }) => {
     const transcript = (messages || [])
       .slice(0, 6)
       .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
@@ -16,11 +17,11 @@ function registerChatsIpc(): void {
       "Write a short, specific title (3 to 6 words) for this conversation. " +
       "Reply with the title only — no quotes, no punctuation at the end.\n\n---\n" +
       transcript;
-    return ollama.generate(model, prompt);
+    return withUsage({ projectId: projectId || null, source: "Titles" }, () => ollama.generate(model, prompt));
   });
 
   // Summarize a conversation (used to "compact" into a fresh thread).
-  ipcMain.handle("chat:summarize", async (_e, { model, messages }) => {
+  ipcMain.handle("chat:summarize", async (_e, { model, messages, projectId }) => {
     const transcript = (messages || [])
       .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
       .join("\n\n");
@@ -29,7 +30,7 @@ function registerChatsIpc(): void {
       "decisions, names, and open questions so it can continue seamlessly. " +
       "Reply with the summary only.\n\n---\n" +
       transcript;
-    return ollama.generate(model, prompt);
+    return withUsage({ projectId: projectId || null, source: "Summaries" }, () => ollama.generate(model, prompt));
   });
 
   // Standalone chats

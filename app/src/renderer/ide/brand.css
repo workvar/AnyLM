@@ -1,0 +1,437 @@
+/* AnyLM's own look, loaded last. Panels float on a tinted canvas with rounded
+   corners, the rail carries labels, tabs are pills, and the type is Geist.
+   Colours are a green-black "forest" dark theme and a warm sage light one. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Colours ---------- */
+:root,
+:root[data-theme="light"] {
+  --canvas: #e9ece6;
+  --ide-frame: #e9ece6;
+  --ide-side: #f6f7f3;
+  --ide-editor: #ffffff;
+  --ide-widget: #f1f3ee;
+  --ide-input: #ffffff;
+  --ide-input-border: #cfd5cc;
+  --ide-placeholder: #6f7a72;
+  --ide-icon: #5a655d;
+  --ide-badge: #dfe5dc;
+  --ide-badge-text: #26302a;
+  --ide-button-2: #e6eae2;
+  --ide-button-2-hover: #d7ddd3;
+  --ide-line-number: #9aa49c;
+  --ide-active-line: #f3f6f1;
+  --ide-guide: #e0e5de;
+  --ide-guide-active: #a7b0a8;
+  --ide-selection: #cde8d9;
+  --ide-match: #f3e3b8;
+  --ide-find: #f6cf8a;
+  --ide-ai: #6b4fd8;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f1f3ee;
+  --border: #e1e5de;
+  --text: #1c2420;
+  --muted: #5b665e;
+  --link: #0b6e8a;
+  --accent: #127a4d;
+  --accent-2: #0e653f;
+  --accent-soft: #dcefe4;
+  --accent-contrast: #ffffff;
+  --button: #127a4d;
+  --button-hover: #0e653f;
+  --hover: #eef1eb;
+  --selected: #e1ece5;
+  --focus-ring: #127a4d;
+  --shadow-panel: 0 1px 2px rgba(28, 36, 32, 0.06), 0 0 0 1px rgba(28, 36, 32, 0.05);
+  --shadow-lg: 0 10px 30px rgba(28, 36, 32, 0.16);
+  --syn-keyword: #7a3fd1;
+  --syn-control: #a2307a;
+  --syn-string: #2b7a4b;
+  --syn-number: #b0581a;
+  --syn-regexp: #b0581a;
+  --syn-comment: #7c877f;
+  --syn-function: #0b6e8a;
+  --syn-type: #9a4a7a;
+  --syn-property: #3a55a8;
+  --syn-tag: #7a3fd1;
+}
+:root[data-theme="dark"] {
+  --canvas: #0c110f;
+  --ide-frame: #0c110f;
+  --ide-side: #121815;
+  --ide-editor: #151c18;
+  --ide-widget: #1a231f;
+  --ide-input: #1b2420;
+  --ide-input-border: #2c3832;
+  --ide-placeholder: #7f8e85;
+  --ide-icon: #8a998f;
+  --ide-badge: #26322c;
+  --ide-badge-text: #dce5df;
+  --ide-button-2: #212b26;
+  --ide-button-2-hover: #2a3630;
+  --ide-line-number: #56645b;
+  --ide-active-line: #1a231e;
+  --ide-guide: #26302b;
+  --ide-guide-active: #4a5a51;
+  --ide-selection: #1f4a35;
+  --ide-match: #3f3a22;
+  --ide-find: #5d4a1e;
+  --ide-ai: #a894ff;
+  --bg: #151c18;
+  --panel: #151c18;
+  --panel-2: #1c2521;
+  --border: #232d28;
+  --text: #dde5e0;
+  --muted: #93a299;
+  --link: #6cc6e6;
+  --accent: #3fcf8e;
+  --accent-2: #2fb87a;
+  --accent-soft: #163a29;
+  --accent-contrast: #06140d;
+  --button: #2fb87a;
+  --button-hover: #3fcf8e;
+  --hover: #1b2420;
+  --selected: #1f3229;
+  --focus-ring: #3fcf8e;
+  --shadow-panel: 0 0 0 1px rgba(255, 255, 255, 0.035), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --syn-keyword: #b79cff;
+  --syn-control: #f08bc8;
+  --syn-string: #8fd6a4;
+  --syn-number: #f2b36e;
+  --syn-regexp: #f2b36e;
+  --syn-comment: #6f7f75;
+  --syn-function: #6fd3e4;
+  --syn-type: #f4a3cf;
+  --syn-property: #9fb9ff;
+  --syn-tag: #b79cff;
+}
+
+/* ---------- Type ---------- */
+:root,
+:root.platform-darwin,
+:root.platform-win32 {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Geist", system-ui, sans-serif;
+  --editor-size: 13px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --gap: 6px;
+}
+body,
+#app {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.003em;
+}
+
+/* ---------- The window: panels on a canvas ---------- */
+#app {
+  background: var(--canvas);
+}
+#title-bar {
+  height: 40px;
+  border-bottom: none;
+  background: var(--canvas);
+}
+.title-brand {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#command-center {
+  height: 28px;
+  min-height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--ide-side);
+  box-shadow: var(--shadow-panel);
+  font-size: 12.5px;
+}
+#command-center:hover {
+  background: var(--ide-editor);
+}
+#frame {
+  gap: var(--gap);
+  padding: 0 var(--gap) 0 0;
+}
+
+/* The rail: icon and label, a soft pill for the current place. */
+#activity-bar {
+  width: 64px;
+  padding-top: 2px;
+  border-right: none;
+  background: var(--canvas);
+}
+#activity-bar > button {
+  width: 56px;
+  height: 52px;
+  margin: 1px 0;
+  gap: 2px;
+  align-content: center;
+  border-radius: var(--radius);
+  color: var(--ide-icon);
+}
+#activity-bar > button[data-label]::after {
+  content: attr(data-label);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+#activity-bar > button:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}
+#activity-bar > button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+#activity-bar > button[data-pane].active::before {
+  display: none;
+}
+#activity-bar #user-row {
+  width: 56px;
+}
+
+/* Side bar, editor and chat are cards. */
+#sidebar,
+#main > #project-detail,
+#app.ide #convo-view,
+#main > #projects-view,
+#main > #settings-view,
+#main > #artifacts-view {
+  border: none !important;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+#sidebar {
+  background: var(--ide-side) !important;
+}
+#main {
+  gap: var(--gap);
+  background: transparent;
+}
+#app.ide #convo-view {
+  background: var(--ide-side);
+}
+#project-detail {
+  background: var(--ide-editor);
+}
+.resizer:hover,
+.resizer:focus-visible,
+.resizer:active {
+  background: transparent;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* Side bar headings in sentence case. */
+.pane-head {
+  height: 44px;
+  padding: 0 10px 0 16px;
+}
+.pane-head h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.pane-section > summary {
+  height: 28px;
+  padding: 0 8px 0 6px;
+  border-top: none !important;
+  background: var(--ide-side);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+}
+.tree-row,
+.nav-list li,
+.search-file > summary,
+.search-match {
+  height: 28px;
+  min-height: 28px;
+  margin: 1px 8px;
+  width: calc(100% - 16px);
+  padding: 0 10px 0 12px;
+  border-radius: var(--radius-sm) !important;
+  line-height: 28px;
+}
+.tree-row.active,
+.nav-list li.active {
+  background-color: var(--selected);
+  color: var(--text);
+  font-weight: 500;
+}
+#studio-nav .tree-row .codicon,
+#dev-nav .tree-row .codicon {
+  color: var(--accent);
+}
+
+/* Tabs as pills on a quiet strip. */
+#editor-tabs {
+  height: 42px;
+  gap: 2px;
+  padding: 6px 8px 0;
+  align-items: stretch;
+  background: var(--ide-side);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.ed-tab {
+  height: 36px;
+  border-right: none;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted);
+}
+.ed-tab:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.ed-tab.active {
+  background: var(--ide-editor);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 0 0 var(--ide-editor);
+  color: var(--text);
+  font-weight: 500;
+}
+.ed-tab-open {
+  font-size: 12.5px;
+}
+
+/* Chat panel header and composer */
+#convo-header {
+  height: 44px;
+  min-height: 44px;
+}
+#convo-header .name-input {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Status bar: quiet text on the canvas. */
+#status-bar {
+  height: 28px;
+  padding: 0 12px;
+  border-top: none;
+  background: var(--canvas);
+  color: var(--muted);
+}
+#status-bar > span:not(.bar-space, .hidden),
+#sb-ml {
+  height: 22px;
+  border-radius: 999px;
+}
+
+/* ---------- Controls ---------- */
+button.primary,
+.primary {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+button.ghost,
+.ghost {
+  border-radius: var(--radius-sm);
+}
+.auth-input,
+select,
+textarea {
+  border-radius: var(--radius-sm);
+}
+.dev-badge {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+/* Tool and studio pages */
+.dev-panel {
+  padding: 4px 28px 40px;
+}
+.dev-panel h2 {
+  padding-top: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dev-panel h3 {
+  margin: 20px 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+.dev-table {
+  overflow: hidden;
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.dev-table th {
+  background: var(--ide-widget);
+  font-weight: 500;
+}
+.dev-table th,
+.dev-table td {
+  border-right: none;
+  border-bottom: 1px solid var(--border);
+}
+.dev-table tr:last-child td {
+  border-bottom: none;
+}
+.ml-step {
+  border-radius: var(--radius);
+  background: var(--ide-editor);
+  box-shadow: var(--shadow-panel);
+  border: none;
+}
+.ml-step.next {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+.ml-job {
+  border-radius: var(--radius-sm);
+}
+
+/* Full pages (projects, artifacts, settings) sit on a panel too. */
+#main > #projects-view,
+#main > #settings-view,
+#main > #artifacts-view {
+  background: var(--ide-editor);
+}
+#projects-view h1,
+#projects-view h2,
+#settings-view h1,
+#artifacts-view h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}

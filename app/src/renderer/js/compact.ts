@@ -20,7 +20,7 @@ export async function compactConversation() {
   btn.disabled = true;
   btn.textContent = "Summarizing…";
   try {
-    const summary = await window.api.summarizeChat(model, llmMessages(state.chat));
+    const summary = await window.api.summarizeChat(model, llmMessages(state.chat), state.mode === "project" ? state.current?.id : null);
     const seed = [{ role: "assistant", content: `Summary of the previous conversation:\n\n${summary}` }];
     if (state.mode === "project") await newThreadSeeded(seed, "Continued");
     else await newChatSeeded(seed, "Continued");

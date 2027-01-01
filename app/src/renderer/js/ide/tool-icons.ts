@@ -1,4 +1,6 @@
-// The icon of each Dev tool, in the side bar and on its tab.
+// The icon of each Dev tool and Model studio screen, in the side bar and on its tab.
+import { STUDIO_ICONS } from "../ml/icons.js";
+
 const ICONS: Record<string, string> = {
   tasks: "checklist",
   edits: "diff",
@@ -16,4 +18,4 @@ const ICONS: Record<string, string> = {
   release: "rocket",
 };
 
-export const toolIcon = (id: string): string => ICONS[id] || "tools";
+export const toolIcon = (id: string): string => ICONS[id] || STUDIO_ICONS[id] || "tools";

@@ -29,6 +29,9 @@
     <link rel="stylesheet" href="ide/chat.css" />
     <link rel="stylesheet" href="ide/pages.css" />
     <link rel="stylesheet" href="ide/tools.css" />
+    <link rel="stylesheet" href="ide/studio.css" />
+    <link rel="stylesheet" href="ide/usage.css" />
+    <link rel="stylesheet" href="ide/brand.css" />
     <script type="module" src="js/awc-boot.js"></script>
     <script>
       // Tag the platform before paint: fonts and the macOS title bar depend on it.
@@ -130,12 +133,13 @@
 
       <div id="frame">
       <nav id="activity-bar" aria-label="Main">
-        <button type="button" data-pane="explorer" data-icon="files" data-icon-size="24" title="Explorer" aria-label="Explorer"></button>
-        <button type="button" data-pane="search" data-icon="search" data-icon-size="24" title="Find in files" aria-label="Find in files"></button>
-        <button type="button" data-pane="chats" data-icon="chats" data-icon-size="24" title="Chats" aria-label="Chats"></button>
-        <button type="button" data-pane="tools" data-icon="tools" data-icon-size="24" title="Dev tools" aria-label="Dev tools"></button>
-        <button type="button" id="projects-nav" data-icon="projects" data-icon-size="24" title="Projects" aria-label="Projects"></button>
-        <button type="button" id="artifacts-nav" data-icon="artifacts" data-icon-size="24" title="Artifacts" aria-label="Artifacts"></button>
+        <button type="button" data-pane="studio" data-label="Studio" data-icon="circuit-board" data-icon-size="20" title="Model studio" aria-label="Model studio"></button>
+        <button type="button" data-pane="explorer" data-label="Files" data-icon="files" data-icon-size="20" title="Explorer" aria-label="Explorer"></button>
+        <button type="button" data-pane="search" data-label="Search" data-icon="search" data-icon-size="20" title="Find in files" aria-label="Find in files"></button>
+        <button type="button" data-pane="chats" data-label="Chats" data-icon="chats" data-icon-size="20" title="Chats" aria-label="Chats"></button>
+        <button type="button" data-pane="tools" data-label="Tools" data-icon="tools" data-icon-size="20" title="Dev tools" aria-label="Dev tools"></button>
+        <button type="button" id="projects-nav" data-label="Projects" data-icon="projects" data-icon-size="20" title="Projects" aria-label="Projects"></button>
+        <button type="button" id="artifacts-nav" data-label="Artifacts" data-icon="artifacts" data-icon-size="20" title="Artifacts" aria-label="Artifacts"></button>
         <span class="bar-space"></span>
         <div id="user-row" title="Account">
           <div class="user-avatar" id="user-avatar"></div>
@@ -145,7 +149,7 @@
             <button id="logout-btn" class="ghost small danger">Sign out</button>
           </div>
         </div>
-        <button type="button" id="settings-nav-btn" data-icon="settings" data-icon-size="24" title="Settings" aria-label="Settings"></button>
+        <button type="button" id="settings-nav-btn" data-label="Settings" data-icon="settings" data-icon-size="20" title="Settings" aria-label="Settings"></button>
       </nav>
 
       <aside id="sidebar" aria-label="Side bar">
@@ -180,6 +184,16 @@
           </div>
           <div id="search-summary" class="pane-note" role="status"></div>
           <div id="search-results" class="pane-scroll"></div>
+        </section>
+
+        <section id="pane-studio" class="pane hidden">
+          <header class="pane-head"><h2>Model studio</h2></header>
+          <div class="pane-closed">
+            <p>Open a project to fine-tune, train and deploy models for it.</p>
+            <button type="button" class="primary small open-projects">Open a project</button>
+          </div>
+          <nav id="studio-nav" class="pane-scroll" aria-label="Model studio"></nav>
+          <div id="studio-job"></div>
         </section>
 
         <section id="pane-tools" class="pane hidden">
@@ -858,6 +872,7 @@
           <span id="chroma-info-dot" class="dot" aria-hidden="true"></span>
           <span id="chroma-info-text">Checking memory…</span>
         </span>
+        <button type="button" id="sb-ml" class="hidden" data-icon="loading" data-icon-size="14"><span id="sb-ml-text"></span></button>
         <span class="bar-space"></span>
         <span id="sb-cursor" title="Line and column"></span>
         <span id="sb-indent" title="Indentation"></span>

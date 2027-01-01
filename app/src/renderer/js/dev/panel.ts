@@ -9,10 +9,12 @@ interface Panel {
   title: string;
   /** One sentence under the title. */
   help: string;
+  /** Extra class on the tab's page, for screens styled as a group. */
+  className?: string;
   /** Keep what was typed when you come back to the tab. */
   keep?: boolean;
   /** Fill `body`. May return a function that runs when the panel closes. */
-  render(body: UiElement, workspace: Workspace, target?: any): void | (() => void) | Promise<void>;
+  render(body: UiElement, workspace: Workspace, target?: any): void | (() => void) | Promise<void | (() => void)>;
 }
 
 /** Tells the editor which file and line to open. */

@@ -1,4 +1,5 @@
 // Reference files a project can draw on, and files attached to a chat.
+import { withUsage } from "../usage/scope";
 import { ipcMain } from "electron";
 import * as context from "../context";
 import { extractFile, joinSections } from "../extract";
@@ -56,7 +57,7 @@ function registerContextIpc(): void {
     };
     let error: string | null = null;
     try {
-      await addFile(request, onProgress);
+      await withUsage({ projectId: request.projectId, source: "Context" }, () => addFile(request, onProgress));
     } catch (e) {
       error = (e as Error).message;
     }

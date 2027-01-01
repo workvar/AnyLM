@@ -4,6 +4,7 @@
 // listens on the user's own loopback interface, which a Cloud Function can
 // never reach.
 import { env } from "../env";
+import { recordCall } from "../usage/record";
 
 const HOST = process.env.OLLAMA_HOST || env.ollamaHost;
 
@@ -17,6 +18,23 @@ async function listModels() {
 // Streaming chat against Ollama; onToken fires per content piece.
 // Resolves with the full text plus Ollama's real token counts.
 async function chatStream(model, messages, onToken) {
+  const startedAt = Date.now();
+  let firstTokenAt: number | null = null;
+  let last: any = null;
+  try {
+    const out = await streamChat(model, messages, (piece) => {
+      firstTokenAt = firstTokenAt || Date.now();
+      onToken(piece);
+    }, (frame) => (last = frame));
+    recordCall({ model, kind: "chat", startedAt, firstTokenAt, frame: last, source: "API", ...out });
+    return out;
+  } catch (e) {
+    recordCall({ model, kind: "chat", startedAt, source: "API", error: (e as Error).message });
+    throw e;
+  }
+}
+
+async function streamChat(model, messages, onToken, onDone) {
   const res = await fetch(`${HOST}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -49,6 +67,7 @@ async function chatStream(model, messages, onToken) {
         onToken(piece);
       }
       if (obj.done) {
+        onDone(obj);
         out.promptTokens = obj.prompt_eval_count || 0;
         out.completionTokens = obj.eval_count || 0;
       }

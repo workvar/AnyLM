@@ -14,6 +14,7 @@ import { rulesPanel } from "./rules.js";
 import { setupPanel } from "./setup.js";
 import { tasksPanel } from "./tasks.js";
 import { tracePanel } from "./trace.js";
+import { STUDIO_PANELS } from "../ml/panels.js";
 
 export const PANEL_GROUPS: Array<[string, Panel[]]> = [
   ["AI work", [tasksPanel, editsPanel, rulesPanel, evalsPanel]],
@@ -21,4 +22,5 @@ export const PANEL_GROUPS: Array<[string, Panel[]]> = [
   ["Run", [browserPanel, requestsPanel, databasePanel]],
   ["Project", [setupPanel, packagesPanel, docsPanel, releasePanel]],
 ];
-export const PANELS = new Map(PANEL_GROUPS.flatMap(([, panels]) => panels).map((panel) => [panel.id, panel]));
+/** Dev tools and Model studio screens, by id. Both open as editor tabs. */
+export const PANELS = new Map([...STUDIO_PANELS, ...PANEL_GROUPS.flatMap(([, panels]) => panels)].map((panel) => [panel.id, panel]));

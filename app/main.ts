@@ -13,6 +13,8 @@ import * as analytics from "./src/main/analytics";
 import { killAll as stopCommands } from "./src/main/tools/shell";
 import { close as closeDatabase } from "./src/main/db";
 import { closeAll as closeTestBrowsers } from "./src/main/dev/browser/sessions";
+import { shutdown as stopModelWork } from "./src/main/ml";
+import { startSampler, stopSampler } from "./src/main/usage";
 import { appWindow } from "./src/main/window";
 import { PRODUCT_NAME, productDisplayName } from "./src/main/product";
 
@@ -120,6 +122,7 @@ app.whenReady().then(async () => {
   const cfg = settings.read();
   if (cfg.proxyEnabled) proxy.start(cfg.proxyPort);
   registerIpc();
+  startSampler();
   createWindow();
   analytics.init();
   analytics.trackAppOpened();
@@ -155,6 +158,8 @@ app.on("will-quit", (event) => {
       // best-effort
     }
     stopCommands();
+    stopModelWork();
+    stopSampler();
     chromaServer.stop();
     proxy.stop();
     closeDatabase();

@@ -1,6 +1,9 @@
 // The frame of the window: activity bar, side bar panes, editor and chat panel.
 import { el, node, qsa } from "../dom.js";
+import type { Panel } from "../dev/panel.js";
 import { PANEL_GROUPS } from "../dev/panels.js";
+import { jobBar } from "../ml/job-bar.js";
+import { STUDIO_PANELS } from "../ml/panels.js";
 import { onView } from "../nav.js";
 import { loadProjects, openProject, paintProjectHome } from "../projects.js";
 import { state } from "../state.js";
@@ -13,9 +16,12 @@ import { resetSearch } from "./search-pane.js";
 import { activate, activeTab, onTabChange } from "./tabs.js";
 import { toolIcon } from "./tool-icons.js";
 
-export type Pane = "explorer" | "search" | "chats" | "tools";
+export type Pane = "studio" | "explorer" | "search" | "chats" | "tools";
 
-const NEEDS_PROJECT: Pane[] = ["explorer", "search", "tools"];
+const NEEDS_PROJECT: Pane[] = ["studio", "explorer", "search", "tools"];
+const PANES: Pane[] = ["studio", "explorer", "search", "chats", "tools"];
+/** Projects whose Model studio tab has been opened once already. */
+const studioOpened = new Set<string>();
 let pane: Pane = "chats";
 let shownProject = "";
 
@@ -51,7 +57,7 @@ export async function returnToProject(): Promise<void> {
 
 function selectPane(next: Pane): void {
   pane = next;
-  for (const name of ["explorer", "search", "chats", "tools"]) el(`pane-${name}`).classList.toggle("hidden", name !== next);
+  for (const name of PANES) el(`pane-${name}`).classList.toggle("hidden", name !== next);
   paintFrame();
 }
 
@@ -83,7 +89,12 @@ function sync(): void {
     activate(activeTab()!.id);
     void refreshExplorer();
     resetSearch();
-    selectPane("explorer");
+    // Model work comes first: a project opens on its Model studio.
+    if (!studioOpened.has(id)) {
+      studioOpened.add(id);
+      showTool("studio");
+    }
+    selectPane("studio");
   } else if (ide) {
     activeTab()?.onShow?.();
   } else if (state.view === "convo") {
@@ -96,30 +107,43 @@ function sync(): void {
 
 function buildToolList(): void {
   const nav = el("dev-nav");
-  for (const [name, panels] of PANEL_GROUPS) {
-    const section = node("details", "pane-section");
-    section.open = true;
-    const head = node("summary");
-    head.append(icon("chevron"), node("span", "section-title", name));
-    section.append(head);
-    nav.appendChild(section);
-    for (const panel of panels) {
-      const b = node("button", "tree-row");
-      b.type = "button";
-      b.dataset.panel = panel.id;
-      b.title = panel.help;
-      b.append(icon(toolIcon(panel.id)), node("span", "tree-name", panel.title));
-      b.onclick = async () => {
-        await returnToProject();
-        if (isIde()) showTool(panel.id);
-      };
-      section.appendChild(b);
-    }
+  for (const [name, panels] of PANEL_GROUPS) nav.appendChild(panelSection(name, panels));
+}
+
+/** A folding list of screens that open as tabs. */
+function panelSection(name: string, panels: Panel[]): UiElement {
+  const section = node("details", "pane-section");
+  section.open = true;
+  const head = node("summary");
+  head.append(icon("chevron"), node("span", "section-title", name));
+  section.append(head);
+  for (const panel of panels) {
+    const b = node("button", "tree-row");
+    b.type = "button";
+    b.dataset.panel = panel.id;
+    b.title = panel.help;
+    b.append(icon(toolIcon(panel.id)), node("span", "tree-name", panel.title));
+    b.onclick = async () => {
+      await returnToProject();
+      if (isIde()) showTool(panel.id);
+    };
+    section.appendChild(b);
   }
+  return section;
+}
+
+function buildStudioList(): void {
+  const watch = new Set(["studio", "usage"]);
+  el("studio-nav").append(
+    panelSection("Overview", STUDIO_PANELS.filter((p) => watch.has(p.id))),
+    panelSection("Build a model", STUDIO_PANELS.filter((p) => !watch.has(p.id)))
+  );
+  el("studio-job").appendChild(jobBar().root);
 }
 
 export function initLayout(): void {
   buildToolList();
+  buildStudioList();
   if (localStorage.getItem("ide-chat-hidden")) app().classList.add("chat-hidden");
   for (const b of qsa("#activity-bar [data-pane]")) {
     b.onclick = () => {
@@ -134,7 +158,7 @@ export function initLayout(): void {
   onView(sync);
   onShowInTree(() => showPane("explorer"));
   onTabChange((tab) => {
-    for (const b of qsa("#dev-nav button")) b.classList.toggle("active", tab?.id === `tool:${b.dataset.panel}`);
+    for (const b of qsa("#dev-nav button, #studio-nav button")) b.classList.toggle("active", tab?.id === `tool:${b.dataset.panel}`);
   });
   selectPane("chats");
 }

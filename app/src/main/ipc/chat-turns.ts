@@ -3,13 +3,14 @@ import { ipcMain } from "electron";
 import { startChat, stopChat } from "../chat";
 import { answerAsk, answerConfirm } from "../chat/pending";
 import type { ChatRequest } from "../chat/types";
+import { withUsage } from "../usage/scope";
 
 function registerChatTurnIpc(): void {
   ipcMain.on("chat:start", (event, request: ChatRequest) => {
     const send = (channel: string, payload: unknown) => {
       if (!event.sender.isDestroyed()) event.sender.send(channel, payload);
     };
-    void startChat(send, request);
+    void withUsage({ projectId: request.projectId || null, source: "Chat" }, () => startChat(send, request));
   });
   ipcMain.on("chat:cancel", (_e, { id }) => {
     if (id) stopChat(id);

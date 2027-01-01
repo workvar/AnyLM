@@ -165,7 +165,7 @@ const api: AnyLmApi = {
   modelsCatalog: () => ipcRenderer.invoke("models:catalog"),
   modelsSearch: (query, installedOnly) =>
     ipcRenderer.invoke("models:search", query, installedOnly),
-  summarizeChat: (model, messages) => ipcRenderer.invoke("chat:summarize", { model, messages }),
+  summarizeChat: (model, messages, projectId) => ipcRenderer.invoke("chat:summarize", { model, messages, projectId }),
 
   // Projects
   listProjects: () => ipcRenderer.invoke("projects:list"),
@@ -215,7 +215,7 @@ const api: AnyLmApi = {
   deleteChat: (id) => ipcRenderer.invoke("chats:delete", id),
 
   // Auto-title a conversation
-  titleChat: (model, messages) => ipcRenderer.invoke("chat:title", { model, messages }),
+  titleChat: (model, messages, projectId) => ipcRenderer.invoke("chat:title", { model, messages, projectId }),
 
   // Subfolders inside a project
   listFolders: (projectId) => ipcRenderer.invoke("folders:list", projectId),
@@ -256,6 +256,11 @@ const api: AnyLmApi = {
     const reply = await ipcRenderer.invoke("dev:call", { method, projectId, args });
     if (reply.error) throw new Error(reply.error);
     return reply.value;
+  },
+  onMlEvent: (cb) => {
+    const fn = (_e, m) => cb(m);
+    ipcRenderer.on("ml:event", fn);
+    return () => ipcRenderer.removeListener("ml:event", fn);
   },
   onDevProgress: (cb) => {
     const fn = (_e, m) => cb(m);
